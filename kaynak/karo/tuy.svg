@@ -1,0 +1,9 @@
+<!-- kagit:#DCEBE1; yazi:#1B3340 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M26 216V52Q26 14 64 14H172Q210 14 210 52V216Z" fill="#A9D3E6" stroke="#1B3340" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#7DB4CE"><circle cx="50" cy="96" r="2.6"/><circle cx="122" cy="74" r="2.6"/><circle cx="184" cy="100" r="2.6"/><circle cx="52" cy="166" r="2.6"/><circle cx="106" cy="138" r="2.6"/><circle cx="152" cy="172" r="2.6"/><circle cx="190" cy="160" r="2.6"/><circle cx="116" cy="190" r="2.6"/><circle cx="118" cy="36" r="2.6"/><circle cx="192" cy="50" r="2.6"/><circle cx="46" cy="58" r="2.6"/></g>
+  <g transform="translate(0 -172)"><path d="M212 374H262" stroke="#1B3340" stroke-width="8"/><rect x="242" y="276" width="40" height="112" fill="#fff" stroke="#1B3340" stroke-width="4.5"/><path d="M262 296V206" stroke="#1B3340" stroke-width="7"/><path d="M244 288H280V298H244Z" fill="#1B3340"/><path d="M236 206H288" stroke="#1B3340" stroke-width="20" stroke-linecap="round"/><path d="M236 206H288" stroke="#FF7033" stroke-width="12" stroke-linecap="round"/></g>
+  <rect x="8" y="212" width="222" height="12" fill="#1B3340"/>
+  <g id="top4"><circle r="21" fill="#1B3340"/><g fill="#DCEBE1"><circle cx="6" cy="-8" r="2.5"/><circle cx="13" cy="-5" r="2.5"/><circle cx="7" cy="-1" r="2.5"/></g></g>
+  <g id="tuy4"><g fill="none" stroke="#1B3340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-27 2C-16-15 12-16 30-4 18 10-9 12-27 2Z" fill="#fff"/><path d="M-37 6Q-5 0 20-3M-7 0 0-8M5-1 11-8M-2 0 5 6"/></g></g>
+</svg>

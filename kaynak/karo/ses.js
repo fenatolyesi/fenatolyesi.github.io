@@ -1,0 +1,5 @@
+(function () {
+  // tezene üç teli tarar, teller titreşir ve söner
+  var Y = [-8, 0, 8], B = [.62, .7, .78], HIZ = [21, 27, 34], A0 = -560, A1 = 112;
+  return { sure: 3.6, ciz: function (t) { var git = yum((t - .45) / .45), don = yum((t - 2.700) / .7), y = ara(ara(-40, 40, git), -40, don), kal = 9 * Math.sin(don * Math.PI); ko('ses-tez', 66 + kal, y, ara(-14, 14, git) * (1 - don) - 14 * don); Y.forEach(function (y0, i) { var u = t - B[i], a = u < 0 ? 0 : 13 * Math.min(1, u / .04) * Math.exp(-u * .9) * (1 - yum((t - 2.700) / .7)), s = a * Math.cos(u * HIZ[i]), o = (A0 + A1) / 2 + 150; $('ses-t' + i).setAttribute('d', 'M' + A0 + ' ' + y0 + 'Q' + o + ' ' + (y0 + 2 * s).toFixed(2) + ' ' + A1 + ' ' + y0); $('ses-h' + i).setAttribute('d', 'M' + A0 + ' ' + y0 + 'Q' + o + ' ' + (y0 + 2 * a).toFixed(2) + ' ' + A1 + ' ' + y0 + 'Q' + o + ' ' + (y0 - 2 * a).toFixed(2) + ' ' + A0 + ' ' + y0 + 'Z'); $('ses-h' + i).setAttribute('fill', i === 1 ? '#1F4FA3' : '#4A1526'); $('ses-h' + i).setAttribute('opacity', '.18'); }); } };
+})()

@@ -1,0 +1,15 @@
+<!-- kagit:#F8DF8B; yazi:#33270F -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <path id="yay-e" d="M0-46C22-70 74-57 71-4 69 41 38 70 16 65Q0 59-16 65C-38 70-69 41-71-4-74-57-22-70 0-46Z"/>
+    <g id="yay-elma" stroke="#33270F" stroke-width="10.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0-44Q1-65 9-80" fill="none"/><use href="#yay-e" fill="#CF2E44"/><path d="M7-65C20-94 52-90 61-79 50-59 24-53 7-65Z" fill="#4F9C4B"/><ellipse cx="-33" cy="-27" rx="13" ry="6.5" transform="rotate(-34 -33 -27)" fill="#fff" stroke="none" opacity=".65"/></g>
+  </defs>
+  <path d="M-900 212H1200V226H-900Z" fill="#C2925C" stroke="#33270F" stroke-width="5"/>
+  <path d="M56 16H70V212H56Z" fill="#C2925C" stroke="#33270F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M46 6H214Q220 6 220 12 220 19 214 19H46Q40 19 40 12 40 6 46 6Z" fill="#C2925C" stroke="#33270F" stroke-width="5"/>
+  <rect x="34" y="44" width="58" height="142" rx="7" fill="#fff" stroke="#33270F" stroke-width="5"/>
+  <path d="M58 70H90M58 97H90M58 124H90M58 151H90" stroke="#33270F" stroke-width="4" stroke-linecap="round"/>
+  <path id="yay-arka" fill="none" stroke="#33270F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="yay-arka2" fill="none" stroke="#9AA3B8" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="yay-on" fill="none" stroke="#33270F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="yay-on2" fill="none" stroke="#EDF0F6" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="yay-alt"><path d="M184 0H104" stroke="#33270F" stroke-width="9" stroke-linecap="round"/><path d="M184 0H106" stroke="#2F5AA8" stroke-width="4" stroke-linecap="round"/><path d="M88 0 108-8V8Z" fill="#2F5AA8" stroke="#33270F" stroke-width="4" stroke-linejoin="round"/><path d="M184 0V20" stroke="#33270F" stroke-width="5" stroke-linecap="round"/><use href="#yay-elma" transform="translate(184 52) scale(.44)"/></g>
+</svg>

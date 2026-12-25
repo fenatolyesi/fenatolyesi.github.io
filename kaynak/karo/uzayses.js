@@ -1,0 +1,4 @@
+(function () {
+  // arkada sessizce bir patlama olur, astronot dönüp ona bakar
+  return { sure: 4.4, ciz: function (t) { var k = Math.sin(t / 4.4 * Math.PI * 2), p = yum((t - .7) / .22), s = 1 - yum((t - 1.500) / 1.300), h = yum((t - .8) / .3) * (1 - yum((t - 3.200) / .7)), b = p * (.82 + .5 * yum((t - .7) / 2)); $('uzayses-pat').setAttribute('transform', 'translate(248 66) rotate(' + (t * 9).toFixed(1) + ') scale(' + Math.max(.001, b).toFixed(3) + ')'); $('uzayses-pat').setAttribute('opacity', (p * s).toFixed(3)); $('uzayses-govde').setAttribute('transform', 'translate(0 ' + (3 * k).toFixed(2) + ') rotate(' + (1.6 * k).toFixed(2) + ' 150 240)'); ko('uzayses-bas', 5 * h, -3 * h, 0); ko('uzayses-goz', 3.500 * h, -3 * h, 0); $('uzayses-agiz').setAttribute('rx', ara(9, 8.500, h).toFixed(1)); $('uzayses-agiz').setAttribute('ry', ara(2, 10.500, h).toFixed(1)); $('uzayses-kas').setAttribute('transform', 'translate(0 ' + (-5 * h).toFixed(1) + ')'); } };
+})()

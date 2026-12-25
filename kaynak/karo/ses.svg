@@ -1,0 +1,14 @@
+<!-- kagit:#F5CFD3; yazi:#4A1526 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g transform="translate(146 132) rotate(19) scale(.95)" stroke="#4A1526" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-560 -13L-24 -17C14 -20 34 -74 92 -74 136 -74 160 -38 160 0S136 74 92 74C34 74 14 20 -24 17L-560 13Z" fill="#8A4B2B" stroke-width="5"/>
+    <path d="M8 -14C30 -26 48 -62 92 -62 128 -62 148 -34 148 0S128 62 92 62C48 62 30 26 8 14Z" fill="#EFD095" stroke-width="4"/>
+    <g fill="none" stroke="#D9AE63" stroke-width="2.500"><path d="M30 -24C60 -40 110 -46 142 -26M22 -15C60 -26 110 -28 147 -13M22 15C60 26 110 28 147 13M30 24C60 40 110 46 142 26"/></g>
+    <path d="M-560 -13L-24 -17Q-8 -16 -8 0T-24 17L-560 13Z" fill="#7A3E22" stroke-width="4"/>
+    <g stroke="#FFF7EA" stroke-width="4"><path d="M-34 -14V14M-56 -14V14M-80 -13V13M-106 -13V13M-134 -13V13M-164 -12V12M-196 -12V12M-230 -12V12"/></g>
+    <path d="M112 -27V27" stroke-width="13"/><path d="M112 -27V27" stroke="#8A4B2B" stroke-width="5"/>
+    <g fill="none"><path id="ses-h0" stroke="none"/><path id="ses-h1" stroke="none"/><path id="ses-h2" stroke="none"/></g>
+    <g fill="none" stroke-width="3.400"><path d="M112 -8L156 -5M112 0H158M112 8L156 5"/><path id="ses-t0"/><path id="ses-t1" stroke="#1F4FA3"/><path id="ses-t2"/></g>
+    <g id="ses-tez"><path d="M-14 -11Q0 -17 14 -11 18 0 8 13 0 19 -8 13 -18 0 -14 -11Z" fill="#FF7033" stroke-width="4.500"/></g>
+  </g>
+</svg>

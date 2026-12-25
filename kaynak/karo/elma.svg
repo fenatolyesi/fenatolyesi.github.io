@@ -1,0 +1,7 @@
+<!-- kagit:#1D1A28; yazi:#F6F4FA -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><radialGradient id="r6" cx=".5" cy=".5" r=".5"><stop id="r6a" offset="0"/><stop id="r6b" offset="1" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="150" cy="118" r="172" fill="url(#r6)"/><path d="M-900 206H1200V900H-900Z" fill="#1D1A28"/><rect id="masa6" x="20" y="204" width="260" height="15" stroke="#0F0D16" stroke-width="4.5"/>
+  <g transform="translate(150 140)" stroke="#0F0D16" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M0-44Q1-65 9-79" fill="none" stroke-width="10"/><path id="elma6" d="M0-46C22-70 74-57 71-4 69 41 38 70 16 65Q0 59-16 65C-38 70-69 41-71-4-74-57-22-70 0-46Z"/><path id="yap6" d="M7-65C20-94 52-90 61-79 50-59 24-53 7-65Z"/></g>
+  <ellipse id="par6" cx="121" cy="112" rx="13" ry="7" transform="rotate(-35 121 112)" opacity=".5"/>
+</svg>

@@ -1,0 +1,11 @@
+<!-- kagit:#17224F; yazi:#F4F7FF -->
+<svg viewBox="0 184 300 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g fill="#8493C9"><circle cx="14" cy="190" r="1.8"/><circle cx="292" cy="206" r="2"/><circle cx="40" cy="236" r="1.4"/><circle cx="-34" cy="212" r="1.8"/><circle cx="330" cy="256" r="1.6"/></g>
+  <circle id="iz2" cx="150" cy="392" r="192" fill="none" stroke="#FFD25E" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 2000" transform="rotate(-90 150 392)"/>
+  <clipPath id="d"><circle cx="150" cy="392" r="160"/></clipPath>
+  <circle cx="150" cy="392" r="168" fill="#8CBEFF" opacity=".16"/><circle cx="150" cy="392" r="160" fill="#3E8FD0"/>
+  <g clip-path="url(#d)" fill="#8CCB9B"><ellipse cx="150" cy="236" rx="78" ry="21" transform="rotate(-6 150 236)"/><ellipse cx="88" cy="326" rx="56" ry="35" transform="rotate(24 88 326)"/><ellipse cx="122" cy="368" rx="32" ry="25"/><ellipse cx="226" cy="312" rx="56" ry="32" transform="rotate(-24 226 312)"/><ellipse cx="238" cy="398" rx="40" ry="56"/><ellipse cx="96" cy="452" rx="30" ry="56"/></g>
+  <path d="M124 234 144 206H156L176 234Z" fill="#F4F7FF"/>
+  <g id="ok2"><path d="M172 200H212" stroke="#F4F7FF" stroke-width="5" stroke-linecap="round"/><path d="M222 200 207 192V208Z" fill="#F4F7FF"/><circle cx="250" cy="200" r="20" fill="#FF7033"/><path d="M246 193 239 200 246 207M254 193 261 200 254 207" fill="none" stroke="#17224F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="top2"><circle r="13" fill="#F4F7FF" stroke="#0E1638" stroke-width="3"/></g>
+</svg>

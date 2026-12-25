@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Öğretmen notları</title>
+{{BAS}}
+<style>
+@font-face{font-family:Lexend;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:400;font-display:block}
+:root{--ink:#1E2A4F;--soluk:#55608A;--cizgi:#D5DBEA;--tut:#FF7033}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.6;color:var(--ink);background:#F6F8FC;-webkit-text-size-adjust:100%}
+main{max-width:1060px;margin:0 auto;padding:clamp(28px,5vw,72px) clamp(20px,4vw,48px) 90px}
+h1,h2,h3,b,strong,dt{font-weight:400}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:clamp(25px,2.7vw,34px);line-height:1.2;letter-spacing:-.018em;margin:clamp(54px,7vw,88px) 0 14px;scroll-margin-top:24px}
+p,ul,ol{max-width:41em}
+p+p{margin-top:.8em}
+.giris{font-size:clamp(18px,1.6vw,20px);margin-top:20px;max-width:36em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--tut);text-decoration-thickness:3px;text-underline-offset:4px}
+a:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:4px}
+ul{padding-left:1.2em;margin-top:26px}
+li{margin:.55em 0;padding-left:.2em}
+li::marker{color:var(--soluk)}
+.liste{columns:2;column-gap:44px;list-style:none;padding:0;margin:18px 0 0;max-width:none}
+.liste li{break-inside:avoid;margin:0;padding:7px 0}
+/* Bölümler */
+.git{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:38px;font-size:clamp(19px,1.7vw,22px)}
+.git a{padding:6px 0}
+/* Her ders: solda dersin kendi kâğıt rengi */
+article{border-left:14px solid var(--k);padding:4px 0 6px clamp(18px,2.4vw,32px);margin-top:46px;scroll-margin-top:24px;break-inside:avoid}
+h3{font-size:clamp(21px,2vw,25px);line-height:1.3;letter-spacing:-.01em}
+.yer{font-size:15px;color:var(--soluk);margin:3px 0 14px}
+dl{display:grid;grid-template-columns:11.5em 1fr;gap:10px 22px;max-width:52em}
+dt{font-size:15px;line-height:1.75;color:var(--soluk)}
+@media (max-width:700px){.liste{columns:1}dl{display:block}dt{margin-top:12px}}
+@media print{.git{display:none}body{background:#fff;font-size:11pt}main{max-width:none;padding:0}article{margin-top:22pt}}
+</style>
+</head>
+<body>
+<main>
+<h1>Öğretmen notları</h1>
+<p class="giris">Her ders tek bir sorudan oluşur: Öğrenci önce tahmin eder, sonra dener, bir görevi başarır, en son adını öğrenir. Son soru açıktır, cevabı ekranda değil burada yazar.</p>
+<ul>
+  <li>Tahmin etmeden denemeye geçmeyin. Yanlış tahmin iyidir, konuşacak bir şey çıkarır.</li>
+  <li>Son soruda önce iki dakika ikişerli konuşsunlar, cevabı sonra toplayın.</li>
+  <li>Projeksiyonda bir öğrenci sürüklesin, sınıf tahminini el kaldırarak göstersin. Kimse sürüklemeyecekse klavyenin sağ okuna ya da sunum kumandasının ileri tuşuna basın. Her basışta sıradaki hareket kendiliğinden oynar.</li>
+  <li>Kendi cihazlarında çalışırken iki kişiye bir ekran iyi olur.</li>
+  <li>Dersler internetsiz açılır. Yalnız PhET ve video düğmeleri internet ister, ikisi de isteğe bağlıdır.</li>
+  <li>Bir ders için 5 ila 10 dakika düşündük, son soru birkaç dakika daha ister. Bu bir hedef, öğrencilerle daha denenmedi.</li>
+</ul>
+<p style="margin-top:26px">Online derste ya da çocukların telefonuyla kullanacaksanız önce <a href="kilavuz.html">dört adımlık kılavuza</a> bakın. Dağıtmak için <a href="qr.html">QR kartları</a> da var.</p>
+
+<nav class="git" aria-label="Bölümler"><a href="#sinif5">5. sınıf</a><a href="#sinif6">6. sınıf</a><a href="#sinif7">7. sınıf</a><a href="#sinif8">8. sınıf</a><a href="#sinifm">Meraklısına</a><a href="#ileri">İleri paket</a></nav>
+
+{{ANANOT}}
+
+<h2 id="ileri">İleri paket</h2>
+<p>Bu beş konu ortaokul programında yok. Formül kullanmadan, tek bir fikre indirildi. Program derslerinden sonraya bırakın.</p>
+<p>Her derste, öğrencinin bildiği günlük kuralın nerede yetmediği açıkça söylenir. Einstein’ın kuramını 8 ile 16 yaş arası öğrencilere anlatan bir çalışma, eski ve yeni bilgi arasındaki bu ayrım vurgulanmayınca kafaların karıştığını gördü (<a href="https://arxiv.org/abs/2306.17342">Kaur ve ark., 2023</a>).</p>
+<p>Dersler birbirinden bağımsızdır. Yine de kara delikten önce “Gölge” ile “Ay neden Dünya’ya düşmüyor?”, filmden önce “Buz” dersi iyi gelir.</p>
+<ol class="liste">{{ILERILISTE}}</ol>
+{{ILERINOT}}
+</main>
+</body>
+</html>

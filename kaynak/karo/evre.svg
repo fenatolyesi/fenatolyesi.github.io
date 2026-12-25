@@ -1,0 +1,6 @@
+<!-- kagit:#2B2152; yazi:#F4F1FF -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g fill="#8A7FC4"><circle cx="22" cy="46" r="1.8"/><circle cx="276" cy="28" r="2.2"/><circle cx="262" cy="176" r="1.6"/><circle cx="34" cy="166" r="2"/><circle cx="-52" cy="96" r="2"/><circle cx="350" cy="92" r="1.8"/></g>
+  <clipPath id="d3"><path id="isikli3"/></clipPath><circle cx="150" cy="120" r="88" fill="#5A4E92" stroke="#140E30" stroke-width="5"/>
+  <g clip-path="url(#d3)"><circle cx="150" cy="120" r="86" fill="#F4EFE0"/><g fill="#D5CDB8"><circle cx="176" cy="76" r="17"/><circle cx="196" cy="122" r="22"/><circle cx="168" cy="164" r="14"/><circle cx="112" cy="96" r="20"/><circle cx="104" cy="150" r="13"/><circle cx="138" cy="58" r="9"/></g></g>
+</svg>

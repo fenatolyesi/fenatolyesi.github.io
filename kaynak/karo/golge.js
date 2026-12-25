@@ -1,0 +1,1 @@
+{ sure: 3, ciz: function (t) { var x = ara(152, 116, (1 - Math.cos(t / 3 * 2 * Math.PI)) / 2), m = 208 / (x - 42); ko('fare1', x, 118); $('golge1').setAttribute('transform', 'translate(250 118) scale(' + m.toFixed(3) + ')'); $('isin1').setAttribute('d', 'M42 118 250 ' + (118 - 27 * m).toFixed(1) + 'M42 118 250 ' + (118 + 26 * m).toFixed(1)); } }

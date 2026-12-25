@@ -1,0 +1,12 @@
+<!-- kagit:#A6D8D2; yazi:#123B3E -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><clipPath id="cubuk-ust"><path d="M-200-300H600V128H-200Z"/></clipPath><clipPath id="cubuk-alt"><path d="M-200 128H600V400H-200Z"/></clipPath>
+    <g id="cubuk-c"><path d="M0 0 117-203" stroke="#123B3E" stroke-width="30" stroke-linecap="round"/><path d="M0 0 117-203" stroke="#FFF3DC" stroke-width="20" stroke-linecap="round"/><path d="M0 0 14.600-25.400M29.200-50.700 43.900-76.100M58.500-101.500 73.100-126.900M87.700-152.200 102.400-177.600" stroke="#CB3257" stroke-width="20"/></g></defs>
+  <path d="M64 128H236V330H64Z" fill="#4C9FC8"/>
+  <g clip-path="url(#cubuk-alt)"><g transform="translate(0 128) scale(1 .56) translate(0 -128)"><use id="cubuk-a" href="#cubuk-c" x="112" y="232"/></g></g>
+  <path d="M64 128H236V330H64Z" fill="#4C9FC8" opacity=".28"/>
+  <path d="M58 128H242" stroke="#E6F7FB" stroke-width="5"/><ellipse id="cubuk-h" cx="172" cy="128" rx="22" ry="5" fill="none" stroke="#E6F7FB" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M58 84V330M242 84V330" stroke="#123B3E" stroke-width="16"/><path d="M58 84V330M242 84V330" stroke="#E9F7F5" stroke-width="7"/></g>
+  <g clip-path="url(#cubuk-ust)"><use id="cubuk-u" href="#cubuk-c" x="112" y="232"/></g>
+  <path d="M80 150V206" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<!-- kagit:#E2D4F0; yazi:#33214F -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><clipPath id="kasik-ic"><ellipse cx="150" cy="106" rx="62" ry="80"/></clipPath><radialGradient id="kasik-golge" gradientUnits="userSpaceOnUse" cx="150" cy="106" r="80" gradientTransform="translate(150 106) scale(.78 1) translate(-150 -106)"><stop offset=".72" stop-color="#33214F" stop-opacity="0"/><stop offset="1" stop-color="#33214F" stop-opacity=".34"/></radialGradient></defs>
+  <path d="M136 176C140 190 141 196 141 206L137 330H163L159 206C159 196 160 190 164 176Z" fill="#C9CFDD" stroke="#33214F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M147 206 145 330" stroke="#F1F4F9" stroke-width="4" fill="none"/>
+  <ellipse cx="150" cy="106" rx="70" ry="88" fill="#F1F4F9" stroke="#33214F" stroke-width="5"/>
+  <ellipse cx="150" cy="106" rx="62" ry="80" fill="#F3ECFA"/>
+  <g clip-path="url(#kasik-ic)">
+    <g id="kasik-bas" stroke="#33214F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M92 -30H208L188 62H112Z" fill="#2E8B7A"/>
+      <circle cx="104" cy="142" r="19" fill="#4B2A22"/><circle cx="196" cy="142" r="19" fill="#4B2A22"/>
+      <ellipse cx="150" cy="106" rx="42" ry="46" fill="#EDB88B"/><path d="M108 112C124 134 176 134 192 112C194 136 176 157 150 157S106 136 108 112Z" fill="#4B2A22"/>
+      <g fill="#33214F" stroke="none"><ellipse id="kasik-g1" cx="135" cy="103" rx="5" ry="6"/><ellipse id="kasik-g2" cx="165" cy="103" rx="5" ry="6"/></g><path d="M138 82Q150 69 162 82" fill="none"/>
+    </g>
+    <ellipse cx="150" cy="106" rx="62" ry="80" fill="url(#kasik-golge)"/>
+    <path d="M103 82C106 66 114 53 124 45" stroke="#fff" stroke-opacity=".65" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </g>
+  <ellipse cx="150" cy="106" rx="62" ry="80" fill="none" stroke="#33214F" stroke-width="3.500"/>
+</svg>

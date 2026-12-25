@@ -1,0 +1,1 @@
+{ sure: 4.2, ciz: function (t) { var k = yum(t / 4.2), a = -Math.PI / 2 + k * 2 * Math.PI; ko('top2', 150 + 192 * Math.cos(a), 392 + 192 * Math.sin(a)); $('iz2').setAttribute('stroke-dasharray', (k * 1206.4).toFixed(0) + ' 2000'); $('ok2').setAttribute('opacity', k > .001 && k < .999 ? 0 : 1); if (k >= 1) $('iz2').setAttribute('stroke-dasharray', '0 2000'); } }

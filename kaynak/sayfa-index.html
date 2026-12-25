@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hangi soruyu merak ediyorsun?</title>
+{{BAS}}
+<style>
+@font-face{font-family:Lexend;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:400;font-display:block}
+:root{--ray:clamp(92px,8.6vw,168px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#101A38;-webkit-text-size-adjust:100%}
+body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;font-weight:400;color:#F4F7FF;padding-left:var(--ray);-webkit-tap-highlight-color:transparent}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2,h3,b{font:inherit}
+a{color:inherit}
+a:focus{outline:none}
+/* Sol şerit: sınıfın büyük rakamı. Bulunduğun sınıf büyük, ötekiler küçük ve basılabilir */
+#ray{position:fixed;left:0;top:0;bottom:0;width:var(--ray);display:flex;flex-direction:column;align-items:center;padding:clamp(12px,2.6vh,30px) 0 clamp(12px,2.4vh,26px)}
+#ray a{display:block;width:100%;text-align:center;text-decoration:none;font-size:clamp(15px,.62vw + 8.2px,21px);line-height:1.25;padding:.55em .5em .7em;border-radius:12px}
+#ray b{display:block;font-size:2.7em;line-height:1.02;letter-spacing:-.04em;text-decoration:underline;text-decoration-color:#FF7033;text-decoration-thickness:3px;text-underline-offset:.16em}
+#ray span{display:none}
+#ray .burada b{font-size:clamp(76px,6.4vw,128px);text-decoration:none}
+#ray .burada span{display:block;margin-top:.5em}
+#ray .alt{font-size:clamp(14px,.42vw + 9.2px,18px);text-decoration:underline;text-decoration-color:#FF7033;text-decoration-thickness:2px;text-underline-offset:4px;padding:.7em .4em}
+#ray button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:100%}
+#ray .bos{flex:1}
+#ray a:focus-visible,#ray button:focus-visible,footer a:focus-visible{outline:3px solid #F4F7FF;outline-offset:-5px}
+/* Karolar: her biri dersin kendi rengi ve kendi nesnesi */
+section+section{margin-top:clamp(12px,2vh,22px)}
+ul{list-style:none;display:flex;flex-wrap:wrap}
+li{flex:1 0 25%;min-width:0;height:clamp(236px,40.8vh,430px);scroll-margin-top:28vh}
+.d3{flex-basis:33.333%}.d2{flex-basis:50%}.d1{flex-basis:100%}
+li a{position:relative;display:block;height:100%;overflow:hidden;text-decoration:none;color:var(--yazi);background:var(--kagit)}
+h3{position:relative;z-index:2;font-size:clamp(18px,.95vw + 7.4px,29px);line-height:1.25;letter-spacing:-.012em;padding:clamp(15px,2.4vh,28px) clamp(15px,1.3vw,28px) 0;text-wrap:balance}
+li svg{position:absolute;left:0;bottom:0;width:100%;height:calc(100% - clamp(84px,4.2vw + 30px,124px));overflow:visible}
+li a:focus-visible{outline:5px solid var(--yazi);outline-offset:-9px}
+footer{display:none}
+/* Yan tutulan telefon, küçük tablet */
+@media (max-width:1000px) and (min-aspect-ratio:21/20){li,.d3,.d2{flex-basis:33.333%}.u2{flex-basis:50%}.u1{flex-basis:100%}li{height:232px}h3{font-size:17px}li svg{height:calc(100% - 86px)}#ray a{padding:.2em .3em .4em}}
+@media (max-width:1000px) and (min-aspect-ratio:21/20) and (max-height:460px){#qrt{display:none}#ray{padding:8px 0}#ray b{font-size:1.95em}#ray .burada b{font-size:52px}#ray .burada span{margin-top:.1em}#ray .alt{font-size:13px;padding:.35em .3em}}
+/* Telefon ve dik tablet: şerit üste geçer, iki sütun */
+@media (max-aspect-ratio:21/20){
+  body{padding:0}
+  #ray{position:sticky;right:0;bottom:auto;width:auto;z-index:9;flex-direction:row;justify-content:center;padding:0 10px;background:#101A38}
+  #ray a{width:auto;flex:1 1 0;display:flex;align-items:baseline;justify-content:center;gap:.35em;font-size:clamp(15px,3.9vw,24px);padding:.75em .2em .8em}
+  #ray b,#ray .burada b{font-size:1.5em;text-decoration:underline;text-decoration-color:#FF7033;text-decoration-thickness:2px}#ray .burada b{text-decoration:none}
+  #ray .burada span{display:inline;margin:0}#ray .burada{flex-grow:1.7}
+  #ray a:not(.burada){opacity:.72}#ray .alt,#ray .bos{display:none}
+  li,.d3,.d2,.d1{flex-basis:50%}li{height:clamp(236px,62vw,470px);scroll-margin-top:90px}section{scroll-margin-top:62px}
+  h3{font-size:clamp(17px,4.5vw,32px);padding:18px 12px 0 16px}
+  li svg{height:calc(100% - clamp(98px,26vw,190px))}
+  footer{display:flex;flex-direction:column;padding:10px 18px 24px}footer a{font-size:17px;padding:14px 0;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#FF7033}
+}
+</style>
+</head>
+<body>
+<h1 class="gizli">Hangi soruyu merak ediyorsun?</h1>
+<nav id="ray" aria-label="Sınıflar">{{GIRISRAY}}<i class="bos"></i><button class="alt" id="qrt" type="button" hidden>Telefonda aç</button><a class="alt" href="ileri.html">İleri paket</a><a class="alt" href="kilavuz.html">Öğretmen için</a></nav>
+<main>
+{{GIRIS}}
+</main>
+<footer><a href="ileri.html">İleri paket: zaman, kara delik, kuantum</a><a href="kilavuz.html">Öğretmen için</a></footer>
+<script>
+{{QRJS}}
+</script>
+<script>
+(function () {
+  'use strict';
+  // Durağan bekler; yalnız üstüne gelinen karonun nesnesi bir kez hareket eder.
+  var $ = function (id) { return document.getElementById(id); }, az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ko = function (id, x, y, a) { $(id).setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')' + (a ? ' rotate(' + a.toFixed(1) + ')' : '')); };
+  var ara = function (a, b, k) { return a + (b - a) * k; }, yum = function (k) { k = k < 0 ? 0 : k > 1 ? 1 : k; return k * k * (3 - 2 * k); };
+  var OYUN = {
+{{GIRISOYUN}}
+  };
+  Object.keys(OYUN).forEach(function (k) { OYUN[k].ciz(0); });
+  if (!az) Array.prototype.forEach.call(document.querySelectorAll('[data-oyna]'), function (el) {
+    var o = OYUN[el.getAttribute('data-oyna')], kos = false;
+    function oyna() { if (kos) return; kos = true; var t0 = null; requestAnimationFrame(function f(ms) { if (t0 === null) t0 = ms; var t = Math.min(o.sure, (ms - t0) / 1000); o.ciz(t); if (t < o.sure) requestAnimationFrame(f); else { o.ciz(0); kos = false; } }); }
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') oyna(); }); el.addEventListener('focus', oyna);
+  });
+  // Şeritte bulunduğun sınıf büyür
+  var bol = Array.prototype.slice.call(document.querySelectorAll('section')), ray = document.querySelectorAll('#ray a[href^="#"]'), bekle = false, simdi = 0;
+  function burada() { bekle = false; var y = innerHeight * .45, n = 0; bol.forEach(function (s, i) { if (s.getBoundingClientRect().top < y) n = i; }); if (scrollY > 40 && innerHeight + scrollY > document.documentElement.scrollHeight - 4) n = bol.length - 1; simdi = n; Array.prototype.forEach.call(ray, function (a, i) { a.className = i === n ? 'burada' : ''; if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+  addEventListener('scroll', function () { if (!bekle) { bekle = true; requestAnimationFrame(burada); } }, { passive: true }); addEventListener('resize', burada); burada();
+  // Bütün soruları telefonda açan kare: öğretmen hangi sınıfı gösteriyorsa telefon da oradan açılır
+  if (QR.adres('index.html')) { var qr = function () { QR.ac('index.html', '#' + bol[simdi].id, 'Sorulara dön'); }; $('qrt').hidden = false; $('qrt').onclick = qr; addEventListener('keydown', function (e) { if ((e.key === 'q' || e.key === 'Q') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); qr(); } }); }
+  if (!az) setTimeout(function () { document.documentElement.style.scrollBehavior = 'smooth'; }, 300);
+})();
+</script>
+</body>
+</html>

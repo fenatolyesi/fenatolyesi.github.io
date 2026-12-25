@@ -1,0 +1,8 @@
+<!-- kagit:#D5CBE6; yazi:#2A1F4A -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g id="baraj-su"><path id="baraj-dalga" d="M-900 62H140V900H-900Z" fill="#8CCBEA"/><path id="baraj-yuz" d="M-900 62H140" fill="none" stroke="#1F6391" stroke-width="5"/></g>
+  <g id="baraj-kayik" transform="translate(52 62)"><path d="M-34-12Q0-4 34-12 26 10 15 11H-15Q-26 10-34-12Z" fill="#D9A566" stroke="#2A1F4A" stroke-width="5" stroke-linejoin="round"/></g>
+  <path d="M-900 198H1200V900H-900Z" fill="#AB9ACB"/><path d="M-900 198H1200" stroke="#2A1F4A" stroke-width="5"/>
+  <path d="M128 198V30H160L262 198Z" fill="#D3CFDF" stroke="#2A1F4A" stroke-width="5" stroke-linejoin="round"/><path d="M128 72H185M128 114H211M128 156H236M158 72V114M178 114V156M152 114V156M160 156V198M194 156V198M226 156V198" fill="none" stroke="#A9A3BD" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 198V30H160L262 198Z" fill="none" stroke="#2A1F4A" stroke-width="5" stroke-linejoin="round"/>
+</svg>

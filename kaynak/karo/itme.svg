@@ -1,0 +1,9 @@
+<!-- kagit:#D8DDF2; yazi:#232A55 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path d="M-900 150C-600 120-420 176-200 158S40 118 150 132 380 176 560 150 900 128 1200 150V900H-900Z" fill="#C6CDEB"/>
+      <path d="M-900 196H1200V900H-900Z" fill="#DDB889"/><path d="M-900 222H1200V900H-900Z" fill="#BCC4E6"/>
+      <path d="M-28 206H28M-6 214H40M92 206H132M118 214H160M226 206H262M246 214H292M330 206H372" stroke="#C2976A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-900 196H1200M-900 222H1200M-66 196V222M62 196V222M196 196V222M324 196V222" stroke="#232A55" stroke-width="4.5"/>
+      <g id="itme-el"><path d="M-900 128H34" stroke="#232A55" stroke-width="28"/><path d="M-900 128H30" stroke="#357D78" stroke-width="19"/><circle cx="46" cy="128" r="14" fill="#CE9A73" stroke="#232A55" stroke-width="4.5"/><path d="M-900 160H28" stroke="#232A55" stroke-width="30"/><path d="M-900 160H24" stroke="#3F8F8A" stroke-width="21"/><circle cx="42" cy="160" r="15.500" fill="#E9B48C" stroke="#232A55" stroke-width="4.5"/></g>
+      <g id="itme-kasa" stroke="#232A55" stroke-linejoin="round"><rect x="58" y="92" width="116" height="104" rx="5" fill="#B4824F" stroke-width="5"/><path d="M74 108H158V180H74Z" fill="#CFA06B" stroke-width="4"/><path d="M74 180V167L143 108H158V121L89 180Z" fill="#B4824F" stroke-width="4"/><g fill="#232A55" stroke="none"><circle cx="66" cy="100" r="2.6"/><circle cx="166" cy="100" r="2.6"/><circle cx="66" cy="188" r="2.6"/><circle cx="166" cy="188" r="2.6"/></g></g>
+    </svg>

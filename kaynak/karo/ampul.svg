@@ -1,0 +1,10 @@
+<!-- kagit:#3B4A73; yazi:#F6F4EC -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <circle id="parla5" cx="196" cy="76" r="96" fill="#FFE07A" opacity="0"/>
+  <g fill="none" stroke="#141B33" stroke-width="5.5" stroke-linecap="round"><path d="M70 188C-14 188 20 58 84 74 130 86 130 128 176 128"/><path id="tel5"/></g>
+  <path id="cam5" d="M196 32a42 42 0 0 1 24 76.500l-6 14.500H178l-6-14.500A42 42 0 0 1 196 32Z" fill="#7F8DB4" stroke="#141B33" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M186 118 184 84 191 92 196 82 201 92 208 84 206 118" fill="none" stroke="#141B33" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M178 122H214V142L204 152H188L178 142Z" fill="#C9D2E6" stroke="#141B33" stroke-width="4.5" stroke-linejoin="round"/><path d="M180 133 212 129" stroke="#141B33" stroke-width="3.4"/>
+  <path d="M70 164H150V212H70Z" fill="#3F8F7C" stroke="#141B33" stroke-width="5" stroke-linejoin="round"/><path d="M150 164H184V212H150Z" fill="#E3B04B" stroke="#141B33" stroke-width="5" stroke-linejoin="round"/><path d="M184 179H193V197H184Z" fill="#C9D2E6" stroke="#141B33" stroke-width="4"/><path d="M82 188H98M160 188H174M167 181V195" stroke="#F6F4EC" stroke-width="4" stroke-linecap="round"/>
+  <circle id="uc5" r="11" fill="#FF7033" stroke="#141B33" stroke-width="4"/>
+</svg>

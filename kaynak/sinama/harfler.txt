@@ -1,0 +1,4 @@
+# lexend.woff2 içinde olan harfler, onaltılık aralıklar. Yazı tipi değişirse yeniden üret (pip install fonttools brotli):
+# python3 -c "from fontTools.ttLib import TTFont; print(*(f'{c:X}' for c in sorted(TTFont('../lexend.woff2').getBestCmap())))"
+sha1 419c93c6bb5154e6bfc3b7c60635feef63f8400d
+20-7E A0 AB B0 B7 BB C2 C7 CE D6-D7 DB-DC E2 E7 EE F6 FB-FC 11E-11F 130-131 15E-15F 2013 2018-2019 201C-201D 2026

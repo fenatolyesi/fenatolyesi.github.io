@@ -1,0 +1,14 @@
+<!-- kagit:#243B6B; yazi:#F4F7FF -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g fill="#8FA3D6"><circle cx="22" cy="66" r="1.8"/><circle cx="46" cy="128" r="2.2"/><circle cx="-30" cy="60" r="2"/><circle cx="96" cy="40" r="1.6"/><circle cx="196" cy="34" r="1.8"/><circle cx="284" cy="128" r="2"/><circle cx="322" cy="70" r="1.8"/><circle cx="-14" cy="140" r="1.5"/></g>
+  <clipPath id="canta-d"><circle cx="246" cy="74" r="27"/></clipPath>
+  <circle cx="246" cy="74" r="27" fill="#3E8FD0"/><g clip-path="url(#canta-d)"><ellipse cx="238" cy="66" rx="14" ry="9" transform="rotate(28 238 66)" fill="#8CCB9B"/><ellipse cx="258" cy="84" rx="9" ry="13" transform="rotate(-18 258 84)" fill="#8CCB9B"/><ellipse cx="243" cy="96" rx="19" ry="5" fill="#F2FAFD"/><circle cx="273" cy="82" r="28" fill="#243B6B" opacity=".62"/></g>
+  <path d="M-900 196C-300 178 60 176 150 180 260 184 500 172 1200 196V900H-900Z" fill="#CDD1DD"/><g fill="#AEB4C6"><ellipse cx="40" cy="200" rx="25" ry="6.500"/><ellipse cx="262" cy="206" rx="32" ry="7.500"/><ellipse cx="-60" cy="210" rx="30" ry="7"/><ellipse cx="370" cy="198" rx="24" ry="6"/></g>
+  <ellipse id="canta-golge" cx="142" cy="202" rx="48" ry="8" fill="#8B92A8"/>
+  <g id="canta-c"><g stroke="#14213F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="translate(142 78)">
+    <path d="M-16 26C-16-2 16-2 16 26" fill="none" stroke-width="15"/><path d="M-16 26C-16-2 16-2 16 26" fill="none" stroke="#A6285A" stroke-width="7"/>
+    <rect x="-61" y="68" width="27" height="46" rx="10" fill="#A6285A"/><rect x="34" y="68" width="27" height="46" rx="10" fill="#A6285A"/>
+    <rect x="-48" y="17" width="96" height="105" rx="33" fill="#D93A74"/><path d="M-35 61C-33 30 33 30 35 61" fill="none" stroke="#A6285A" stroke-width="5.500"/><rect x="25" y="52" width="7" height="16" rx="3" fill="#FFD25E" stroke-width="3.500"/>
+    <rect x="-35" y="70" width="70" height="43" rx="11" fill="#F1729F" stroke-width="4.500"/><path d="M0 81 3.600 91 14 91 5.600 97.500 8.800 108 0 101.500-8.800 108-5.600 97.500-14 91-3.600 91Z" fill="#FFD25E" stroke-width="3.400"/>
+  </g></g>
+</svg>

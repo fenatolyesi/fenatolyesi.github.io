@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bu adreste ders yok</title>
+{{BAS}}
+<style>
+@font-face{font-family:Lexend;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:400;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;font-weight:400;color:#F4F7FF;background:#101A38;min-height:100vh;padding:14vh 7vw 40px;-webkit-text-size-adjust:100%}
+h1{font:inherit;font-size:clamp(30px,5vw,56px);line-height:1.15;letter-spacing:-.02em}
+p{font-size:clamp(18px,2vw,24px);line-height:1.5;margin-top:.8em;max-width:30em}
+a{color:inherit;text-underline-offset:6px;text-decoration-thickness:3px;text-decoration-color:#FF7033}
+a.d{display:inline-block;margin-top:1.500em;background:#FF7033;color:#1E2A4F;text-decoration:none;border-radius:16px;padding:.7em 1.500em;font-size:clamp(19px,1.800vw,25px)}
+a:focus-visible{outline:4px solid #fff;outline-offset:4px}
+</style>
+</head>
+<body>
+<h1>Bu adreste ders yok</h1>
+<p id="oneri">Belki bir harf karışmıştır. Bütün sorular bir dokunuş uzakta.</p>
+<a class="d" id="git" href="index.html">Bütün sorular</a>
+<script>
+(function () {
+  'use strict';
+  // Elle yazılan adresi düzeltir: Büyüteç -> buyutec. Bire bir bulursa doğrudan o derse götürür, çok benzeyeni önerir.
+  var L = {{ADLAR}}, SITE = '{{SITE}}', yol = location.pathname, kok = yol.replace(/[^\/]*\/?$/, '');
+  if (SITE.indexOf('http') === 0 && location.href.indexOf(SITE.replace(/\/*$/, '/')) === 0) kok = SITE.replace(/^https?:\/\/[^\/]+/, '').replace(/\/*$/, '/');
+  document.getElementById('git').href = kok + 'index.html';
+  var a = yol.replace(/\/+$/, '').split('/').pop(); try { a = decodeURIComponent(a); } catch (e) {}
+  var H = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'i̇': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+  a = a.replace(/\.html?$/i, '').toLocaleLowerCase('tr').replace(/i̇|[çğıöşüâîû]/g, function (c) { return H[c]; }).replace(/[^a-z0-9]/g, '');
+  if (!a) return;
+  if (L.some(function (d) { return d[0] === a; })) { location.replace(kok + a + '.html' + location.hash); return; }
+  function uzak(x, y) { var p = [], i, j, c, t; for (j = 0; j <= y.length; j++) p.push(j); for (i = 1; i <= x.length; i++) { c = p[0]; p[0] = i; for (j = 1; j <= y.length; j++) { t = p[j]; p[j] = Math.min(t + 1, p[j - 1] + 1, c + (x[i - 1] === y[j - 1] ? 0 : 1)); c = t; } } return p[y.length]; }
+  var en = L.map(function (d) { return [uzak(a, d[0]), d]; }).sort(function (x, y) { return x[0] - y[0]; })[0];
+  if (en[0] <= Math.max(1, Math.floor(a.length / 3))) { var p = document.getElementById('oneri'), b = document.createElement('a'); p.textContent = 'Şunu mu arıyordun? '; b.href = kok + en[1][0] + '.html'; b.textContent = en[1][1]; p.appendChild(b); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+DENEME TAKIMI
+
+Dersleri görünmeyen bir tarayıcıda kendi kendine oynatır: Dört ekran boyunda açar, her seçeneği dener, tutamakları parmak gibi çeker, yalnız ileri tuşuyla bitirir, ekranı rastgele kurcalar, hızını ölçer. Bir şeyi değiştirdiysen göstermeden önce çalıştır.
+
+Gerekenler: Node 22 ya da yenisi, Python 3; Chrome, Edge, Chromium ya da Brave. Paket kurulmaz. Tarayıcıyı bulamazsa yerini TARAYICI ortam değişkenine yaz.
+
+KOMUTLAR (ana klasörde; önce python3 -B kaynak/derle.py halat)
+  node kaynak/sinama/dene.js halat --hizli   küçük bir değişiklikten sonra, yaklaşık yarım dakika
+  node kaynak/sinama/dene.js halat           ders bitince bütün denetimler, yaklaşık bir dakika
+  node kaynak/sinama/dene.js hepsi           ortak dosya (cekirdek, arac, css) değiştiyse ve yayından önce, yarım saatten biraz uzun
+  node kaynak/sinama/dene.js sayfalar        giriş, öğretmen, kılavuz, QR kartları ve öteki düz sayfalar
+  node kaynak/sinama/dene.js belge           yalnız metin, bağlantı ve eksik parça denetimi, bir saniye
+  Ekler: --firefox, --webkit (iPhone'un motoru, yalnız Linux'ta), --internet (dış bağlantılar), --http (yayındaki gibi sunucudan), --yalniz=yerlesim,hiz (ötekiler: kumanda secenek tutamak rastgele karo yerinde)
+  Bilgisayar yavaşsa ya da başka işler çalışıyorsa --sekme=2 ekle (SEKME=2 ortam değişkeni de olur).
+
+ÇIKTI: kaynak/sinama/cikti, her çalıştırmada yenilenir
+  rapor.txt                                       önce bunu oku
+  halat-bilgisayar, -telefon, -yan, -tablet.jpg   beş adımın açılışı ve sonucu, tek resimde
+  halat-sozler.txt                                ekrana çıkan cümleler, her seçeneğin cevabıyla
+  halat-karo.jpg                                  giriş sayfasındaki resmin hareketi
+  halat-yerinde.jpg                               karo giriş sayfasında komşularıyla, not öğretmen sayfasında (--hizli'da yok)
+
+RAPOR
+  "sorun" düzeltilmeden iş bitmez; çaresi raporun NE YAPMALI bölümünde. "bak" çoğu zaman olağandır, bir göz atılır.
+  Çıkış kodu: 0 sorun yok, 1 sorun var, 2 takım çalışamadı.
+
+RESİMLERE VE SÖZLERE BAK: Makine güzelliği, anlamı ve fiziği ölçemez.
+  Cümleyi kapat: Sahne ne olduğunu tek başına anlatıyor mu? Sonuç, açılıştan ilk bakışta ayrılıyor mu?
+  Tutulacak turuncu şey hemen seçiliyor mu? Tutulamayan başka bir şey turuncu mu?
+  Sahne yeterince büyük mü? Kesilen, üst üste binen, bir yana yığılan bir şey var mı? Telefon resmine de aynı dikkatle bak.
+  Sözler 10-14 yaşa uygun mu? "Bildin" yalnız doğru tahminde mi çıkıyor? Yanlış tahmin utandırmadan karşılanıyor mu?
+  Fizik değiştiyse sayıları ayrıca elle doğrula.
+
+KABUL ÖLÇÜTÜ: Raporda SORUN YOK yazıyor, dört resme bakıldı, sözler okundu.
+ÖLÇEMEDİĞİ: Gerçek telefon, akıllı tahta, Safari'nin kendisi, öğrenci. Hız bölümündeki telefon bir benzetimdir.

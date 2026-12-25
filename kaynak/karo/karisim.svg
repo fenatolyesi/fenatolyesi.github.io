@@ -1,0 +1,15 @@
+<!-- kagit:#CFC4EC; yazi:#2A1F55 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 212H1200V900H-900Z" fill="#A998DF"/><path d="M-900 212H1200" stroke="#2A1F55" stroke-width="5"/>
+  <path id="karisim-sicak" d="M88 84H106L105 150H89Z" fill="#E0433F"/><path id="karisim-soguk" d="M194 84H212L211 150H195Z" fill="#3E7BE0"/>
+  <g fill="#C9CFDD" stroke="#2A1F55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-900 42H86Q112 42 112 66V86H82V70H-900Z"/><path d="M1200 42H214Q188 42 188 66V86H218V70H1200Z"/>
+    <path d="M56 42V30M244 42V30"/><path id="karisim-kol1" d="M38 27H74" stroke-width="13"/><path id="karisim-kol2" d="M226 27H262" stroke-width="13"/>
+  </g>
+  <circle cx="56" cy="56" r="6.5" fill="#E0433F" stroke="#2A1F55" stroke-width="4"/><circle cx="244" cy="56" r="6.5" fill="#3E7BE0" stroke="#2A1F55" stroke-width="4"/>
+  <path d="M141 58Q141 49 150 49Q159 49 159 58V170H141Z" fill="#FFFFFF" stroke="#2A1F55" stroke-width="5"/>
+  <path id="karisim-sivi" d="M150 104V170" stroke="#2A1F55" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="86" cy="205" r="8" fill="#2A1F55"/><circle cx="214" cy="205" r="8" fill="#2A1F55"/>
+  <path d="M54 144C54 180 62 203 96 203H204C238 203 246 180 246 144Z" fill="#FFFFFF" stroke="#2A1F55" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="42" y="134" width="216" height="17" rx="8.5" fill="#FFFFFF" stroke="#2A1F55" stroke-width="5"/>
+</svg>

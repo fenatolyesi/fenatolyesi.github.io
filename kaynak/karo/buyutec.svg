@@ -1,0 +1,9 @@
+<!-- kagit:#27466B; yazi:#F5F8FF -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><radialGradient id="buyutec-g"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".3" stop-color="#FFECA0" stop-opacity=".8"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>
+  <path d="M20 118H280L352 330H-52Z" fill="#EFE3C3" stroke="#0F1F35" stroke-width="5" stroke-linejoin="round"/>
+  <g><path d="M196 190 262 221" stroke="#666E84" stroke-width="15" stroke-linecap="round"/><ellipse cx="146" cy="172" rx="71" ry="39" fill="#666E84"/><ellipse cx="146" cy="172" rx="60" ry="32" fill="#8E93A3"/></g>
+  <ellipse id="buyutec-h" cx="146" cy="172" rx="70" ry="40" fill="url(#buyutec-g)" opacity="0"/><ellipse id="buyutec-l" cx="146" cy="172" rx="34" ry="18" fill="#FFF7DC"/>
+  <path id="buyutec-y" d="M0-1 .13-.13 1 0 .13 .13 0 1-.13 .13-1 0-.13-.13Z" fill="#FFFFFF" transform="translate(146 172) scale(0)"/>
+  <g id="buyutec-m"><path d="M216 121 270 146" stroke="#0F1F35" stroke-width="27" stroke-linecap="round"/><path d="M216 121 270 146" stroke="#C4506E" stroke-width="16" stroke-linecap="round"/><ellipse cx="146" cy="92" rx="72" ry="41" fill="#CDE4FF" fill-opacity=".26" stroke="#0F1F35" stroke-width="20"/><ellipse cx="146" cy="92" rx="72" ry="41" fill="none" stroke="#D9EAFF" stroke-width="10"/><path d="M92 86C98 72 114 63 134 60M146 59H153" stroke="#fff" stroke-opacity=".75" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+</svg>

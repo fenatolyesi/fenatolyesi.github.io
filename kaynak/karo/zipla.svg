@@ -1,0 +1,7 @@
+<!-- kagit:#F7E7B4; yazi:#3A2A12 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 178H1200V194H-900Z" fill="#EBD798"/>
+  <path d="M-900 192H1200V900H-900Z" fill="#D9A566"/><path d="M-900 207H1200M-900 226H1200" stroke="#BC8747" stroke-width="3"/><path d="M-900 192H1200" stroke="#3A2A12" stroke-width="5"/>
+  <path d="M46 52Q63.2 52 80.4 164Q107.5 25.1 134.5 164Q155.9 77.9 177.2 164Q194.0 110.6 210.8 164Q224.0 130.9 237.2 164Q247.6 143.5 258.0 164" fill="none" stroke="#3A2A12" stroke-width="3.500" stroke-linecap="round" stroke-dasharray=".1 9" opacity=".6"/>
+  <g id="zipla-top" transform="translate(46 52)"><g id="zipla-ic"><circle r="28" fill="#7B5CC9"/><path d="M-27.100-7H27.100A28 28 0 0 1 27.100 7H-27.100A28 28 0 0 1-27.100-7Z" fill="#EDE5FC" stroke="#3A2A12" stroke-width="3"/><circle r="28" fill="none" stroke="#3A2A12" stroke-width="5"/></g></g>
+</svg>

@@ -1,0 +1,16 @@
+<!-- kagit:#BCE3D0; yazi:#12382C -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 178C-640 158-300 184-40 166S180 156 340 172 760 180 1200 162V900H-900Z" fill="#A9D8C1"/>
+  <path d="M-900 199H1200V223H-900Z" fill="#AEB9C4" stroke="#12382C" stroke-width="5"/><path id="bisiklet-yol" d="M-890 211.500H1300" stroke="#E9F6EF" stroke-width="4" stroke-dasharray="27 22.480"/>
+  <g stroke="#12382C" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g id="bisiklet-t1" transform="translate(106.0 172.5)"><circle r="31" fill="#E9F6EF" stroke-width="6.500"/><path d="M-31 0H31M0-31V31M-22-22 22 22M-22 22 22-22" stroke-width="3"/></g><g id="bisiklet-t2" transform="translate(192.8 172.5)"><circle r="31" fill="#E9F6EF" stroke-width="6.500"/><path d="M-31 0H31M0-31V31M-22-22 22 22M-22 22 22-22" stroke-width="3"/></g>
+    <path id="bisiklet-ad" d="M129.8 111.6L159.3 138.5L132.6 169.0" fill="none" stroke="#12382C" stroke-width="17.5"/><path id="bisiklet-ai" d="M129.8 111.6L159.3 138.5L132.6 169.0" fill="none" stroke="#3A4258" stroke-width="8.5"/><path id="bisiklet-ap" d="M129.6 170.5L139.6 170.5" stroke-width="8"/>
+    <path d="M106.0 172.5L143.8 173.1L129.8 125.6L106.0 172.5" fill="none" stroke="#12382C" stroke-width="13.5"/><path d="M106.0 172.5L143.8 173.1L129.8 125.6L106.0 172.5" fill="none" stroke="#2F6FB5" stroke-width="4.5"/><path d="M143.8 173.1L174.6 134.0L129.8 125.6" fill="none" stroke="#12382C" stroke-width="13.5"/><path d="M143.8 173.1L174.6 134.0L129.8 125.6" fill="none" stroke="#2F6FB5" stroke-width="4.5"/><path d="M192.8 172.5L178.8 120.0" fill="none" stroke="#12382C" stroke-width="13.5"/><path d="M192.8 172.5L178.8 120.0" fill="none" stroke="#2F6FB5" stroke-width="4.5"/>
+    <path d="M120.0 122.8L138.2 122.8" stroke-width="9"/><path d="M171.8 115.1L185.8 117.2" stroke-width="7"/>
+    <path d="M129.8 111.6L159.2 68.2" fill="none" stroke="#12382C" stroke-width="30.0"/><path d="M129.8 111.6L159.2 68.2" fill="none" stroke="#E2C04F" stroke-width="21.0"/>
+    <path id="bisiklet-od" d="M129.8 111.6L160.6 137.0L155.0 177.2" fill="none" stroke="#12382C" stroke-width="18.5"/><path id="bisiklet-oi" d="M129.8 111.6L160.6 137.0L155.0 177.2" fill="none" stroke="#4B546E" stroke-width="9.5"/><path id="bisiklet-op" d="M152.0 178.7L162.0 178.7" stroke-width="8"/><circle cx="143.8" cy="173.1" r="4.500" fill="#12382C" stroke="none"/>
+    <path d="M157.8 73.8L167.6 96.2L181.6 115.1" fill="none" stroke="#12382C" stroke-width="17.0"/><path d="M157.8 73.8L167.6 96.2L181.6 115.1" fill="none" stroke="#E9B48C" stroke-width="8.0"/>
+    <circle cx="169.7" cy="46.5" r="18.200" fill="#E9B48C" stroke-width="5"/><path d="M149.1 42.6A19.4 19.4 0 1 1 187.7 41.4Z" fill="#2F6FB5" stroke-width="5"/>
+    <circle cx="178.1" cy="47.9" r="2.800" fill="#12382C" stroke="none"/><path d="M179.9 53.7A5.900 5.900 0 0 1 172.4 56.6" stroke-width="3.200"/>
+  </g>
+</svg>

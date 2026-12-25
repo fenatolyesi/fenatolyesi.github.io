@@ -1,0 +1,1 @@
+{ sure: 3.9, ciz: function (t) { var a = Math.min(1, t * t / .35), b = Math.min(1, t / 2.2), g = 1 - yum((t - 3) / .8), w = Math.sin(t * 4.2) * (b < 1 ? 1 : 0) * Math.min(1, t * 2); ko('top4', 72, ara(56, 190, a * g)); ko('tuy4', 158 + 9 * w, ara(52, 202, b * g), 14 * w); } }

@@ -1,0 +1,25 @@
+<!-- kagit:#24343F; yazi:#F1F7FA -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g fill="#DCE9F2"><circle cx="26" cy="52" r="2"/><circle cx="54" cy="104" r="1.6"/><circle cx="18" cy="150" r="1.6"/><circle cx="272" cy="44" r="2"/><circle cx="286" cy="112" r="1.6"/><circle cx="250" cy="88" r="1.4"/><circle cx="-34" cy="80" r="1.8"/><circle cx="334" cy="70" r="1.8"/></g>
+  <g id="uzayses-pat" stroke="#0D171D" stroke-linejoin="round"><path d="M0 -40 9 -17 29 -29 20 -8 42 0 20 9 29 29 9 18 0 41 -9 18 -29 29 -20 9 -42 0 -20 -8 -29 -29 -9 -17Z" fill="#FFC93C" stroke-width="5"/><path d="M0 -20 5 -7 17 -5 8 4 11 17 0 10 -11 17 -8 4 -17 -5 -5 -7Z" fill="#FFF6DA" stroke="none"/></g>
+  <g id="uzayses-govde">
+    <rect x="58" y="150" width="184" height="100" rx="20" fill="#9FB0BC" stroke="#0D171D" stroke-width="5"/>
+    <path d="M52 250C52 212 74 192 108 188H192C226 192 248 212 248 250Z" fill="#F6F8FA" stroke="#0D171D" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 222H240" stroke="#D9365E" stroke-width="9"/>
+    <circle cx="150" cy="114" r="84" fill="#F6F8FA" stroke="#0D171D" stroke-width="5"/>
+    <ellipse cx="150" cy="118" rx="66" ry="60" fill="#4F86AA" stroke="#0D171D" stroke-width="5"/>
+    <clipPath id="uzayses-cam"><ellipse cx="150" cy="118" rx="63.500" ry="57.500"/></clipPath>
+    <g clip-path="url(#uzayses-cam)">
+      <path d="M104 190C104 172 122 166 150 166S196 172 196 190Z" fill="#E6EDF2"/>
+      <g id="uzayses-bas">
+        <path d="M108 122C96 112 100 94 111 90 110 76 126 68 136 74 142 62 162 62 168 74 180 68 194 78 190 91 202 96 203 112 192 122 194 146 180 150 176 142H124C120 150 106 146 108 122Z" fill="#23180F" stroke="#0D171D" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M116 116C116 98 130 92 150 92S184 98 184 116C184 146 170 160 150 160S116 146 116 116Z" fill="#E9B48C" stroke="#0D171D" stroke-width="4"/>
+        <g stroke="#0D171D" stroke-width="4" stroke-linecap="round" fill="none"><path id="uzayses-kas" d="M126 104Q132 99 139 103M161 103Q168 99 174 104"/></g>
+        <g id="uzayses-goz" fill="#0D171D"><circle cx="134" cy="116" r="4.800"/><circle cx="166" cy="116" r="4.800"/></g>
+        <circle cx="125" cy="130" r="6" fill="#F08F7E" opacity=".6"/><circle cx="175" cy="130" r="6" fill="#F08F7E" opacity=".6"/>
+        <ellipse id="uzayses-agiz" cx="150" cy="138" fill="#7A2338" stroke="#0D171D" stroke-width="4"/>
+      </g>
+    </g>
+    <path d="M100 100C106 84 118 74 132 69" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+  </g>
+</svg>

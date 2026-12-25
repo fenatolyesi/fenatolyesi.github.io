@@ -1,0 +1,21 @@
+FEN ATÖLYESİ: {{SAYI}} KISA FEN DERSİ
+
+NASIL AÇILIR?
+1. Önce zip dosyasını bir klasöre çıkarın. Zip’in içinden açılırsa derslerin bağlantıları çalışmaz.
+2. Klasördeki index.html dosyasına çift tıklayın. Tarayıcıda açılır, kurulum gerekmez.
+Dersler internetsiz çalışır. Yalnız PhET simülasyonları ve bir video internet ister.
+
+İÇİNDE NE VAR?
+index.html      {{HAZIR}} ders: 5. sınıftan {{S5}}, 6. sınıftan {{S6}}, 7. sınıftan {{S7}}, 8. sınıftan {{S8}}, meraklısına {{SM}}
+ileri.html      İleri paket, {{IHAZIR}} ders: zaman, kara delik, kuantum, entropi, evrenin genişlemesi
+kilavuz.html    Online derste nasıl kullanılır? Dört adımda
+ogretmen.html   Öğretmen notları: son soruların cevapları, sık yanılgılar, sınıfta yapılacak küçük deneyler
+qr.html         Dersleri telefonda açan kartlar. Derslerin internetteki sayfasından yazdırılır
+
+Her ders beş adım: Tahmin et, dene, başar, adını koy, konuş.
+Turuncu olan her şey tutulabilir ya da basılabilir.
+Sunum yaparken klavyenin sağ okuna ya da kumandanın ileri tuşuna basınca sıradaki hareket kendiliğinden oynar.
+Üç derste ses var: “Uzayda patlama”, “İnce ses” ve “Yarasa”. Sol üstteki küçük hoparlör sesi kapatır, dersler sessiz de anlaşılır.
+
+Yazı tipi: Lexend (SIL Open Font License)
+Simülasyonlar: PhET Interactive Simulations, University of Colorado Boulder, CC BY-NC 4.0 (https://phet.colorado.edu)

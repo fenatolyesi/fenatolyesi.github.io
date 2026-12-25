@@ -1,0 +1,12 @@
+<!-- kagit:#F9D976; yazi:#3B2A10 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path d="M-900 168C-600 150-300 178-60 160S160 152 320 166 700 176 1200 158V900H-900Z" fill="#A9CB74"/><path d="M-900 184H1200V210H-900Z" fill="#C6E095"/>
+      <g id="halat-hep" stroke="#3B2A10" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke-width="5"><ellipse cx="164" cy="104" rx="42" ry="29" fill="#85779B"/><path d="M172 78 168 90M186 82 181 94M198 92 192 102" stroke="#6B5E82" stroke-width="6" fill="none"/><path d="M107 90 107 66 124 78ZM143 90 143 66 126 78Z" fill="#85779B"/><ellipse cx="125" cy="97" rx="22" ry="19" fill="#85779B"/><path d="M111 94Q116 100 121 94M130 94Q135 100 140 94" fill="none" stroke-width="4"/><path d="M122 104H129L125.500 108Z" fill="#E9A3AC" stroke-width="2.500"/></g>
+        <path d="M-900 128H62L98 142" fill="none" stroke-width="16"/><path d="M-900 128H62L98 142" fill="none" stroke="#FFF4DC" stroke-width="8.500"/><path d="M-900 128H62L98 142" fill="none" stroke="#B58A4E" stroke-width="8.500" stroke-linecap="butt" stroke-dasharray="2.500 8"/><path d="M1200 128H238L202 142" fill="none" stroke-width="16"/><path d="M1200 128H238L202 142" fill="none" stroke="#FFF4DC" stroke-width="8.500"/><path d="M1200 128H238L202 142" fill="none" stroke="#B58A4E" stroke-width="8.500" stroke-linecap="butt" stroke-dasharray="2.500 8"/>
+        <path d="M96 118H204L194 170H106Z" fill="#5B9BD5" stroke-width="5"/><path d="M99 134H201" stroke-width="3.500"/>
+        <g id="halat-t1"><circle r="20" fill="#F3E3B4" stroke-width="5.500"/><path d="M-17 0H17M-8.500-14.700 8.500 14.700M8.500-14.700-8.500 14.700" stroke-width="3.500"/></g><g id="halat-t2"><circle r="20" fill="#F3E3B4" stroke-width="5.500"/><path d="M-17 0H17M-8.500-14.700 8.500 14.700M8.500-14.700-8.500 14.700" stroke-width="3.500"/></g>
+        <path d="M-900 150-30 150 14 134" fill="none" stroke-width="29"/><path d="M-900 150-30 150 10 135.500" fill="none" stroke="#3F8F8A" stroke-width="19"/><circle cx="26" cy="129" r="14" fill="#B97B4E" stroke-width="4.500"/><circle cx="48" cy="128" r="13" fill="#B97B4E" stroke-width="4.500"/>
+        <path d="M1200 150 330 150 286 134" fill="none" stroke-width="29"/><path d="M1200 150 330 150 290 135.500" fill="none" stroke="#7259B8" stroke-width="19"/><circle cx="274" cy="129" r="14" fill="#E9B48C" stroke-width="4.500"/><circle cx="252" cy="128" r="13" fill="#E9B48C" stroke-width="4.500"/>
+      </g>
+    </svg>

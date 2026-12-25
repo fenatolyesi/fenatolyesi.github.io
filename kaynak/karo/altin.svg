@@ -1,0 +1,9 @@
+<!-- kagit:#3A2A14; yazi:#FFF6DF -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs><clipPath id="altin-kes"><path d="M25 193L54 110 86 70H230L276 148 240 193Z"/></clipPath><clipPath id="altin-yari"><path id="altin-perde" d="M0 0Z"/></clipPath></defs>
+<path d="M-900 192H1200V900H-900Z" fill="#26190A"/><path d="M-900 192H1200" stroke="#1C1307" stroke-width="5"/>
+<g stroke="#1C1307" stroke-width="5" stroke-linejoin="round"><path d="M25 192L54 110H211L240 192Z" fill="#F2C94C"/><path d="M54 110L86 70H230L211 110Z" fill="#FBE38F"/><path d="M211 110L230 70 276 148 240 192Z" fill="#CF9A2B"/><path d="M79 131H187L198 168H66Z" fill="none" stroke="#CF9A2B"/></g>
+<g clip-path="url(#altin-yari)" stroke="#1C1307" stroke-width="5" stroke-linejoin="round"><path d="M25 192L54 110H211L240 192Z" fill="#767C8C"/><path d="M54 110L86 70H230L211 110Z" fill="#949BAB"/><path d="M211 110L230 70 276 148 240 192Z" fill="#575D6B"/><path d="M79 131H187L198 168H66Z" fill="none" stroke="#575D6B"/></g>
+<g clip-path="url(#altin-kes)"><path id="altin-isik" d="M0 0Z" fill="#fff" opacity="0"/></g>
+<g fill="#FFFBE8"><g transform="translate(58 58)"><path id="altin-p1" d="M0-25L5-5 25 0 5 5 0 25-5 5-25 0-5-5Z"/></g><g transform="translate(266 46)"><path id="altin-p2" d="M0-17L3.5-3.5 17 0 3.5 3.5 0 17-3.5 3.5-17 0-3.5-3.5Z"/></g><g transform="translate(28 104)"><path id="altin-p3" d="M0-11L2.5-2.5 11 0 2.5 2.5 0 11-2.5 2.5-11 0-2.5-2.5Z"/></g></g>
+</svg>

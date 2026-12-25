@@ -1,0 +1,10 @@
+<!-- kagit:#A8C8EA; yazi:#17304F -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 150C-600 96-420 140-200 128S60 92 180 118 420 140 620 108 900 130 1200 104V900H-900Z" fill="#97BAE1"/>
+  <path d="M-900 168H1200V900H-900Z" fill="#fff"/><path d="M-900 168H1200" stroke="#17304F" stroke-width="5"/><path d="M22 192h30M210 206h36M90 216h26M-60 208h34M340 194h40M430 214h30" stroke="#DCE8F6" stroke-width="5" stroke-linecap="round"/>
+  <g id="kar-toz" fill="#fff" stroke="#7C9FCB" stroke-width="3" opacity="0"><circle id="kar-t1" r="6"/><circle id="kar-t2" r="4.500"/><circle id="kar-t3" r="5"/><circle id="kar-t4" r="6"/></g>
+  <g id="kar-ayak" transform="translate(150 158)" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse rx="118" ry="25" fill="#FBF1D8" stroke="#17304F" stroke-width="17"/><path d="M-92-14-58 20M-62-20-18 23M-26-23 22 23M14-24 60 20M52-22 90 14M92-14 58 20M62-20 18 23M26-23-22 23M-14-24-60 20M-52-22-90 14" stroke="#A8743C" stroke-width="3.500"/><ellipse rx="118" ry="25" fill="none" stroke="#D9A566" stroke-width="8"/>
+    <path d="M-44 8-38-92H26L28-52C62-48 70-26 70 8Z" fill="#7C4B34" stroke="#17304F" stroke-width="5"/><path d="M-42 5H68" stroke="#17304F" stroke-width="10"/><path d="M34-34 22-26M46-28 36-18" stroke="#17304F" stroke-width="4"/><rect x="-50" y="-116" width="88" height="30" rx="14" fill="#F7F2EA" stroke="#17304F" stroke-width="5"/>
+  </g>
+</svg>

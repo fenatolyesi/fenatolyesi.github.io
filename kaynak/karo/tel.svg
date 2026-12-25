@@ -1,0 +1,15 @@
+<!-- kagit:#4A2233; yazi:#FFF4EA -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <circle id="tel-parla" cx="92" cy="62" r="82" fill="#FFE9A8" opacity="0"/>
+  <path d="M-900 150H1200V300H-900Z" fill="#B98A56" stroke="#240D18" stroke-width="5"/>
+  <path d="M-900 166H188" stroke="#240D18" stroke-width="10"/><path d="M-900 166H188" stroke="#93A3C9" stroke-width="3"/><circle cx="190" cy="166" r="5.9" fill="#E3B55B" stroke="#240D18" stroke-width="3.600"/><path d="M-900 187H188" stroke="#240D18" stroke-width="14"/><path d="M-900 187H188" stroke="#93A3C9" stroke-width="7"/><circle cx="190" cy="187" r="7.9" fill="#E3B55B" stroke="#240D18" stroke-width="3.600"/><path d="M-900 212H188" stroke="#240D18" stroke-width="21"/><path d="M-900 212H188" stroke="#93A3C9" stroke-width="14"/><circle cx="190" cy="212" r="11.4" fill="#E3B55B" stroke="#240D18" stroke-width="3.600"/>
+  <g fill="none"><path d="M60 143C30 143 10 141-900 141" stroke="#240D18" stroke-width="12"/><path d="M60 143C30 143 10 141-900 141" stroke="#EDE7F2" stroke-width="6"/></g>
+  <path d="M48 136H136V150H48Z" fill="#8C93AD" stroke="#240D18" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(-20)">
+  <path id="tel-cam" d="M84 95.900A44 44 0 1 1 140 95.900C134 102.500 128.300 104.200 127.800 111.300H96.200C95.700 104.200 90 102.500 84 95.900Z" fill="#846070" stroke="#240D18" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M104 112 102 87 94.400 64.500M129.600 64.500 122 87 120 112" fill="none" stroke="#240D18" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><path id="tel-sar" d="M94.400 64.500 98.800 59.500 103.200 69 107.600 59.500 112 69 116.400 59.500 120.800 69 125.200 59.500 129.600 64.500" fill="none" stroke="#240D18" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 111H128V139H96Z" fill="#C9CFDD" stroke="#240D18" stroke-width="5" stroke-linejoin="round"/><path d="M97 120 127 116M97 127 127 123M97 134 127 130" stroke="#240D18" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke-linecap="round"><path id="tel-ip1" stroke="#240D18" stroke-width="12"/><path id="tel-ip2" stroke="#EDE7F2" stroke-width="6"/></g>
+  <g id="tel-mandal" stroke="#240D18" stroke-linejoin="round"><path d="M1.600 8 8 6.500 11.500-20H1.600ZM-1.600 8-8 6.500-11.500-20H-1.600Z" fill="#C9CFDD" stroke-width="4"/><rect x="-14" y="-60" width="28" height="43" rx="9" fill="#FF7033" stroke-width="5"/><path d="M-5-47H5M-5-39H5M-5-31H5" stroke-width="3.600" stroke-linecap="round"/></g>
+</svg>

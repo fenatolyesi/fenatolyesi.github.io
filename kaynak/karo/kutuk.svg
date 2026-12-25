@@ -1,0 +1,8 @@
+<!-- kagit:#F3D5DF; yazi:#45172E -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 132H1200V900H-900Z" fill="#98D1EC"/>
+  <g id="kutuk-log" transform="translate(112 143)"><path d="M-90-37H78A13 37 0 0 1 78 37H-90A13 37 0 0 1-90-37Z" fill="#94623F" stroke="#45172E" stroke-width="5" stroke-linejoin="round"/><path d="M-84-22h30M-34-25h26M12-20h34M-70-6h24M24-4h30M-88 10h34M-30 13h34M22 14h26M-64 26h30M-10 27h36" fill="none" stroke="#6C4226" stroke-width="4" stroke-linecap="round"/><ellipse cx="-14" cy="-6" rx="13" ry="7.500" fill="#EFCB95" stroke="#6C4226" stroke-width="3.500"/><ellipse cx="78" rx="13" ry="37" fill="#EFCB95" stroke="#45172E" stroke-width="5"/><ellipse cx="78" rx="8" ry="24" fill="none" stroke="#B88450" stroke-width="3"/><ellipse cx="78" rx="3.500" ry="10" fill="none" stroke="#B88450" stroke-width="3"/></g>
+  <g id="kutuk-civi" transform="translate(252 76)"><path d="M-5-32H5V20L0 36-5 20ZM-15-40H15V-31H-15Z" fill="#8E99AE" stroke="#45172E" stroke-width="4.500" stroke-linejoin="round"/></g>
+  <g id="kutuk-damla" fill="#98D1EC" stroke="#1F6391" stroke-width="3" opacity="0"><circle id="kutuk-d1" r="6"/><circle id="kutuk-d2" r="4.500"/><circle id="kutuk-d3" r="5"/></g>
+  <path d="M-900 132H1200V900H-900Z" fill="#3F97C9" opacity=".3"/><path d="M-900 132H1200" stroke="#1F6391" stroke-width="5"/>
+</svg>

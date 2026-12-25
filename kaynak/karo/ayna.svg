@@ -1,0 +1,8 @@
+<!-- kagit:#1F3D3A; yazi:#F1FAF4 -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><radialGradient id="ayna-g"><stop offset="0" stop-color="#FFFBE8" stop-opacity=".95"/><stop offset=".32" stop-color="#FFE27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>
+  <g stroke-linejoin="round" fill="none"><path d="M-900 126H172V22H262V212H-900" stroke="#0B1D1B" stroke-width="27"/><path d="M-900 126H172V22H262V212H-900" stroke="#5C8C83" stroke-width="18"/><path d="M-900 126H172V22H262V212H-900Z" fill="#2F5A54" stroke="#0B1D1B" stroke-width="5"/></g>
+  <g id="ayna-goz"><ellipse cx="203" cy="62" rx="12" ry="9.500" fill="#D6F59B" transform="rotate(-12 203 62)"/><ellipse cx="233" cy="62" rx="12" ry="9.500" fill="#D6F59B" transform="rotate(12 233 62)"/><g id="ayna-bebek" fill="#0B1D1B"><ellipse cx="203" cy="62" rx="3" ry="8"/><ellipse cx="233" cy="62" rx="3" ry="8"/></g></g>
+  <g id="ayna-isik" opacity="0" stroke-linecap="round" fill="none"><g id="ayna-yol"><path d="M96 169H258" pathLength="1" stroke="#FFE27A" stroke-opacity=".2" stroke-width="20"/><path d="M96 169H258" pathLength="1" stroke="#FFE27A" stroke-opacity=".5" stroke-width="11"/><path d="M96 169H258" pathLength="1" stroke="#FFFBE8" stroke-width="4.500"/></g><circle id="ayna-leke" cx="260" cy="169" r="34" fill="url(#ayna-g)"/><circle cx="96" cy="169" r="28" fill="url(#ayna-g)"/></g>
+  <g stroke="#0B1D1B" stroke-width="5" stroke-linejoin="round"><rect x="12" y="155" width="58" height="28" rx="7" fill="#4E8FD0"/><path d="M66 155 90 144H97V194H90L66 183Z" fill="#C9D5DA"/></g><rect x="28" y="163" width="20" height="12" rx="6" fill="#0B1D1B"/>
+</svg>

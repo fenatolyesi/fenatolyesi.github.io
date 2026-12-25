@@ -1,0 +1,11 @@
+<!-- kagit:#CBE3B4; yazi:#1F3A1C -->
+<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 212H1200V900H-900Z" fill="#A5C689"/><path d="M-900 212H1200" stroke="#1F3A1C" stroke-width="5"/><path d="M240-900H1200V212H240Z" fill="#F7EEDD" stroke="#1F3A1C" stroke-width="5"/><path d="M240 194H1200V212H240Z" fill="#CDB595" stroke="#1F3A1C" stroke-width="5"/>
+  <path id="duvar-arka" fill="none" stroke="#1F3A1C" stroke-width="13" stroke-linecap="round"/><path id="duvar-arka2" fill="none" stroke="#5B3626" stroke-width="7.500" stroke-linecap="round"/>
+  <path d="M40 212C40 186 54 176 78 176C102 176 116 186 116 212Z" fill="#7D58A6" stroke="#1F3A1C" stroke-width="5" stroke-linejoin="round"/><path d="M69 158H87V178H69Z" fill="#E9B48C" stroke="#1F3A1C" stroke-width="5"/>
+  <path d="M42 126C36 150 36 170 34 190M46 118C40 146 42 168 43 192M52 112C46 140 48 160 51 186" fill="none" stroke="#1F3A1C" stroke-width="13" stroke-linecap="round"/><path d="M42 126C36 150 36 170 34 190M46 118C40 146 42 168 43 192M52 112C46 140 48 160 51 186" fill="none" stroke="#5B3626" stroke-width="7.500" stroke-linecap="round"/>
+  <circle cx="78" cy="130" r="33" fill="#E9B48C" stroke="#1F3A1C" stroke-width="5"/><circle cx="68" cy="134" r="3.600" fill="#1F3A1C"/><circle cx="90" cy="134" r="3.600" fill="#1F3A1C"/><path d="M70 145Q79 153 88 145" fill="none" stroke="#1F3A1C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M43 128C42 104 58 92 78 92C98 92 114 104 113 128C104 120 92 113 80 112C66 113 52 120 43 128Z" fill="#5B3626" stroke="#1F3A1C" stroke-width="5" stroke-linejoin="round"/>
+  <path id="duvar-sac" fill="none" stroke="#1F3A1C" stroke-width="13" stroke-linecap="round"/><path id="duvar-sac2" fill="none" stroke="#5B3626" stroke-width="7.500" stroke-linecap="round"/>
+  <g id="duvar-balon"><path d="M-6 52L0 42L6 52Z" fill="#FF7033" stroke="#1F3A1C" stroke-width="4" stroke-linejoin="round"/><path d="M0 44C-14 38-38 22-38-6A38 38 0 0 1 38-6C38 22 14 38 0 44Z" fill="#FF7033" stroke="#1F3A1C" stroke-width="5" stroke-linejoin="round"/><path d="M-24-10Q-22-26-8-31" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".8"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<!-- kagit:#CFE6EC; yazi:#1E2A4F -->
+<svg viewBox="0 152 300 236" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path d="M-900 262C-600 236-420 330-200 300S60 250 180 292 420 330 620 282 900 300 1200 262V900H-900Z" fill="#BCDAE2"/>
+  <path id="zemin" d="M-900 146H-90C40 146 60 372 158 372 246 372 262 190 420 190H1200V900H-900Z" fill="#1E2A4F"/>
+  <g stroke="#1E2A4F" stroke-linecap="round" stroke-linejoin="round"><path d="M250 276V196" stroke-width="5.5"/><path d="M250 196 296 211 250 228Z" fill="#FF7033" stroke-width="4"/></g>
+  <g id="top1"><circle r="21" fill="#fff" stroke="#1E2A4F" stroke-width="4"/><path d="M9-9A12.5 12.5 0 0 1 9 9" fill="none" stroke="#1E2A4F" stroke-width="3.4" stroke-linecap="round"/></g>
+</svg>
