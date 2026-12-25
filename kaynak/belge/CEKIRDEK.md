@@ -92,7 +92,7 @@ Bir adım en çok beş alanı olan bir nesnedir:
 
 Bundan dört kural çıkar:
 
-- Her adım sıfırdan kurulmalı. Öğretmen noktalara basarak, QR okutan çocuk `AD.html#3` adresiyle doğrudan üçüncü adıma girebilir.
+- Her adım sıfırdan kurulmalı. Öğretmen noktalara basarak, QR okutan çocuk `AD.html#3` adresiyle doğrudan üçüncü adıma girebilir. Ders zaten açıkken adresin sonu değişirse de o adıma geçer.
 - `yerles` eski adımın değişkenleriyle çalışır, çünkü `gir`den önce çağrılır. Ölçüler sahneye bağlıysa `gir` içinde değişkenleri kurduktan sonra bir kez daha `yerles()` çağır.
 - Eski tutamağı tutan değişkeni `sifirla` içinde `null` yap, yoksa silinmiş tutamak çizilmeyi sürdürür.
 - `this.ileri` her `gir` çağrısında yeniden kurulmalı, çünkü çekirdek onu kullanınca siler.

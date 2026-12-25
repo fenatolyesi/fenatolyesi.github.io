@@ -287,7 +287,7 @@ Bir ders bu sınırı bilerek aşıyorsa (örnek: `canta` içindeki Mars ve Jüp
 
 ## 14. Denenmemiş olanlar, açık işler, kararlar
 
-**Hiç denenmedi:** gerçek öğrenciyle ders, gerçek telefon ve tablet, okul tahtası, gerçek bir görüntülü görüşme. Aralık 2026'da bilgisayarda denenenler: Chrome, Firefox ve iPhone'un tarayıcı motoru (WebKit) ile 48 dersin hepsi, 360 pikselden 1920 piksele 13 ekran boyu. İlk gerçek sınıftan gelen gözlem bu nottaki her tahminden değerlidir: Sahibinden iste, gerekirse kuralı değiştir.
+**Hiç denenmedi:** gerçek öğrenciyle ders, gerçek tablet, okul tahtası, gerçek bir görüntülü görüşme. Gerçek telefonda yalnız bir kez denendi: Sahibi 25 Aralık 2026'da ekrandaki kareyi okuttu, çalıştığını söyledi (telefonun türü bilinmiyor). Aralık 2026'da bilgisayarda denenenler: Chrome, Firefox ve iPhone'un tarayıcı motoru (WebKit) ile 48 dersin hepsi, 360 pikselden 1920 piksele 13 ekran boyu. İlk gerçek sınıftan gelen gözlem bu nottaki her tahminden değerlidir: Sahibinden iste, gerekirse kuralı değiştir.
 
 **Açık fikirler:** `dersler.py` içinde dosyası boş 13 "meraklısına" sorusu ve 8 ileri paket önerisi. Bilerek dışarıda bırakılanlar: eşit alanlar, iki kaynaklı girişim, moleküllerin ışığı soğurması, çekirdek kararlılığı (programda yok, bu yaşa ağır bulundu).
 

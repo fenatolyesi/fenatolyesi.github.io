@@ -245,6 +245,8 @@
     var hazir = false, bir = function () { if (!hazir) { hazir = true; basla(); } };
     if (document.fonts && document.fonts.load) { document.fonts.load('20px Lexend').then(bir, bir); setTimeout(bir, 900); } else bir();
     window.addEventListener('resize', olc);
+    // ders açıkken aynı dersin başka adımına bağlantı gelirse (öğretmen yeni adımda QR'ı bir daha gösterdi, telefon açık sekmeyi kullandı)
+    window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (!hazir || !n || n - 1 === S.i) return; S.kapat(); if (window.QR && QR.acikMi()) QR.kapat(); S.git(n - 1); });
     window.addEventListener('keydown', function (e) {
       if ($('kat').classList.contains('acik')) { if (e.key === 'Escape') S.kapat(); return; }
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); S.ileri(); }
