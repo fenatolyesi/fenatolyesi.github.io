@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Potansiyel ve kinetik enerji</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2544'/%3E%3Cpath d='M4 9C11 9 11 23 16 23S21 9 28 9' fill='none' stroke='%23FFC93C' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Fen Atölyesi: sunum, simülasyon ve sorularla tek konuluk ders.">
+<meta property="og:title" content="Potansiyel ve kinetik enerji"><meta property="og:description" content="Fen Atölyesi: sunum, simülasyon ve sorularla tek konuluk ders.">
+<style>
+@font-face{font-family:"Merriweather Sans";src:url(data:font/woff2;base64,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) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Merriweather Sans";src:url(data:font/woff2;base64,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) format("woff2");font-weight:700;font-display:block}
+/* --b bütün ölçülerin birimidir: 1366 x 768'lik slaytta 1 b = 13,66 piksel. Başlık 50, metin 38, en küçük yazı 30 piksel.
+   Oranlar her ekranda aynı kalır; arka sıra ve telefondan izlenen online ders için bundan küçük yazı kullanılmaz. */
+:root{--b:min(1vw,1.86vh);--kagit:#F7F9FC;--ink:#1B2544;--sonuk:#4B5670;--cizgi:#D3DBE8;--mavi:#3B7DD8;--sari:#FFC93C;--kirmizi:#D9364F;--tut:#FF7033;--yesil:#1F7A57;--yazitipi:"Merriweather Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overscroll-behavior:none}
+body{overflow:hidden}
+body{font-family:var(--yazitipi);font-size:calc(2.8*var(--b));line-height:1.38;color:var(--ink);background:var(--kagit);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;font-variant-ligatures:no-common-ligatures}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.gizli{visibility:hidden;opacity:0!important}
+.gor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus{outline:none}
+:focus-visible{outline:4px solid var(--mavi);outline-offset:3px}
+
+/* Alt satır: Geri, ders yolu, Devam. Her slaytta aynı yerde, tek satır; ekranın üstünde düğme yoktur (uzun tahtada erişilsin, görüntülü derste örtülmesin) */
+#alt{display:flex;align-items:center;gap:calc(1*var(--b));padding:0 calc(3.2*var(--b)) calc(1.7*var(--b));height:calc(7.6*var(--b));font-size:calc(2*var(--b))}
+#alt>button{border:0;background:none;height:calc(4.9*var(--b));border-radius:calc(.9*var(--b));flex:none}
+#geri{padding:0 1.1em;border:calc(.2*var(--b)) solid var(--cizgi)!important}
+#devam{min-width:calc(18*var(--b));padding:0 1em;justify-content:center;background:var(--ink)!important;color:#fff;font-weight:700;display:flex;align-items:center;gap:.6em}
+#devam svg{width:.8em;height:.8em}
+#alt>button:disabled{opacity:.3;cursor:default}
+#alt .kucuk{width:calc(4.4*var(--b));display:grid;place-items:center;color:var(--sonuk);margin-left:calc(-.6*var(--b))}
+#alt .kucuk svg{width:56%;height:56%}
+#yol{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
+#yol button{display:flex;align-items:center;gap:.4em;border:0;background:none;height:calc(4.9*var(--b));color:var(--sonuk);white-space:nowrap}
+#yol{gap:calc(1.5*var(--b))}
+#ogr{position:absolute;right:calc(3.2*var(--b));top:calc(2.7*var(--b));z-index:2}
+#yol i{width:.72em;height:.72em;border-radius:50%;border:calc(.2*var(--b)) solid var(--sonuk)}
+#yol .gecti i{background:var(--sonuk)}
+#yol .simdi{color:var(--ink);font-weight:700}
+#yol .simdi i{background:var(--ink);border-color:var(--ink)}
+
+/* Slayt: başlık üstte, söz solda, resim sağda */
+#sahne{position:relative;min-height:0}
+.slayt{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-rows:auto minmax(0,1fr);column-gap:calc(3*var(--b));padding:calc(2.7*var(--b)) calc(3.2*var(--b)) calc(1*var(--b))}
+.slayt.acik{display:grid;animation:gir .2s ease-out}
+.soru{background:#EAF0FA}
+@keyframes gir{from{opacity:0}}
+h1,h2{font-weight:700;line-height:1.14;letter-spacing:-.018em;text-wrap:balance}
+h2{grid-column:1/-1;font-size:calc(3.7*var(--b));margin-bottom:calc(1.5*var(--b))}
+.soz{align-self:start;display:grid;gap:calc(1.5*var(--b))}
+/* ust: başlığın altında ekranı boydan boya geçen bir satır var; genis: resim de boydan boya */
+.ustsoz{grid-column:1/-1;margin-bottom:.45em}
+.ust{grid-template-rows:auto auto minmax(0,1fr)}.genis .resim,.genis .soz{grid-column:1/-1}
+#enerji{grid-template-rows:auto auto minmax(0,1fr)}
+.slayt:not(#kapak) p{text-wrap:balance}
+@media (min-width:700px){.slayt:not(.ust)>h2{margin-bottom:calc(2.2*var(--b))}}
+.ek{color:var(--sonuk);font-size:calc(2.2*var(--b))}
+.resim{min-height:0;min-width:0;position:relative}
+.resim svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;-webkit-user-select:none;user-select:none}
+svg text{font-family:var(--yazitipi)}
+[data-k]{transition:opacity .2s}
+.telefonda{display:none!important}
+/* Kavramların rengi: kalemle üstü çizilmiş gibi, bütün derste aynı */
+.pot,.kin,.isi{white-space:nowrap;font-weight:700;padding:.03em .16em .08em;margin:0 -.04em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pot{background:#C6DCFA}.kin{background:#FFE28F}.isi{background:#F9C3CB}
+.kural{border-left:calc(.55*var(--b)) solid var(--ink);padding-left:.7em}
+
+/* Kapak */
+#kapak{padding:0;grid-template:1fr/1fr}
+#kapak .soz{position:absolute;left:calc(5*var(--b));top:calc(6*var(--b));z-index:2;gap:calc(1.6*var(--b))}
+#kapak p{max-width:15.5em}
+#kapak h1{font-size:calc(6.4*var(--b));max-width:9.5em}
+#kapak .resim{position:absolute;left:0;right:0;bottom:calc(-7.6*var(--b));height:72%;z-index:-1}
+body[data-slayt=kapak]{overflow:hidden}
+
+/* Numaralı liste */
+.liste{list-style:none;counter-reset:s;display:grid;gap:calc(1.9*var(--b));align-content:start}
+.liste li{counter-increment:s;position:relative;padding-left:1.5em}
+.liste li::before{content:counter(s);font-weight:700;font-size:1.15em;position:absolute;left:0;top:-.1em}
+#ozet .liste{grid-column:1/-1;gap:calc(1.6*var(--b))}
+#ozet li{display:grid;grid-template-columns:minmax(0,1fr) calc(24*var(--b));gap:calc(3*var(--b));align-items:center;min-height:calc(9.8*var(--b))}
+#ozet li::before{top:auto}
+#ozet li p{max-width:24em}
+#ozet li svg{width:100%;height:calc(9.8*var(--b));overflow:visible}
+
+/* Yoklama sorusu */
+.secenekler{display:grid;gap:calc(1.1*var(--b))}
+.secenekler button{font-size:calc(2.65*var(--b));display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.6em;text-align:left;background:#fff;border:calc(.24*var(--b)) solid #B9C5DA;border-radius:calc(1*var(--b));padding:.34em .7em .34em .42em;line-height:1.24;min-height:calc(5*var(--b))}
+.secenekler i{font-style:normal;font-weight:700;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;background:#DFE7F4}
+.secenekler .secili{border-color:var(--ink)}
+.secenekler .secili i{background:var(--ink);color:#fff}
+.secenekler .dogru{border-color:var(--yesil);background:#DDF2E7}
+.secenekler .dogru i{background:var(--yesil);color:#fff}
+.secenekler .sonuk{opacity:.5}
+.dugme{border:0;background:var(--tut);color:var(--ink);font-weight:700;border-radius:calc(1*var(--b));min-height:max(48px,calc(4.9*var(--b)));padding:.3em 1.2em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;justify-self:start}
+
+/* QR ekranı */
+@media (min-width:700px){#telefon{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}}
+.qr{display:grid;place-items:center;align-content:start;gap:calc(.8*var(--b));text-align:center;height:100%}
+.resim .qr svg{position:static;height:calc(29*var(--b));width:auto;aspect-ratio:1;border-radius:calc(1*var(--b))}
+.qr p{font-weight:700}
+.sade{border:calc(.2*var(--b)) solid #B9C5DA;background:#fff;border-radius:calc(.9*var(--b));min-height:max(44px,calc(4.6*var(--b)));padding:0 1em;font-size:calc(2.2*var(--b));justify-self:start}
+
+.halka{animation:davet 1.8s ease-in-out infinite}
+.tutuldu .halka{animation:none}
+@keyframes davet{50%{stroke-opacity:.2}}
+
+/* PhET ve video */
+#kat{position:fixed;inset:0;background:#101833;color:#fff;z-index:20;display:none;grid-template-rows:auto 1fr auto}
+#kat.acik{display:grid}
+#kat header{display:flex;align-items:center;gap:1em;padding:8px 12px;font-size:17px}
+#kat header .dugme{min-height:44px;border-radius:10px}
+#kat header a{margin-left:auto}
+#kat iframe{width:100%;height:100%;border:0;grid-row:2;grid-column:1;z-index:1}
+#kat .bekle{grid-row:2;grid-column:1;place-self:center}
+#kat footer{font-size:12.5px;padding:5px 12px;opacity:.85}
+
+/* Dik telefon: başlık, söz, resim alt alta; altta önce yol, sonra düğmeler */
+@media (max-width:699px) and (orientation:portrait){
+  :root{--b:2.2vw}
+  body{font-size:18px}
+  #alt{flex-wrap:wrap;height:auto;padding:0 16px max(12px,env(safe-area-inset-bottom));gap:8px;font-size:17px;justify-content:space-between}
+  #alt>button{height:52px;border-radius:12px}#devam{flex:1!important;justify-content:center}.kucuk{display:none!important}
+  #yol{order:-1;flex:1 0 100%;justify-content:center}#yol button{height:32px;font-size:15px}#ogr{display:none}#yol{gap:18px}#yol span{display:none}#yol .simdi span{display:inline}#yol i{width:11px;height:11px;border-width:2px}
+  .slayt,.slayt.ust{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding:18px 16px 6px;row-gap:12px;overflow-y:auto}
+  .slayt>*{grid-column:1!important}
+  .slayt.ust:not(.genis){grid-template-rows:auto auto auto minmax(0,1fr)}
+  h2{font-size:26px;margin:0}.ek{font-size:16px}
+  .soz,.liste,.secenekler{gap:12px}.resim{min-height:min(236px,26vh)}
+  .secenekler button{font-size:18px;min-height:52px;border-width:2.5px;border-radius:12px}
+  #ozet li{grid-template-columns:minmax(0,1fr);gap:6px}#ozet li svg{height:76px;width:176px}#ozet li::before{top:-.1em}
+  #kapak{padding:0;overflow:visible}#kapak .soz{left:20px;top:36px;right:20px;gap:14px}#kapak h1{font-size:42px}#kapak .resim{height:54%;bottom:-104px}
+  #telefon .tahtada{display:none!important}#telefon .telefonda{display:block!important}#telefon .soz.telefonda{display:grid!important;min-height:8.6em;align-content:start}
+}
+/* Yan telefon */
+@media (max-height:439px){#telefon .tahtada{display:none!important}#telefon .telefonda{display:block!important}#telefon .soz.telefonda{display:grid!important}#telefon{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}.slayt{padding-top:10px}h2{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.slayt.acik,.halka{animation:none}}
+
+</style>
+</head>
+<body>
+<main id="sahne">
+<!-- başlık: Potansiyel ve kinetik enerji -->
+
+<section class="slayt" id="kapak" data-bolum="0" data-devam="Derse başla">
+  <div class="soz"><h1>Potansiyel ve kinetik enerji</h1><p>Kaykaycı kendini hiç itmeden nasıl hızlanır?</p></div>
+  <a id="ogr" class="ek" href="enerji-ogretmen.html" target="_blank">Öğretmen sayfası</a>
+  <div class="resim"><svg aria-hidden="true"></svg></div>
+</section>
+
+<section class="slayt" id="hedef" data-bolum="0">
+  <h2>Dersin sonunda bu üç soruyu cevaplayacaksın</h2>
+  <ol class="liste">
+    <li>Potansiyel enerji nedir, neye&nbsp;bağlıdır?</li>
+    <li>Kinetik enerji nedir, neye&nbsp;bağlıdır?</li>
+    <li>Biri ötekine nasıl dönüşür?</li>
+  </ol>
+  <div class="resim"><svg aria-hidden="true"></svg></div>
+</section>
+
+<section class="slayt soru ust" id="isinma" data-bolum="0">
+  <h2>Kaykaycı karşı yamaçta nereye kadar çıkar?</h2>
+  <p class="ustsoz">Kendini bırakıyor, hiç itmiyor. Sürtünme yok.</p>
+  <div class="soz">
+    <div class="secenekler"><button>Daha alçağa</button><button>Aynı yüksekliğe</button><button>Daha yükseğe</button></div>
+    <p class="ek">Cevabı deneyle bulacağız.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Çukur bir pistin sol yamacında duran kaykaycı; karşı yamaçta alttan üste doğru A, B ve C işaretleri"></svg></div>
+</section>
+
+<section class="slayt genis" id="enerji" data-bolum="1" data-adim="1">
+  <h2>Enerji nedir?</h2>
+  <div class="soz">
+    <p>Bir şeyi hareket ettirebilme, kaldırabilme ya da ısıtabilme yeteneğidir.</p>
+    <p data-k="1">Bugünkü iki türü: <span class="pot">potansiyel enerji</span> ve <span class="kin">kinetik enerji</span>.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Yuvarlanan top, yük kaldıran vinç ve su ısıtan ocak"></svg></div>
+</section>
+
+<section class="slayt ust" id="potansiyel" data-bolum="1" data-adim="3" data-devam0="Bırak" data-devam1="Ağır topla" data-devam2="Bırak">
+  <h2>Yüksekteki cismin potansiyel enerjisi vardır</h2>
+  <p class="ustsoz" data-yalniz="0 1">İki top birbirinin aynısı. Kumda hangisinin izi daha derin olur?</p>
+  <p class="ustsoz" data-yalniz="2 3">Yükseklik aynı, sağdaki top iki kat ağır. Şimdi hangisi?</p>
+  <div class="soz">
+    <p class="kural" data-k="1">Yükseklik artarsa <span class="pot">potansiyel enerji</span> artar.</p>
+    <p class="kural" data-k="3">Kütle artarsa <span class="pot">potansiyel enerji</span> artar.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Kum havuzunun üstünde iki top"></svg></div>
+</section>
+
+<section class="slayt ust" id="kinetik" data-bolum="1" data-adim="3" data-devam0="Gönder" data-devam1="Ağır topla" data-devam2="Gönder">
+  <h2>Hareket eden cismin kinetik enerjisi vardır</h2>
+  <p class="ustsoz" data-yalniz="0 1">İki top birbirinin aynısı. Bloğu hangisi daha uzağa iter?</p>
+  <p class="ustsoz" data-yalniz="2 3">Süratler aynı, alttaki top iki kat ağır. Şimdi hangisi?</p>
+  <div class="soz">
+    <p class="kural" data-k="1">Sürat artarsa <span class="kin">kinetik enerji</span> artar.</p>
+    <p class="kural" data-k="3">Kütle artarsa <span class="kin">kinetik enerji</span> artar.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="İki yolda birer top, köpük bloklara doğru yuvarlanıyor"></svg></div>
+</section>
+
+<section class="slayt soru" id="yoklama" data-bolum="1" data-adim="1" data-devam0="Cevabı aç">
+  <h2>Kitap rafta duruyor. Enerjisi var mı?</h2>
+  <div class="soz">
+    <div class="secenekler" data-dogru="B"><button>Yok, hareket etmiyor</button><button>Var, çünkü yüksekte</button><button>Yalnız düşerken var</button></div>
+    <p data-k="1">Kıpırdamıyor ama yüksekte: <span class="pot">Potansiyel enerjisi</span> var.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Yüksek bir rafın ucunda duran kitap"></svg></div>
+</section>
+
+<section class="slayt ust genis" id="deney" data-bolum="2" data-adim="2" data-devam0="Bırak" data-devam1="Enerjiyi aç">
+  <h2>Kaykaycı aşağı inerken hangi enerjisi artar?</h2>
+  <p class="ustsoz" data-yalniz="0 1">Sürati ve yüksekliği izle: Hangisi artıyor, hangisi azalıyor?</p>
+  <p class="ustsoz" data-yalniz="2">Mavi <span class="pot">potansiyel</span>, sarı <span class="kin">kinetik</span> enerji. Tut, başka yerden bırak.</p>
+  <div class="resim"><svg role="group" aria-label="Kaykay pisti"></svg></div>
+</section>
+
+<section class="slayt" id="telefon" data-ek="?dene" data-bolum="2" data-adim-dar="2" data-devam0-dar="Sonraki görev" data-devam1-dar="Sonraki görev">
+  <h2 class="tahtada">Önce serbestçe dene, sonra üç görev</h2>
+  <div class="soz tahtada">
+    <ol class="liste">
+      <li>Farklı yerlerden bırak. Nereye kadar çıkıyor?</li>
+      <li>Tepeyi yükselt. Hangi tepeyi aşamıyor?</li>
+      <li>Tepeyi aşsın, ama çok yavaş geçsin.</li>
+    </ol>
+    <button type="button" class="sade" id="tahtada">Burada dene</button>
+  </div>
+  <div class="resim tahtada"><div class="qr"></div><svg hidden role="group" aria-label="Kaykay pisti"></svg></div>
+  <h2 class="telefonda">Kaykay pisti</h2>
+  <div class="soz telefonda">
+    <p data-yalniz="0"><b>1.</b> Kaykaycıyı tut, çek, bırak. Karşıda nereye kadar çıkıyor?</p>
+    <p data-yalniz="1"><b>2.</b> Turuncu düğmeyle tepeyi yükselt. Kaykaycı hangi tepeyi aşamıyor?</p>
+    <p data-yalniz="2"><b>3.</b> Kaykaycı tepeyi aşsın, ama üstünden çok yavaş geçsin.</p>
+    <p class="kural sonuc" aria-live="polite"></p>
+    <p class="ek">Sütun: <span class="pot">potansiyel</span> <span class="kin">kinetik</span></p>
+  </div>
+  <div class="resim telefonda"><svg role="group" aria-label="Kaykay pisti"></svg></div>
+</section>
+
+<section class="slayt ust genis" id="gorduk" data-bolum="3" data-adim="4" data-devam0="Enerjiyi aç" data-devam1="Enerjiyi aç" data-devam2="Enerjiyi aç" data-devam3="Sonucu aç">
+  <h2>Potansiyel ve kinetik enerji birbirine dönüşür</h2>
+  <p class="ustsoz" data-yalniz="0 1 2 3">Telefonlar ters, gözler tahtada. Kaykaycının enerjisi hangi türden?</p>
+  <p class="ustsoz" data-yalniz="4">Biri azalırken öteki artar. <b>Sürtünme yoksa toplam değişmez.</b></p>
+  <div class="resim"><svg role="img" aria-label="Kaykaycı tepede, yamaçta ve en altta; her birinin yanında enerji sütunu"></svg></div>
+</section>
+
+<section class="slayt soru ust" id="cevap" data-bolum="3" data-adim="1" data-devam0="Bırak">
+  <h2>Kaykaycı karşı yamaçta nereye kadar çıkar?</h2>
+  <p class="ustsoz">Kendini bırakıyor, hiç itmiyor. Sürtünme yok.</p>
+  <div class="soz">
+    <div class="secenekler" data-dogru="B"><button>Daha alçağa</button><button>Aynı yüksekliğe</button><button>Daha yükseğe</button></div>
+    <p data-k="1">Toplam enerjisi değişmedi: Aynı yüksekliğe kadar çıkar.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Kaykaycı ve karşı yamaçta A, B, C işaretleri"></svg></div>
+</section>
+
+<section class="slayt ust genis" id="surtunme" data-bolum="3" data-adim="1" data-devam0="Enerjiyi aç">
+  <h2>Gerçek pistte kaykaycı neden sonunda durur?</h2>
+  <p class="ustsoz" data-yalniz="0">Sürtünme var. Her seferinde biraz daha az yükseliyor.</p>
+  <p class="ustsoz" data-yalniz="1">Eksilen enerji yok olmaz. Tekerlekler, pist ve hava çok az <span class="isi">ısınır</span>.</p>
+  <div class="resim"><svg role="group" aria-label="Sürtünmeli kaykay pisti"></svg></div>
+</section>
+
+<section class="slayt soru" id="soru1" data-bolum="4" data-adim="1" data-devam0="Cevabı aç">
+  <h2>Süratleri aynı. Kinetik enerjisi büyük olan hangisi?</h2>
+  <div class="soz">
+    <div class="secenekler" data-dogru="C"><button>Bisikletli, yoruluyor</button><button>Eşit, süratleri aynı</button><button>Kamyon, kütlesi büyük</button></div>
+    <p data-k="1"><span class="kin">Kinetik enerji</span> yalnız sürate değil, kütleye de bağlıdır.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Aynı süratle yan yana giden bisikletli ve kamyon"></svg></div>
+</section>
+
+<section class="slayt soru ust" id="soru2" data-bolum="4" data-adim="1" data-devam0="Bırak">
+  <h2>Sürtünme yoksa hangisi daha yükseğe çıkar?</h2>
+  <p class="ustsoz">Aynı yerden bırakılıyorlar. Birinin çantası çok ağır.</p>
+  <div class="soz">
+    <div class="secenekler" data-dogru="C"><button>Hafif olan</button><button>Ağır olan</button><button>Aynı yüksekliğe</button></div>
+    <p data-k="1">Ağır olanı yükseltmek çok enerji ister, onda da çok var.</p>
+  </div>
+  <div class="resim"><svg role="img" aria-label="Aynı yükseklikte iki kaykaycı, birinin sırtında büyük çanta"></svg></div>
+</section>
+
+<section class="slayt ust" id="ozet" data-bolum="4" data-adim="3" data-devam0="Cümleyi aç" data-devam1="Cümleyi aç" data-devam2="Cümleyi aç">
+  <h2>Defterimize yazalım</h2>
+  <p class="ustsoz" data-yalniz="0">Önce sen söyle: Bugün ne öğrendik?</p>
+  <ol class="liste">
+    <li data-k="1"><p>Yüksekteki cismin <span class="pot">potansiyel enerjisi</span> vardır. Yükseklik ve kütle artarsa artar.</p><svg viewBox="0 0 260 112" aria-hidden="true"></svg></li>
+    <li data-k="2"><p>Hareket eden cismin <span class="kin">kinetik enerjisi</span> vardır. Sürat ve kütle artarsa artar.</p><svg viewBox="0 0 260 112" aria-hidden="true"></svg></li>
+    <li data-k="3"><p>Enerji bir türden ötekine dönüşür, ama yok olmaz.</p><svg viewBox="0 0 260 112" aria-hidden="true"></svg></li>
+  </ol>
+</section>
+
+<section class="slayt" id="tartisma" data-bolum="4">
+  <h2>İkinci tepe birinciden yüksek olabilir mi?</h2>
+  <div class="soz">
+    <p>Bir hız treni tasarlıyorsun. Tren, ilk tepeden kendiliğinden iniyor.</p>
+    <p>Yanındakiyle konuş: Olması için ne değişmeli?</p>
+    <button type="button" class="dugme" id="phet">PhET’te pistini kur</button>
+  </div>
+  <div class="resim"><svg role="img" aria-label="İkinci tepesi birinciden yüksek bir hız treni yolu"></svg></div>
+</section>
+
+</main>
+<footer id="alt">
+  <button type="button" id="geri">Geri</button>
+  <nav id="yol" aria-label="Ders yolu"></nav>
+  <button type="button" id="qrd" class="kucuk" hidden aria-label="Telefonda aç, karekod göster" title="Telefonda aç (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14.500 14.500h.01M20 14.500v2.500M17.200 17.200v2.800h2.800"/></svg></button>
+  <button type="button" id="tam" class="kucuk" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button type="button" id="devam"><span>Devam</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.500 13.500 10 7 16.500"/></svg></button>
+</footer>
+<div id="kat" role="dialog" aria-modal="true" aria-label="Simülasyon"></div>
+<div id="duyur" class="gor" aria-live="polite"></div>
+<script>
+/* QR: dersi telefonda açtıran kare. Derslerin ve düz sayfaların ortak parçası.
+   Kare tarayıcıda, sayfanın kendi adresinden üretilir. Hiçbir servise bağlı değildir, süresi dolmaz. */
+(function () {
+  'use strict';
+  var SITE = 'https://fenatolyesi.github.io/sunum/';                                          // site.txt'teki yayın adresi; yalnız dosya çift tıkla açılınca gerekir
+
+  /* ---- karekod: ISO 18004, bayt kipi, M düzeyi (yüzde 15 onarım), sürüm 1-9 ---- */
+  var HK = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BLOK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5];   // blok başına onarım baytı, blok sayısı
+  function yer(v) { var a = v < 2 ? 0 : v < 7 ? 2 : 3; return (16 * v + 128) * v + 64 - (a ? (25 * a - 10) * a - 55 : 0) - (v > 6 ? 36 : 0); }   // veri modülü sayısı
+  function kere(a, b) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 285); z ^= ((b >>> i) & 1) * a; } return z & 255; }     // GF(256)
+  function onar(veri, n) {                                        // Reed-Solomon kalanı
+    var u = [], k = 1, i, j, c = []; for (i = 0; i < n; i++) { u.push(i === n - 1 ? 1 : 0); c.push(0); }
+    for (i = 0; i < n; i++) { for (j = 0; j < n; j++) { u[j] = kere(u[j], k); if (j + 1 < n) u[j] ^= u[j + 1]; } k = kere(k, 2); }
+    veri.forEach(function (b) { var f = b ^ c.shift(); c.push(0); for (var q = 0; q < n; q++) c[q] ^= kere(u[q], f); }); return c;
+  }
+  var MASKE = [function (x, y) { return (x + y) % 2; }, function (x, y) { return y % 2; }, function (x) { return x % 3; }, function (x, y) { return (x + y) % 3; }, function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2; },
+    function (x, y) { return x * y % 2 + x * y % 3; }, function (x, y) { return (x * y % 2 + x * y % 3) % 2; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2; }];
+  function kod(metin) {
+    var B = [], s = unescape(encodeURIComponent(metin)), v, i, j, k, x, y;
+    for (i = 0; i < s.length; i++) B.push(s.charCodeAt(i));
+    for (v = 1; v < 10; v++) if (B.length + 2 <= (yer(v) >> 3) - HK[v] * BLOK[v]) break;
+    if (v > 9) return null;
+    var bit = [], ekle = function (d, n) { while (n--) bit.push((d >>> n) & 1); }, top = yer(v) >> 3, sig = top - HK[v] * BLOK[v], N = 17 + 4 * v;
+    ekle(4, 4); ekle(B.length, 8); B.forEach(function (b) { ekle(b, 8); }); ekle(0, Math.min(4, sig * 8 - bit.length)); while (bit.length % 8) bit.push(0);
+    for (i = 0; bit.length < sig * 8; i++) ekle(i % 2 ? 17 : 236, 8);
+    var D = []; for (i = 0; i < bit.length; i += 8) { for (k = 0, j = 0; j < 8; j++) k = k * 2 + bit[i + j]; D.push(k); }
+    // bloklara böl, her birine onarım baytı ekle, sırayla dağıt
+    var nb = BLOK[v], kisa = nb - top % nb, boy = Math.floor(top / nb) - HK[v], P = [], son = [];
+    for (i = 0, k = 0; i < nb; i++) { var d = D.slice(k, k += boy + (i < kisa ? 0 : 1)); P.push({ d: d, e: onar(d, HK[v]) }); }
+    for (i = 0; i <= boy; i++) P.forEach(function (p) { if (i < p.d.length) son.push(p.d[i]); });
+    for (i = 0; i < HK[v]; i++) P.forEach(function (p) { son.push(p.e[i]); });
+    // değişmeyen desenler
+    var M = [], F = []; for (y = 0; y < N; y++) { M.push([]); F.push([]); for (x = 0; x < N; x++) { M[y].push(0); F[y].push(0); } }
+    var koy = function (x, y, b) { if (x >= 0 && y >= 0 && x < N && y < N) { M[y][x] = b ? 1 : 0; F[y][x] = 1; } };
+    for (i = 0; i < N; i++) { koy(6, i, i % 2 === 0); koy(i, 6, i % 2 === 0); }
+    [[3, 3], [N - 4, 3], [3, N - 4]].forEach(function (c) { for (var a = -4; a < 5; a++) for (var b = -4; b < 5; b++) { var u = Math.max(Math.abs(a), Math.abs(b)); koy(c[0] + a, c[1] + b, u !== 2 && u !== 4); } });
+    var h = v < 2 ? [] : v < 7 ? [6, N - 7] : [6, (N - 1) / 2, N - 7];
+    h.forEach(function (a, i) { h.forEach(function (b, j) { if ((!i && !j) || (!i && j === h.length - 1) || (i === h.length - 1 && !j)) return; for (var p = -2; p < 3; p++) for (var q = -2; q < 3; q++) koy(a + p, b + q, Math.max(Math.abs(p), Math.abs(q)) !== 1); }); });
+    var bicim = function (m) {                                    // onarım düzeyi ve maske numarası
+      var r = m, i; for (i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 1335); var b = ((m << 10) | r) ^ 21522, g = function (i) { return (b >>> i) & 1; };
+      for (i = 0; i < 6; i++) koy(8, i, g(i)); koy(8, 7, g(6)); koy(8, 8, g(7)); koy(7, 8, g(8)); for (i = 9; i < 15; i++) koy(14 - i, 8, g(i));
+      for (i = 0; i < 8; i++) koy(N - 1 - i, 8, g(i)); for (i = 8; i < 15; i++) koy(8, N - 15 + i, g(i)); koy(8, N - 8, 1);
+    };
+    bicim(0);
+    if (v > 6) { var r = v; for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 7973); var b = (v << 12) | r; for (i = 0; i < 18; i++) { x = N - 11 + i % 3; y = Math.floor(i / 3); koy(x, y, (b >>> i) & 1); koy(y, x, (b >>> i) & 1); } }
+    // veriyi zikzak yerleştir
+    i = 0; for (var sag = N - 1; sag > 0; sag -= 2) { if (sag === 6) sag = 5; for (k = 0; k < N; k++) for (j = 0; j < 2; j++) { x = sag - j; y = ((sag + 1) & 2) ? k : N - 1 - k; if (!F[y][x]) { M[y][x] = i < son.length * 8 ? (son[i >> 3] >>> (7 - (i & 7))) & 1 : 0; i++; } } }
+    // en okunur maskeyi seç
+    var uygula = function (m) { for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) if (!F[y][x] && MASKE[m](x, y) === 0) M[y][x] ^= 1; };
+    var ceza = function () {
+      var c = 0, kara = 0, x, y; for (y = 0; y < N; y++) { for (var t = 0; t < 2; t++) { var say = 0, onceki = -1, dizi = ''; for (x = 0; x < N; x++) { var z = t ? M[x][y] : M[y][x]; if (z === onceki) say++; else { say = 1; onceki = z; } if (say === 5) c += 3; else if (say > 5) c++; dizi += z; } c += 40 * ((dizi + '0000').split('10111010000').length + ('0000' + dizi).split('00001011101').length - 2); } }
+      for (y = 0; y < N; y++) for (x = 0; x < N; x++) { kara += M[y][x]; if (x && y && M[y][x] === M[y - 1][x] && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x - 1]) c += 3; }
+      return c + 10 * Math.floor(Math.abs(kara * 20 - N * N * 10) / (N * N));
+    };
+    var en = 0, enc = 1e9; for (i = 0; i < 8; i++) { uygula(i); bicim(i); var cz = ceza(); if (cz < enc) { enc = cz; en = i; } uygula(i); }
+    uygula(en); bicim(en); return { n: N, surum: v, maske: en, v: function (x, y) { return M[y][x]; } };
+  }
+  function svg(metin) {                                           // çevresinde dört modül beyaz pay; kamera onsuz bulamaz
+    var K = kod(metin), d = '', x, y, a; if (!K) return '';
+    for (y = 0; y < K.n; y++) for (x = 0; x < K.n; x++) if (K.v(x, y)) { a = x; while (x + 1 < K.n && K.v(x + 1, y)) x++; d += 'M' + (a + 4) + ' ' + (y + 4) + 'h' + (x - a + 1) + 'v1h-' + (x - a + 1) + 'z'; }
+    return '<svg viewBox="0 0 ' + (K.n + 8) + ' ' + (K.n + 8) + '" shape-rendering="crispEdges" role="img" aria-label="Karekod"><path fill="#fff" d="M0 0h' + (K.n + 8) + 'v' + (K.n + 8) + 'H0z"/><path fill="#0B1228" d="' + d + '"/></svg>';
+  }
+
+  /* ---- adres: sayfanın kendi adresi; dosyadan açıldıysa yayın adresi ---- */
+  var web = /^https?:$/.test(location.protocol), kok = web ? location.origin + location.pathname.replace(/[^\/]*$/, '') : SITE.indexOf('http') === 0 ? SITE.replace(/\/*$/, '/') : '';
+  function adres(dosya, ek) { return kok ? kok + (dosya === 'index.html' ? '' : dosya) + (ek || '') : ''; }
+  function kisa(dosya) { return kok.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + (dosya === 'index.html' ? '' : '/' + dosya.replace(/\.html$/, '')); }
+  function yaz(el, dosya) { var m = kisa(dosya), i = m.lastIndexOf('/') + 1; el.textContent = m.slice(0, i); el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(m.slice(i))); }   // sığmazsa sözcüğün ortasından değil, eğik çizgiden sonra bölünür
+  function dosya() { var d = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html'; return /\.html$/.test(d) ? d : d + '.html'; }
+
+  /* ---- katman ---- */
+  var IKON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14.500 14.500h.01M20 14.500v2.500M17.200 17.200h.01M14.500 20h2.700M20 20h.01"/></svg>';
+  var el = null, onceki = null;
+  function stil() {
+    if (document.getElementById('qrs')) return; var s = document.createElement('style'); s.id = 'qrs';
+    s.textContent = '#qrk{position:fixed;left:0;top:0;right:0;bottom:0;z-index:30;background:#0F1733;color:#F4F7FF;display:flex;flex-direction:column;font-family:"Merriweather Sans","Segoe UI",system-ui,sans-serif}' +
+      '#qrk header{padding:10px 12px;min-height:66px}#qrk button{font:inherit;border:0;cursor:pointer;background:#FF7033;color:#1E2A4F;border-radius:12px;min-height:46px;padding:.4em 1.1em;font-size:17px}#qrk button:focus-visible{outline:4px solid #fff;outline-offset:3px}' +
+      '#qrk main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(28px,5.5vw,96px);padding:0 5vw 30px}' +
+      '#qrk .kare{flex:none;width:min(48vw,100vh - 128px);height:min(48vw,100vh - 128px);background:#fff;border-radius:22px;padding:10px;overflow:hidden}#qrk .kare svg{display:block;width:100%;height:100%}' +
+      '#qrk .soz{max-width:19em;font-size:clamp(17px,min(1.9vw,3.2vh),44px);line-height:1.45}#qrk h2{font:inherit;font-size:2em;line-height:1.16;letter-spacing:-.02em;margin-bottom:.4em}#qrk .adr{margin-top:1.500em;opacity:.8;font-size:.86em}#qrk .adr b{display:block;font:inherit;font-weight:700;font-size:1.36em;line-height:1.3;color:#fff;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}' +
+      '#qrk .kop{margin-top:1.600em;font-size:1em;min-height:54px;border-radius:14px}#qrk .soh{margin-top:.7em;font-size:.8em;opacity:.8}' +
+      '@media (max-aspect-ratio:21/20){#qrk main{flex-direction:column;justify-content:flex-start;gap:24px;padding:0 22px 22px;overflow:auto}#qrk .kare{width:min(88vw,56vh);height:min(88vw,56vh)}#qrk .soz{max-width:24em}#qrk h2{font-size:1.700em}#qrk .adr{margin-top:.9em}#qrk .kop{margin-top:1em}}';
+    document.head.appendChild(s);
+  }
+  function kopyala(m, b) {
+    var ad = 'Bağlantıyı kopyala', oldu = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = ad; }, 2200); };
+    var eski = function () { var t = document.createElement('textarea'); t.value = m; t.style.position = 'fixed'; t.style.opacity = 0; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) oldu(); } catch (e) {} t.remove(); b.focus(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(oldu, eski); else eski();
+  }
+  function ac(d, ek, baslik, elle) {                                // elle: yazılacak kısa adres kareninkinden farklı bir sayfaysa onun adı
+    var A = adres(d, ek); if (!A || el) return; stil(); onceki = document.activeElement;
+    el = document.createElement('div'); el.id = 'qrk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Telefonda aç');
+    el.innerHTML = '<header><button type="button" class="don"></button></header><main><div class="kare">' + svg(A) + '</div><div class="soz"><h2>Telefonunla devam et</h2><p>Kamerayı bu kareye tut.</p><p class="adr">Ya da tarayıcıya yaz:<b></b></p><button type="button" class="kop">Bağlantıyı kopyala</button><p class="soh">Derse telefonla katılanlar için sohbete yapıştır.</p></div></main>';
+    el.querySelector('.don').textContent = baslik || 'Derse dön'; yaz(el.querySelector('.adr b'), elle || d);
+    el.querySelector('.don').onclick = kapat; el.querySelector('.kop').onclick = function () { kopyala(A, this); };
+    document.body.appendChild(el); el.querySelector('.don').focus();
+  }
+  function kapat() { if (!el) return; el.remove(); el = null; if (onceki && onceki.focus) onceki.focus(); }
+  // Katman açıkken tuşlar derse gitmez; kumandanın ileri tuşu da kapatır
+  window.addEventListener('keydown', function (e) {
+    if (!el) return; if (e.key !== 'Tab' && e.key !== 'Enter' && e.key !== ' ') { e.stopImmediatePropagation(); }
+    if (/^(Escape|q|Q|PageDown|PageUp|ArrowRight|ArrowLeft)$/.test(e.key)) { e.preventDefault(); kapat(); }
+  }, true);
+
+  window.QR = {
+    kod: kod, svg: svg, adres: adres, kisa: kisa, yaz: yaz, dosya: dosya, ac: ac, kapat: kapat, ikon: IKON, acikMi: function () { return !!el; },
+    /* Sayfaya küçük QR işaretini ve Q kısayolunu ekler. ek(): adresin sonuna gelecek "#adım". Adres bilinmiyorsa hiçbir şey eklemez */
+    dugme: function (ek, baslik) {
+      if (!kok) return null; var f = function () { ac(dosya(), ek ? ek() : '', baslik); }, b = document.createElement('button');
+      b.type = 'button'; b.id = 'qrd'; b.title = 'Telefonda aç (Q)'; b.setAttribute('aria-label', 'Telefonda aç, karekod göster'); b.innerHTML = IKON; b.onclick = f;
+      window.addEventListener('keydown', function (e) { if ((e.key === 'q' || e.key === 'Q') && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('#kat.acik')) { e.preventDefault(); f(); } });
+      document.body.appendChild(b); return b;
+    }
+  };
+})();
+
+/* Sunum motoru: sırayla ilerleyen slaytlar; altta Geri, ders yolu ve Devam.
+   Slayt: <section class="slayt" id="ad" data-bolum="0" data-adim="2">. data-adim, slaytın içinde Devam ile açılan parça sayısıdır.
+   data-k="1" yazan öğe birinci Devam'da görünür (yeri baştan ayrılır), data-yalniz="0 1" yalnız o parçalarda durur. Sonu -dar olanlar (data-adim-dar) telefonda geçerlidir. Sahne: Sunum.sahne('ad', function (kok, A) { return { git: function (k, canli) {}, kare: function (dt) {}, boy: function () {}, cik: function () {} }; }) */
+(function () {
+  'use strict';
+  var A = window.Sunum = { i: -1, k: 0 }, L = [], kurulu = {}, tarif = {}, once = 0, $ = function (s, k) { return (k || document).querySelector(s); }, $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+  A.$ = $; A.$$ = $$;
+  A.az = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  A.sinir = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  A.yumusak = function (k) { k = A.sinir(k, 0, 1); return k * k * (3 - 2 * k); };
+  A.dik = function () { return innerWidth < 700 && innerHeight > innerWidth; };
+  A.dar = function () { return A.dik() || innerHeight < 440; };                                     // sunum.css'teki telefon kurallarıyla aynı
+  A.sahne = function (ad, kur) { tarif[ad] = kur; };
+
+  /* ---- zaman: slayt değişince bekleyen işler düşer ---- */
+  var isler = [];
+  A.sonra = function (s, f) { var o = { t: s, f: f }; isler.push(o); return o; };
+  A.yuru = function (s, f, bitti) { var o = { t: 0, s: s, y: f, f: bitti }; isler.push(o); f(0); return o; };        // f(0..1) s saniyede
+  A.birak = function (o) { isler = isler.filter(function (x) { return x !== o; }); };
+
+  function sahneAc(s) { var ad = s.id; if (!kurulu[ad] && tarif[ad]) kurulu[ad] = tarif[ad](s, A) || {}; return kurulu[ad] || {}; }
+
+  A.git = function (i, k, canli) {
+    i = A.sinir(i, 0, L.length - 1); var s = L[i], son = parca(s), yeni = i !== A.i;
+    k = k === 'son' ? son : A.sinir(k || 0, 0, son); isler = [];
+    if (yeni && A.i >= 0) { var e = L[A.i], es = kurulu[e.id]; if (es && es.cik) es.cik(); e.classList.remove('acik'); e.setAttribute('aria-hidden', 'true'); e.inert = true; }
+    A.i = i; A.k = k; document.body.setAttribute('data-slayt', s.id); document.body.classList.toggle('koyu', s.classList.contains('koyu'));
+    s.classList.add('acik'); s.removeAttribute('aria-hidden'); s.inert = false;
+    $$('[data-k]', s).forEach(function (o) { o.classList.toggle('gizli', +o.getAttribute('data-k') > k); });
+    $$('[data-yalniz]', s).forEach(function (o) { o.hidden = o.getAttribute('data-yalniz').split(' ').indexOf(String(k)) < 0; });
+    A.bekler = null; soruYaz(s); yolYaz(s);
+    var h = sahneAc(s); if (h.boy) h.boy(); if (h.git) h.git(k, !!canli);
+    $('#geri').disabled = i === 0 && k === 0; $('#devam').disabled = i === L.length - 1 && k === son;
+    $('#devam span').textContent = (A.dar() && s.getAttribute('data-devam' + k + '-dar')) || s.getAttribute('data-devam' + k) || s.getAttribute('data-devam') || 'Devam';
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + s.id); } catch (x) {}
+    if (yeni) { s.scrollTop = 0; $('#duyur').textContent = (($('h1,h2', s) || {}).textContent || ''); }
+  };
+  function parca(s) { var d = A.dar() && s.getAttribute('data-adim-dar'); return +(d || s.getAttribute('data-adim')) || 0; }
+  /* Cevap deneyden önce görünmesin: sahne A.beklet() derse bu parçanın sözü ve doğru şık saklanır, A.goster() hareket bitince açar. Beklerken Devam'a basılırsa önce cevap açılır */
+  A.beklet = function () {
+    var s = L[A.i], g = $$('[data-k="' + A.k + '"]', s), q = $('.secenekler', s); g.forEach(function (o) { o.classList.add('gizli'); });
+    if (q) { q.classList.remove('cozuldu'); $$('button', q).forEach(function (b) { b.classList.remove('dogru', 'sonuk'); }); }
+    A.bekler = function () { A.bekler = null; g.forEach(function (o) { o.classList.remove('gizli'); }); soruYaz(s); };
+  };
+  A.goster = function () { if (A.bekler) A.bekler(); };
+  A.ileri = function () { if (A.bekler) A.bekler(); else if (A.k < parca(L[A.i])) A.git(A.i, A.k + 1, true); else if (A.i < L.length - 1) A.git(A.i + 1, 0, true); };
+  A.geri = function () { if (A.k > 0) A.git(A.i, A.k - 1); else if (A.i > 0) A.git(A.i - 1, 'son'); };
+  A.adla = function (ad) { for (var i = 0; i < L.length; i++) if (L[i].id === ad) return i; return -1; };
+
+  /* ---- ders yolu ---- */
+  function yolYaz(s) {
+    var b = +s.getAttribute('data-bolum');
+    $$('#yol button').forEach(function (d, n) { d.className = n < b ? 'gecti' : n === b ? 'simdi' : ''; if (n === b) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
+  }
+
+  /* ---- yoklama sorusu: seçenek işaretlenir, cevabı Devam açar ---- */
+  function soruYaz(s) {
+    var q = $('.secenekler', s); if (!q || !q.hasAttribute('data-dogru')) return;
+    var acik = A.k >= (+q.getAttribute('data-ac') || 1), d = q.getAttribute('data-dogru');
+    q.classList.toggle('cozuldu', acik);
+    $$('button', q).forEach(function (b, n) { b.classList.toggle('dogru', acik && 'ABCD'[n] === d); b.classList.toggle('sonuk', acik && 'ABCD'[n] !== d); });
+  }
+  function soruKur(q) {
+    $$('button', q).forEach(function (b, n) {
+      b.type = 'button'; b.innerHTML = '<i>' + 'ABCD'[n] + '</i><span>' + b.innerHTML + '</span>'; b.setAttribute('aria-pressed', 'false');
+      b.onclick = function () { $$('button', q).forEach(function (x) { x.classList.toggle('secili', x === b); x.setAttribute('aria-pressed', x === b); }); A.secim = A.secim || {}; A.secim[q.closest('.slayt').id] = 'ABCD'[n]; };
+    });
+  }
+
+  /* ---- döngü ---- */
+  function don(ms) {
+    var dt = Math.min(.05, (ms - once) / 1000 || 0); once = ms;
+    isler.slice().forEach(function (o) {
+      if (isler.indexOf(o) < 0) return; o.t += o.y ? dt : -dt;
+      if (o.y) { var q = Math.min(1, o.t / o.s); o.y(q); if (q >= 1) { A.birak(o); if (o.f) o.f(); } } else if (o.t <= 0) { A.birak(o); o.f(); }
+    });
+    var h = kurulu[L[A.i].id]; if (h && h.kare) h.kare(dt);
+    requestAnimationFrame(don);
+  }
+
+  function tamEkran() { var d = document, e = d.documentElement; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { var f = e.requestFullscreen || e.webkitRequestFullscreen; if (f) f.call(e); } }
+
+  A.basla = function (o) {
+    L = $$('.slayt'); L.forEach(function (s) { s.setAttribute('aria-hidden', 'true'); s.inert = true; });
+    o.yol.forEach(function (ad, n) {
+      var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i><span>' + ad + '</span>';
+      b.onclick = function () { for (var j = 0; j < L.length; j++) if (+L[j].getAttribute('data-bolum') === n) { A.git(j, 0, true); return; } }; $('#yol').appendChild(b);
+    });
+    $$('.secenekler').forEach(soruKur);
+    $('#devam').onclick = A.ileri; $('#geri').onclick = A.geri; if ($('#tam')) $('#tam').onclick = tamEkran;
+    if (window.QR && QR.adres(o.dosya)) { $('#qrd').hidden = false; $('#qrd').onclick = function () { var ek = L[A.i].getAttribute('data-ek') || ''; QR.ac(o.dosya, ek + '#' + L[A.i].id, 'Derse dön', ek && o.dosya.replace('.html', '-dene.html')); }; }
+    addEventListener('keydown', function (e) {
+      if (window.QR && QR.acikMi()) return; if ($('#kat').classList.contains('acik')) { if (e.key === 'Escape') A.kapat(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target, tut = t && t.getAttribute && t.getAttribute('role') === 'slider';
+      if (e.key === 'PageDown' || (!tut && e.key === 'ArrowRight') || (e.key === ' ' && !(t && t.closest && t.closest('button,a,[role=slider]')))) { e.preventDefault(); A.ileri(); }
+      else if (e.key === 'PageUp' || (!tut && e.key === 'ArrowLeft')) { e.preventDefault(); A.geri(); }
+      else if (e.key === 'f' || e.key === 'F') tamEkran();
+      else if ((e.key === 'q' || e.key === 'Q') && !$('#qrd').hidden) $('#qrd').click();
+    });
+    var boyut = innerWidth + 'x' + innerHeight; addEventListener('resize', function () { var y = innerWidth + 'x' + innerHeight; if (y === boyut) return; boyut = y; A.git(A.i, Math.min(A.k, parca(L[A.i]))); });
+    addEventListener('hashchange', function () { var n = A.adla(location.hash.slice(1)); if (n >= 0 && n !== A.i) A.git(n, 0); });
+    var bas = function () { if (A.i >= 0) return; A.git(Math.max(0, A.adla(location.hash.slice(1)))); requestAnimationFrame(function (ms) { once = ms; don(ms); }); };
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(bas, bas); setTimeout(bas, 900); } else bas();
+  };
+
+  /* ---- PhET ve video katmanı ---- */
+  A.ac = function (d) {
+    var k = $('#kat'), web = /^https?:$/.test(location.protocol);
+    if (d.video && !web) { window.open('https://www.youtube.com/watch?v=' + d.video, '_blank', 'noopener'); return; }       // çift tıkla açılan sayfada YouTube oynatıcısı çalışmaz
+    k.innerHTML = '<header><button type="button" class="dugme">Derse dön</button><span></span><a target="_blank" rel="noopener noreferrer">Yeni sekmede aç</a></header><p class="bekle">Yükleniyor…</p>';
+    $('span', k).textContent = d.baslik; $('a', k).href = d.phet || 'https://www.youtube.com/watch?v=' + d.video; $('button', k).onclick = A.kapat;
+    if (navigator.onLine === false) $('p', k).textContent = 'İnternet bağlantısı yok. Bağlanınca yeniden dene.';
+    else { var f = document.createElement('iframe'); f.src = d.phet || 'https://www.youtube-nocookie.com/embed/' + d.video + '?autoplay=1&rel=0&playsinline=1'; f.title = d.baslik; f.allow = 'autoplay; fullscreen; encrypted-media'; if (d.video) f.referrerPolicy = 'strict-origin-when-cross-origin'; k.appendChild(f); }
+    if (d.phet) { var a = document.createElement('footer'); a.textContent = 'Simülasyon: PhET Interactive Simulations, University of Colorado Boulder, CC BY-NC 4.0 (https://phet.colorado.edu)'; k.appendChild(a); }
+    k.classList.add('acik'); $('button', k).focus();
+  };
+  A.kapat = function () { var k = $('#kat'); k.classList.remove('acik'); k.innerHTML = ''; };
+})();
+
+/* Kaykay pisti: hareketin hesabı. Uzunluk metre, süre saniye. Çizimle işi yoktur.
+   Biçim: 10 metre genişlikte (dik telefonda 7), iki yanı 3 metre yüksek çanak; ortasında istenen yükseklikte bir tepe.
+   Sürat her an enerji farkından bulunur, bu yüzden sürtünme yokken toplam enerji hiç kaymaz. */
+function Pist(o) {
+  'use strict';
+  o = o || {};
+  var P = { W: o.W || 10, H: 3, g: 9.8, tepe: o.tepe || 0, mu: o.mu || 0, x: 1, v: 0, E: 0, E0: 0, isi: 0, serbest: false };
+  var D = .30, B = .56;                                                        // dibin yarı genişliği, tepenin yarı genişliği (yarım genişliğe oran)
+  P.y = function (x) {                                                         // pistin yüksekliği
+    var u = Math.abs(2 * x / P.W - 1), r = u > D ? (u - D) / (1 - D) : 0;
+    return P.H * (r > 1 ? 1 : (1 - Math.cos(Math.PI * r)) / 2) + (u < B ? P.tepe * (1 + Math.cos(Math.PI * u / B)) / 2 : 0);
+  };
+  P.egim = function (x) { return (P.y(x + .001) - P.y(x - .001)) / .002; };
+  P.koy = function (x) { P.x = Math.max(.02, Math.min(P.W - .02, x)); P.v = 0; P.E = P.E0 = P.g * P.y(P.x); P.isi = 0; P.serbest = false; };
+  P.birak = function () { P.serbest = true; };
+  P.adim = function (dt) {
+    if (!P.serbest) return;
+    var n = Math.max(1, Math.ceil(dt / .001)), h = dt / n;
+    for (var i = 0; i < n; i++) {
+      var e = P.egim(P.x), L = Math.sqrt(1 + e * e), k;
+      P.v += -P.g * e / L * h;
+      if (P.mu && P.v) { var kayip = P.mu * P.g / L * Math.abs(P.v) * h; P.E -= kayip; P.isi += kayip; }
+      P.x += P.v / L * h;
+      if (P.x < .02) { P.x = .02; P.v = Math.abs(P.v); } if (P.x > P.W - .02) { P.x = P.W - .02; P.v = -Math.abs(P.v); }
+      k = 2 * (P.E - P.g * P.y(P.x));
+      if (k > .02) P.v = (P.v < 0 ? -1 : 1) * Math.sqrt(k);
+      else if (P.mu && Math.abs(P.egim(P.x)) < P.mu * 1.05 && Math.abs(P.v) < .15) { P.v = 0; P.isi = P.E0 - P.g * P.y(P.x); P.E = P.E0 - P.isi; P.serbest = false; return; }
+    }
+  };
+  P.pot = function () { return Math.min(P.g * P.y(P.x), P.E0 - P.isi); };      // kütle başına, joule/kilogram; dönüş noktasındaki binde birlik aşımı kırpar
+  P.kin = function () { return P.E0 - P.isi - P.pot(); };
+  P.koy(P.x); return P;
+}
+if (typeof module !== 'undefined') module.exports = Pist;
+
+/* Ortak çizimler (SVG): kaykaycı, enerji sütunlu pist, kuma düşen toplar, bloğu iten toplar.
+   Renklerin anlamı bütün sunumda aynıdır: mavi potansiyel, sarı kinetik, kırmızı ısı, turuncu yalnız tutulan şey. */
+(function () {
+  'use strict';
+  var A = window.Sunum, NS = 'http://www.w3.org/2000/svg';
+  var R = A.renk = { ink: '#1B2544', mavi: '#3B7DD8', sari: '#FFC93C', kirmizi: '#D9364F', tut: '#FF7033', zemin: '#D8E2EF', cizgi: '#8C9BB5', beyaz: '#FFFFFF', kum: '#EBD6A6' };
+  var el = A.el = function (ad, o, ust) { var e = document.createElementNS(NS, ad); for (var k in o) if (k === 'm') e.textContent = o[k]; else e.setAttribute(k, o[k]); if (ust) ust.appendChild(e); return e; };
+  var ver = A.ver = function (e, o) { for (var k in o) e.setAttribute(k, o[k]); return e; };
+  A.nokta = function (svg, e) { var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 }; m = m.inverse(); return { x: e.clientX * m.a + e.clientY * m.c + m.e, y: e.clientX * m.b + e.clientY * m.d + m.f }; };
+  A.yazi = function (ust, x, y, m, o) { o = o || {}; return el('text', { x: x, y: y, 'text-anchor': o.yer || 'middle', 'font-size': o.b || 28, fill: o.renk || R.ink, 'font-weight': o.k || 500, m: m }, ust); };
+
+  /* Tutulan şey: hem fare ve parmak, hem klavye. cek(x, y) svg birimiyle, tus(yön) ok tuşlarıyla */
+  A.tut = function (svg, g, o) {
+    var t = false, bek; svg.style.touchAction = 'none'; ver(g, { tabindex: 0, role: 'slider', 'aria-label': o.ad, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': 0 }); g.style.cursor = 'grab'; g.style.touchAction = 'none';
+    g.addEventListener('pointerdown', function (e) { t = true; try { g.setPointerCapture(e.pointerId); } catch (x) {} g.style.cursor = 'grabbing'; g.classList.add('tutuldu'); var p = A.nokta(svg, e); if (o.al) o.al(p.x, p.y); o.cek(p.x, p.y); e.preventDefault(); });
+    g.addEventListener('pointermove', function (e) { if (t) { var p = A.nokta(svg, e); o.cek(p.x, p.y); } });
+    var son = function () { if (!t) return; t = false; g.style.cursor = 'grab'; g.classList.remove('tutuldu'); if (o.koy) o.koy(); };
+    g.addEventListener('pointerup', son); g.addEventListener('pointercancel', son);
+    g.addEventListener('keydown', function (e) { var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); if (o.al) o.al(0, 0); o.tus(d); if (o.koy) { A.birak(bek); bek = A.sonra(.8, o.koy); } } else if ((e.key === 'Enter' || e.key === ' ') && o.koy) { e.preventDefault(); A.birak(bek); o.koy(); } });
+    return g;
+  };
+
+  /* ---- kaykaycı: (0, 0) tekerleklerin yere değdiği yer, boyu yaklaşık 126 birim. c: çömelme 0..1 ---- */
+  A.kayakci = function (o) {
+    o = o || {}; var I = R.ink, u = o.ust || '#2A9D8F', p = '#3A4A7A', k = o.kask || '#7259B8', t = o.ten || '#E9B48C', c = o.c || 0, kal = -57 + c * 12, om = kal - 30, bas = om - 23;
+    function uzuv(d, w, r) { return '<path d="' + d + '" fill="none" stroke="' + I + '" stroke-width="' + (w + 5) + '"/><path d="' + d + '" fill="none" stroke="' + r + '" stroke-width="' + w + '"/>'; }
+    var tahta = 'M-38-19Q-32-13.5-24-13.5H24Q32-13.5 38-19';
+    return '<g stroke-linecap="round" stroke-linejoin="round"><circle cx="-21" cy="-5.500" r="5.500" fill="#fff" stroke="' + I + '" stroke-width="3"/><circle cx="21" cy="-5.500" r="5.500" fill="#fff" stroke="' + I + '" stroke-width="3"/>' +
+      '<path d="' + tahta + '" fill="none" stroke="' + I + '" stroke-width="9"/><path d="' + tahta + '" fill="none" stroke="#9BC1F0" stroke-width="4"/>' +
+      (o.canta ? '<path d="M-27 ' + (om - 6) + 'Q-27 ' + (om - 16) + ' -14 ' + (om - 16) + 'H14Q27 ' + (om - 16) + ' 27 ' + (om - 6) + 'V' + (kal + 4) + 'Q27 ' + (kal + 11) + ' 18 ' + (kal + 11) + 'H-18Q-27 ' + (kal + 11) + ' -27 ' + (kal + 4) + 'Z" fill="#C2415B" stroke="' + I + '" stroke-width="3.2"/>' : '') +
+      uzuv('M-6 ' + kal + 'Q-22 ' + (kal + 16) + ' -17 -24', 10, p) + uzuv('M6 ' + kal + 'Q22 ' + (kal + 16) + ' 17 -24', 10, p) +
+      '<path d="M-27-18.500Q-27-25-18-25H-11V-18.500ZM27-18.500Q27-25 18-25H11V-18.500Z" fill="#fff" stroke="' + I + '" stroke-width="3"/>' +
+      uzuv('M-12 ' + (om + 4) + 'Q-26 ' + (om + 16) + ' -40 ' + (om + 2), 7.5, t) + uzuv('M12 ' + (om + 4) + 'Q26 ' + (om + 16) + ' 40 ' + (om + 2), 7.5, t) +
+      '<path d="M-12 ' + (om - 1) + 'Q0 ' + (om - 5) + ' 12 ' + (om - 1) + 'L13 ' + (kal + 5) + 'Q0 ' + (kal + 9) + ' -13 ' + (kal + 5) + 'Z" fill="' + u + '" stroke="' + I + '" stroke-width="3.2"/>' +
+      uzuv('M-12 ' + (om + 4) + 'L-20 ' + (om + 10), 9, u) + uzuv('M12 ' + (om + 4) + 'L20 ' + (om + 10), 9, u) +
+      '<circle cy="' + bas + '" r="16" fill="' + t + '" stroke="' + I + '" stroke-width="3.2"/><path d="M-17.500 ' + (bas - 1) + 'A17.500 17.500 0 0 1 17.500 ' + (bas - 1) + 'Q0 ' + (bas - 7) + ' -17.500 ' + (bas - 1) + 'Z" fill="' + k + '" stroke="' + I + '" stroke-width="3.2"/>' +
+      '<circle cx="-5.500" cy="' + (bas + 4) + '" r="1.900" fill="' + I + '"/><circle cx="5.500" cy="' + (bas + 4) + '" r="1.900" fill="' + I + '"/><path d="M-4.500 ' + (bas + 8.5) + 'Q0 ' + (bas + 12) + ' 4.500 ' + (bas + 8.5) + '" fill="none" stroke="' + I + '" stroke-width="2.200"/></g>';
+  };
+
+  /* ---- pist sahnesi ----
+     o.sutun: enerji sütunu, o.tut: kaykaycı tutulur, o.tepeTut: ortadaki tepe tutulur, o.cizgi: çıkabileceği yükseklik çizgisi, o.x0: bırakıldığı yer (0..1), o.mu: sürtünme,
+     o.genis: yol iki yana uzar, o.olcu: hazır ölçüler ya da ekran çevrilince yeniden sorulan bir işlev, o.kap: çizimin konacağı grup, o.arka(kap, B): kaykaycının arkasına ek çizim */
+  A.pist = function (svg, o) {
+    o = o || {}; var B = { hiz: o.hiz || .9, x0: o.x0 === undefined ? .08 : o.x0 }, G = {}, P, g = {}, cok = [], tepe = o.tepe || 0, mu = o.mu || 0, enX = 0, fark = 0, kap = o.kap || svg, sutunVar = o.sutun !== 'gizli';
+    function X(m) { return G.x + m * G.s; } function Y(m) { return G.y - m * G.s; }
+    B.boy = function () {
+      var dik = A.dik(), an = dik + '|' + A.dar(), v = P && P.serbest, olcu = typeof o.olcu === 'function' ? o.olcu(dik) : o.olcu; if (G.w && an === G.an) return; kap.textContent = ''; g = {};
+      G = olcu ? Object.assign({ dik: dik, W: 10 }, olcu) : dik ? { dik: true, w: 480, h: o.sutun ? 440 : 300, x: 12, y: o.sutun ? 372 : 262, s: 54, W: 7, f: .74 } : { dik: false, w: o.sutun ? 1080 : 940, h: 480, x: 50, y: 420, s: 84, W: 10, f: 1 };
+      if (!o.sutun && dik && !olcu) G.w = 402;
+      G.an = an;
+      if (!o.kap) ver(svg, { viewBox: '0 0 ' + G.w + ' ' + G.h }); P = B.P = Pist({ W: G.W, tepe: tepe, mu: mu });
+      g.zemin = el('path', { fill: o.zemin || R.zemin }, kap); g.yol = el('path', { fill: 'none', stroke: R.ink, 'stroke-width': G.dik ? 5 : 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, kap);
+      if (o.arka) o.arka(el('g', {}, kap), B);
+      if (o.cizgi) g.ust = el('path', { stroke: R.ink, 'stroke-width': 3, 'stroke-dasharray': '3 10', 'stroke-linecap': 'round', fill: 'none' }, kap);
+      if (o.sutun) {
+        if (olcu) G.w = X(G.W) + (G.dik ? 84 : 64); var bb = G.b || 27, sx = X(G.W) + (G.dik ? 34 : 64), sw = G.dik ? 44 : 60; G.sx = sx; G.sw = sw;
+        g.pot = el('rect', { x: sx, width: sw, fill: R.mavi }, svg); g.kin = el('rect', { x: sx, width: sw, fill: R.sari }, svg); g.isi = el('rect', { x: sx, width: sw, fill: R.kirmizi }, svg);
+        g.kutu = el('rect', { x: sx, width: sw, rx: 4, fill: 'none', stroke: R.ink, 'stroke-width': 4 }, svg);
+        if (!G.dik) { g.yk = A.yazi(svg, sx + sw + 12, 0, 'Kinetik', { yer: 'start', b: bb }); g.yp = A.yazi(svg, sx + sw + 12, 0, 'Potansiyel', { yer: 'start', b: bb }); g.yi = A.yazi(svg, sx + sw + 12, 0, 'Isı', { yer: 'start', b: bb }); G.w += olcu ? sw + 12 + bb * 5.6 : 100; }
+        ver(svg, { viewBox: '0 0 ' + G.w + ' ' + G.h });
+      }
+      if (o.tepeTut) { g.tepe = el('g', {}, svg); g.tepe.innerHTML = '<circle r="38" fill="transparent"/><circle r="' + (G.dik ? 19 : 28) + '" fill="' + R.tut + '" stroke="' + R.ink + '" stroke-width="4"/><path d="M0-10V10M-6-5 0-11 6-5M-6 5 0 11 6 5" fill="none" stroke="' + R.ink + '" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>';
+        A.tut(svg, g.tepe, { ad: 'Ortadaki tepe', al: function (x, y) { B.dur(); fark = tepe - (G.y - y) / G.s; }, cek: function (x, y) { B.tepe((G.y - y) / G.s + fark); }, tus: function (d) { B.tepe(tepe + d * .15); }, koy: function () { if (B.tepeKondu) B.tepeKondu(tepe); } }); }
+      g.kisi = el('g', {}, kap); cok = [];
+      if (o.tut) g.halka = el('circle', { r: 60 * G.f, fill: 'transparent', stroke: R.tut, 'stroke-width': 5, 'class': 'halka' }, g.kisi);
+      for (var i = 0; i < 4; i++) { var c = el('g', { transform: 'scale(' + G.f + ')' }, g.kisi); c.innerHTML = A.kayakci({ c: i / 3, ust: o.ust, kask: o.kask, canta: o.canta }); c.style.display = 'none'; cok.push(c); }
+      if (g.halka) ver(g.halka, { cy: -58 * G.f });
+      if (o.tut) A.tut(svg, g.kisi, { ad: 'Kaykaycı', al: function () { P.serbest = false; P.v = 0; if (B.tutuldu) B.tutuldu(); }, cek: function (x, y) { B.koy(yakin(x, y)); }, tus: function (d) { B.koy(A.sinir(P.x + d * .25, .1, G.W - .1)); }, koy: function () { B.x0 = P.x / G.W; B.birak(); if (B.birakildi) B.birakildi(); } });
+      yolCiz(); B.koy(B.x0 * G.W); if (v) B.birak(); ciz();
+    };
+    function yakin(x, y) { var en = 1e9, s = P.x; for (var i = 1; i < 200; i++) { var m = G.W * i / 200, dx = X(m) - x, dy = Y(P.y(m)) - 58 * G.f - y, u = dx * dx * 1.6 + dy * dy; if (u < en) { en = u; s = m; } } return s; }
+    function yolCiz() { var sol = o.genis ? -40 : (3 - G.x) / G.s, d = 'M' + X(sol) + ' ' + Y(P.y(0)); for (var i = 0; i <= 140; i++) d += 'L' + X(G.W * i / 140).toFixed(1) + ' ' + Y(P.y(G.W * i / 140)).toFixed(1); var son = o.genis ? X(G.W + 40) : o.sutun ? X(G.W) + 20 : o.kap ? X(G.W + 1.2) : G.w - 3, dip = G.y + (o.genis ? 400 : o.tepeTut ? (G.dik ? 58 : 72) : 26); d += 'L' + son + ' ' + Y(P.y(G.W)); ver(g.yol, { d: d }); ver(g.zemin, { d: d + 'L' + son + ' ' + dip + 'L' + X(sol) + ' ' + dip + 'Z' }); if (g.tepe) ver(g.tepe, { transform: 'translate(' + X(G.W / 2) + ' ' + (Y(tepe) + (G.dik ? 28 : 35)) + ')' }); }
+    function ciz() {
+      var e = P.egim(P.x), a = -Math.atan(e), nx = Math.sin(a) * -3, k = P.E0 ? 1 / P.g : 0;
+      ver(g.kisi, { transform: 'translate(' + (X(P.x) - nx).toFixed(2) + ' ' + (Y(P.y(P.x)) - 3).toFixed(2) + ') rotate(' + (a * 180 / Math.PI).toFixed(2) + ')' });
+      var c = Math.min(3, Math.round(Math.abs(P.v) / 7.6 * 3)); cok.forEach(function (q, i) { q.style.display = i === c ? '' : 'none'; });
+      var hp = P.pot() * k * G.s, hk = P.kin() * k * G.s, hi = P.isi * k * G.s, t = hp + hk + hi;
+      if (g.ust) ver(g.ust, { opacity: sutunVar ? 1 : 0, d: 'M' + X(.05) + ' ' + (G.y - hp - hk) + 'H' + (o.sutun ? G.sx + G.sw : X(G.W)) });
+      if (g.pot) {
+        [g.pot, g.kin, g.isi, g.kutu].forEach(function (e) { e.style.display = sutunVar ? '' : 'none'; });
+        ver(g.pot, { y: G.y - hp, height: hp }); ver(g.kin, { y: G.y - hp - hk, height: hk }); ver(g.isi, { y: G.y - t, height: hi }); ver(g.kutu, { y: G.y - t, height: Math.max(1, t) });
+        if (g.yk) { yaz(g.yp, G.y - hp / 2, hp); yaz(g.yk, G.y - hp - hk / 2, hk); yaz(g.yi, G.y - t + hi / 2, hi); }
+      }
+    }
+    function yaz(e, y, h) { ver(e, { y: y + 10, opacity: sutunVar ? A.sinir((h - (G.b || 27) - 2) / 10, 0, 1) : 0 }); }
+    B.koy = function (m) { P.koy(A.sinir(m, .1, G.W - .1)); enX = 0; ciz(); };
+    B.basa = function () { B.koy(B.x0 * G.W); };
+    B.birak = function () { P.birak(); };
+    B.dur = function () { B.basa(); };
+    B.tepe = function (v) { tepe = A.sinir(v, 0, 3.1); P.tepe = tepe; yolCiz(); if (!P.serbest) B.koy(P.x); if (B.tepeDegisti) B.tepeDegisti(tepe); };
+    B.tepeGoster = function (v) { if (g.tepe) g.tepe.style.display = v ? '' : 'none'; };
+    B.sutunGoster = function (v) { sutunVar = v; ciz(); };
+    B.surtunme = function (v) { mu = v; P.mu = v; };
+    /* yon: bırakıldığı yamaçtan karşıya. dondu ve gecti yalnız gidişte çağrılır */
+    B.kare = function (dt) { if (!P.serbest) return; var on = P.v, oncekiX = P.x, yon = B.x0 < .5 ? 1 : -1; P.adim(dt * B.hiz); enX = Math.max(enX, P.x); if (on * yon > 0 && P.v * yon <= 0 && B.dondu) B.dondu(P.x / G.W); if ((oncekiX - G.W / 2) * yon < 0 && (P.x - G.W / 2) * yon >= 0 && B.gecti) B.gecti(); if (!P.serbest && B.durdu) B.durdu(); ciz(); };
+    B.yer = function (m) { P.x = m; P.v = 0; P.E = P.E0; ciz(); };            // E0'ı koruyarak: donmuş kareler için
+    B.goster = function (x0, x) { P.koy(x0 * G.W); P.x = x * G.W; var k = Math.max(0, 2 * (P.E0 - P.g * P.y(P.x))); P.v = Math.sqrt(k); ciz(); };
+    B.G = function () { return G; }; B.X = X; B.Y = Y; B.ciz = ciz; B.svg = svg;
+    return B;
+  };
+
+  /* ---- toplar: aynı boyda, biri hafif biri ağır ---- */
+  function topCiz(ust, r, agir) {
+    var g = el('g', {}, ust), d = el('g', {}, g);
+    el('circle', { r: r, fill: agir ? '#5C6784' : R.beyaz, stroke: R.ink, 'stroke-width': 4 }, d);
+    if (agir) { el('circle', { r: r * .56, fill: 'none', stroke: R.ink, 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, d); el('circle', { cx: -r * .34, cy: -r * .38, r: r * .15, fill: '#C9D3E6' }, g); }
+    else el('path', { d: 'M' + (r * .4) + ' ' + (-r * .5) + 'A' + r * .64 + ' ' + r * .64 + ' 0 0 1 ' + (r * .4) + ' ' + (r * .5), fill: 'none', stroke: R.ink, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, d);
+    g.don = function (a) { d.setAttribute('transform', 'rotate(' + a + ')'); }; return g;
+  }
+  A.top = topCiz;
+
+  /* ---- kuma düşen iki top: izin derinliği potansiyel enerjiyle orantılı ---- */
+  A.dusur = function (svg) {
+    var B = {}, W, YK, H, r = 27, M = [], g = {}, dik;
+    B.kur = function (L) {
+      dik = A.dik(); W = dik ? 540 : 800; YK = dik ? 360 : 330; H = dik ? 500 : 470; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
+      svg.textContent = ''; M = []; el('rect', { x: 0, y: YK, width: W, height: H - YK, fill: R.kum }, svg);
+      for (var i = 0; i < 46; i++) el('circle', { cx: (i * 173 + 40) % W, cy: YK + 22 + (i * 71) % (H - YK - 32), r: 2.4, fill: '#C9AE74' }, svg);
+      g.cukur = el('g', {}, svg); el('path', { d: 'M0 ' + YK + 'H' + W, stroke: R.ink, 'stroke-width': 5 }, svg); g.ust = el('g', {}, svg);
+      L.forEach(function (m, n) {
+        var x = dik ? [74, 314][n] : [210, 560][n], q = { x: x, h: m.h, d: m.h * .32 * (m.agir ? 2 : 1), y: YK - m.h - r };
+        q.cukur = el('path', { fill: 'var(--kagit)', stroke: R.ink, 'stroke-width': 5, 'stroke-linejoin': 'round', d: '' }, g.cukur); q.ust = el('path', { stroke: 'var(--kagit)', 'stroke-width': 7, d: '' }, g.ust);
+        q.ok = el('g', {}, svg); var ox = x + 62; el('path', { d: 'M' + ox + ' ' + (YK - 8) + 'V' + (YK - m.h + 6), stroke: R.mavi, 'stroke-width': 7, 'stroke-linecap': 'round' }, q.ok); el('path', { d: 'M' + (ox - 13) + ' ' + (YK - m.h + 17) + 'L' + ox + ' ' + (YK - m.h + 3) + 'L' + (ox + 13) + ' ' + (YK - m.h + 17), fill: 'none', stroke: R.mavi, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q.ok);
+        A.yazi(q.ok, ox + 22, YK - m.h / 2 + 9, m.ad, { yer: 'start', b: 32 });
+        el('path', { d: 'M' + (x - 44) + ' ' + (YK - m.h) + 'H' + (x + 44), stroke: R.cizgi, 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, svg);
+        q.top = topCiz(svg, r, m.agir); q.iz = A.yazi(svg, x - 52, YK + q.d / 2 + 14, '', { yer: 'end', b: 26 }); q.izAd = m.iz; q.ok2 = el('path', { stroke: R.ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', d: '' }, svg); M.push(q); yer(q, q.y);
+      });
+    };
+    function yer(q, y) {
+      ver(q.top, { transform: 'translate(' + q.x + ' ' + y + ')' }); var d = Math.max(0, y + r - YK), c = Math.min(d, r), en = d > 0 ? (d < r ? Math.sqrt(r * r - (r - d) * (r - d)) : r) + 3 : 0;
+      ver(q.cukur, { d: d > .5 ? 'M' + (q.x - en) + ' ' + YK + 'V' + (YK + d - c) + 'A' + en + ' ' + (c + 3) + ' 0 0 0 ' + (q.x + en) + ' ' + (YK + d - c) + 'V' + YK : '' }); ver(q.ust, { d: d > .5 ? 'M' + (q.x - en + 2.5) + ' ' + YK + 'H' + (q.x + en - 2.5) : '' });
+    }
+    function bit(q) { yer(q, YK - r + q.d); q.iz.textContent = q.izAd || ''; ver(q.ok2, { d: 'M' + (q.x - 40) + ' ' + (YK + 3) + 'V' + (YK + q.d) + 'M' + (q.x - 48) + ' ' + (YK + q.d) + 'H' + (q.x - 32) }); }
+    B.birak = function (bitti) {
+      var kalan = M.length; M.forEach(function (q) {
+        var g0 = 980, t = Math.sqrt(2 * q.h / g0), v = g0 * t, a = v * v / (2 * q.d), t2 = v / a;                 // kum hep aynı kuvvetle durdurur
+        A.yuru(t + t2, function (k) { var s = k * (t + t2); yer(q, s < t ? q.y + g0 * s * s / 2 : YK - r + v * (s - t) - a * (s - t) * (s - t) / 2); }, function () { bit(q); if (!--kalan && bitti) bitti(); });
+      });
+    };
+    B.son = function () { M.forEach(bit); }; return B;
+  };
+
+  /* ---- köpük bloğu iten iki top: blok, topun kinetik enerjisi bitene kadar gider ---- */
+  A.it = function (svg) {
+    var B = {}, W, H = 470, r = 27, XB, M = [], dik;
+    B.kur = function (L) {
+      dik = A.dik(); W = dik ? 580 : 800; XB = dik ? 236 : 330; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
+      svg.textContent = ''; M = [];
+      L.forEach(function (m, n) {
+        var y = [178, 402][n], q = { y: y, x0: 44, v: m.v, d: m.v * m.v * (m.agir ? 2 : 1) * (dik ? 52 : 56) };
+        el('path', { d: 'M0 ' + (y + 3) + 'H' + W, stroke: R.ink, 'stroke-width': 6 }, svg); for (var x = XB + 12; x < W; x += 20) el('path', { d: 'M' + x + ' ' + (y + 12) + 'l-9 13', stroke: R.cizgi, 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+        q.iz = el('path', { stroke: R.ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', d: '' }, svg);
+        q.eski = el('rect', { x: XB, y: y - 62, width: 58, height: 62, rx: 8, fill: 'none', stroke: R.cizgi, 'stroke-width': 3, 'stroke-dasharray': '3 9', 'stroke-linecap': 'round', opacity: 0 }, svg);
+        q.blok = el('g', {}, svg); el('rect', { x: 0, y: y - 62, width: 58, height: 62, rx: 8, fill: '#F6C6D0', stroke: R.ink, 'stroke-width': 4 }, q.blok);
+        q.ok = el('g', {}, svg); var u = 46 + 40 * m.v; el('path', { d: 'M0 0H' + (u - 12), stroke: R.ink, 'stroke-width': 15, 'stroke-linecap': 'round' }, q.ok); el('path', { d: 'M' + (u - 16) + '-20 ' + (u + 12) + ' 0 ' + (u - 16) + ' 20Z', fill: R.sari, stroke: R.ink, 'stroke-width': 4, 'stroke-linejoin': 'round' }, q.ok); el('path', { d: 'M0 0H' + (u - 10), stroke: R.sari, 'stroke-width': 8, 'stroke-linecap': 'round' }, q.ok);
+        A.yazi(svg, 30, y - r - 94, m.ad, { yer: 'start', b: 32 }); q.top = topCiz(svg, r, m.agir); q.izYazi = A.yazi(svg, 0, y + 52, m.iz || '', { b: 26 }); ver(q.izYazi, { opacity: 0 }); M.push(q); yer(q, q.x0);
+      });
+    };
+    function yer(q, x) { var it = Math.max(0, x + r + 2 - XB); q.x = x; ver(q.top, { transform: 'translate(' + x + ' ' + (q.y - r) + ')' }); q.top.don((x - q.x0) / r * 57.3); ver(q.blok, { transform: 'translate(' + (XB + it) + ' 0)' }); ver(q.ok, { transform: 'translate(' + (x - 10) + ' ' + (q.y - r - 58) + ')', opacity: A.sinir((XB - r - x) / 40, 0, 1) }); }
+    function bit(q) { yer(q, XB - r - 2 + q.d); ver(q.eski, { opacity: 1 }); ver(q.iz, { d: 'M' + XB + ' ' + (q.y + 34) + 'H' + (XB + q.d) + 'M' + XB + ' ' + (q.y + 26) + 'v16M' + (XB + q.d) + ' ' + (q.y + 26) + 'v16' }); }
+    B.birak = function (bitti) {
+      var kalan = M.length; M.forEach(function (q) {
+        var v = q.v * 210, y0 = XB - r - 2 - q.x0, t = y0 / v, a = v * v / (2 * q.d), t2 = v / a;                 // sürtünen zemin hep aynı kuvvetle durdurur
+        A.yuru(t + t2, function (k) { var s = k * (t + t2); yer(q, s < t ? q.x0 + v * s : q.x0 + y0 + v * (s - t) - a * (s - t) * (s - t) / 2); }, function () { bit(q); if (!--kalan && bitti) bitti(); });
+      });
+    };
+    B.son = function () { M.forEach(bit); }; return B;
+  };
+})();
+
+/* Potansiyel ve kinetik enerji: slaytların sahneleri. Yerleri ve sözleri ders/enerji.html içinde. */
+(function () {
+  'use strict';
+  var A = window.Sunum, R = A.renk, el = A.el, ver = A.ver, $ = A.$;
+  var resim = function (kok) { return $('.resim svg', kok); };
+  function cizgi(ust, d, w, renk) { return el('path', { d: d, fill: 'none', stroke: renk || R.ink, 'stroke-width': w || 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ust); }
+  function sekil(ust, d, dolgu, w) { return el('path', { d: d, fill: dolgu, stroke: R.ink, 'stroke-width': w || 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, ust); }
+  function kutu(ust, x, y, w, h, r, dolgu, k) { return el('rect', { x: x, y: y, width: w, height: h, rx: r, fill: dolgu, stroke: R.ink, 'stroke-width': k || 5 }, ust); }
+  function sutunOk(ust, x, y, u) { var g = el('g', { transform: 'translate(' + x + ' ' + y + ')' }, ust); cizgi(g, 'M0 0H' + (u - 14), 15); sekil(g, 'M' + (u - 18) + '-20 ' + (u + 10) + ' 0 ' + (u - 18) + ' 20Z', R.sari, 4); cizgi(g, 'M0 0H' + (u - 12), 8, R.sari); return g; }
+
+  /* ---- 1. Kapak: kaykaycı arkada gidip gelir ---- */
+  A.sahne('kapak', function (kok) {
+    var svg = resim(kok), B = A.pist(svg, { genis: true, x0: .04, hiz: .75, olcu: function (dik) { return dik ? { w: 480, h: 400, x: 40, y: 236, s: 40, f: .62 } : { w: 1366, h: 470, x: 610, y: 356, s: 72, f: 1.1 }; } });
+    return { boy: function () { B.boy(); }, git: function () { B.basa(); if (A.az) B.goster(.04, .22); else A.sonra(.7, B.birak); }, kare: B.kare };
+  });
+
+  /* ---- 2. Hedef ---- */
+  A.sahne('hedef', function (kok) {
+    var svg = resim(kok); ver(svg, { viewBox: '0 0 760 470' });
+    el('path', { d: 'M0 130H40C230 130 250 420 520 420H760V450H0Z', fill: R.zemin }, svg); cizgi(svg, 'M0 130H40C230 130 250 420 520 420H760', 7);
+    el('g', { transform: 'translate(560 417) scale(2.7)' }, svg).innerHTML = A.kayakci({ c: .5 }); return {};
+  });
+
+  /* ---- 3 ve 11. Tahmin sorusu ve cevabı: karşı yamaçta üç işaret. Harfler toprağın içinde durur, kaykaycı üstlerine binmez ---- */
+  function isaretler(dogru) {
+    return function (g, B) {
+      var P = B.P, G = B.G(), H = P.y(X0 * P.W);
+      [.42, 1, 1.62].forEach(function (k, n) {
+        var a = P.W / 2, b = P.W, y = Math.min(H * k, P.H * .97); for (var i = 0; i < 40; i++) { var o = (a + b) / 2; if (P.y(o) < y) a = o; else b = o; }
+        var x = B.X(a), Y = B.Y(y), f = G.dik ? .82 : 1, d = el('g', { transform: 'translate(' + x + ' ' + Y + ') scale(' + f * 1.16 + ')' }, g);
+        var c = G.dik ? 36 : 46; cizgi(d, 'M-13 0H' + (G.dik ? 14 : 22), 8); el('circle', { cx: c, cy: 0, r: G.dik ? 20 : 23, fill: dogru && n === 1 ? '#8FD3B2' : '#fff', stroke: R.ink, 'stroke-width': 4 }, d); A.yazi(d, c, G.dik ? 9 : 10, 'ABC'[n], { b: G.dik ? 26 : 31, k: 700 });
+      });
+    };
+  }
+  var X0 = .185;
+  A.sahne('isinma', function (kok) { var B = A.pist(resim(kok), { x0: X0, arka: isaretler(), ust: '#2A9D8F' }); return { boy: B.boy, git: function () { B.basa(); } }; });
+  A.sahne('cevap', function (kok) {
+    var svg = resim(kok), g, B = A.pist(svg, { x0: X0, arka: function (k, b) { g = k; isaretler()(k, b); }, ust: '#2A9D8F' }), cz;
+    function iz() { g.textContent = ''; isaretler(true)(g, B); if (cz) cz.remove(); cz = cizgi(g, 'M' + B.X(X0 * B.P.W) + ' ' + (B.Y(B.P.y(X0 * B.P.W)) - 3) + 'H' + B.X((1 - X0) * B.P.W), 4, R.ink); ver(cz, { 'stroke-dasharray': '3 11' }); }
+    B.dondu = function () { B.P.serbest = false; B.P.v = 0; B.ciz(); iz(); A.goster(); };
+    return {
+      boy: B.boy, kare: B.kare,
+      git: function (k, canli) { g.textContent = ''; isaretler()(g, B); B.basa(); var s = A.secim && A.secim.isinma, q = $('.secenekler', kok); if (s) A.$$('button', q).forEach(function (b, n) { b.classList.toggle('secili', 'ABC'[n] === s); }); if (k) { if (canli && !A.az) { B.birak(); A.beklet(); } else { B.goster(X0, 1 - X0); iz(); } } },
+    };
+  });
+
+  /* ---- 4. Enerji nedir: üç iş ---- */
+  A.sahne('enerji', function (kok) {
+    var svg = resim(kok); ver(svg, { viewBox: '0 70 820 340' });
+    [['hareket ettirir', 130], ['kaldırır', 410], ['ısıtır', 690]].forEach(function (a) { A.yazi(svg, a[1], 396, a[0], { b: A.dik() ? 37 : 34 }); cizgi(svg, 'M' + (a[1] - 118) + ' 340H' + (a[1] + 118), 6); });
+    var t = el('g', { transform: 'translate(176 304)' }, svg); A.top(t, 33); cizgi(svg, 'M34 270H106M52 300H116M34 330H100', 5, R.cizgi);                     // yuvarlanan top
+    cizgi(svg, 'M330 340V96H470M330 150 384 96M456 96V168', 7); sekil(svg, 'M424 168H488L496 180H416Z', '#fff', 4); kutu(svg, 412, 178, 88, 74, 8, '#C7D0DE'); cizgi(svg, 'M456 326V282M442 296 456 280 470 296', 6, R.cizgi);   // yük kaldıran vinç
+    sekil(svg, 'M632 214H748V276Q748 296 728 296H652Q632 296 632 276Z', '#C7D0DE'); cizgi(svg, 'M748 232H778', 8); cizgi(svg, 'M620 214H760', 7);              // ocakta tencere
+    cizgi(svg, 'M664 188q-12-16 0-32t0-32M690 188q-12-16 0-32t0-32M716 188q-12-16 0-32t0-32', 5, R.cizgi);
+    [662, 690, 718].forEach(function (x) { el('path', { d: 'M' + x + ' 338c-15-3-15-17 0-34 15 17 15 31 0 34Z', fill: '#E0533F' }, svg); });
+    return { kare: function () { if (!A.az) { var s = (performance.now() / 1000) % 2.4; ver(t, { transform: 'translate(176 304) rotate(' + (s / 2.4 * 360) + ')' }); } } };
+  });
+
+  /* ---- 5 ve 6. İki kavram, ikişer karşılaştırma. Her seferinde yalnız bir şey değişir ---- */
+  function ikili(kok, B, bir, iki) {
+    return { git: function (k, canli) { B.kur(k < 2 ? bir : iki); if (k % 2) { if (canli && !A.az) { A.beklet(); B.birak(A.goster); } else B.son(); } } };
+  }
+  A.sahne('potansiyel', function (kok) { return ikili(kok, A.dusur(resim(kok)), [{ h: 110, ad: 'alçakta' }, { h: 232, ad: 'yüksekte' }], [{ h: 170, ad: 'hafif' }, { h: 170, agir: true, ad: 'ağır' }]); });
+  A.sahne('kinetik', function (kok) { return ikili(kok, A.it(resim(kok)), [{ v: 1, ad: 'yavaş' }, { v: 2, ad: 'hızlı' }], [{ v: 1.45, ad: 'hafif' }, { v: 1.45, agir: true, ad: 'ağır' }]); });
+
+  /* ---- 7. Yoklama: rafta duran kitap ---- */
+  A.sahne('yoklama', function (kok) {
+    var svg = resim(kok); ver(svg, { viewBox: '0 0 760 470' }); cizgi(svg, 'M20 440H740', 7);
+    kutu(svg, 250, 128, 440, 20, 5, '#C99A5B'); cizgi(svg, 'M640 148V206M640 206 572 148M330 148V206M330 206 398 148', 6);
+    [[470, 34, 92, '#5B8DC9'], [508, 30, 80, '#D98A9A'], [542, 40, 94, '#7BB79A'], [586, 28, 76, '#B9AFA0']].forEach(function (k) { kutu(svg, k[0], 126 - k[2], k[1], k[2], 4, k[3], 4.5); });
+    kutu(svg, 226, 92, 128, 34, 5, '#A896CF', 4.5); cizgi(svg, 'M238 118H350', 3.5);                                                                           // kenardan taşan kitap
+    cizgi(svg, 'M238 434V152', 5, R.cizgi).setAttribute('stroke-dasharray', '2 12'); return {};
+  });
+
+  function GENIS(dik) { return dik ? null : { w: 1180, h: 500, x: 24, y: 462, s: 108, f: 1.2, W: 10, b: 34 }; }                                                 // tahtadaki geniş pist
+
+  /* ---- 8. Deney, tahtada: önce yalnız hareket, sonra enerji sütunu ---- */
+  A.sahne('deney', function (kok) {
+    var B = A.pist(resim(kok), { x0: .05, sutun: 'gizli', cizgi: true, tut: true, hiz: .8, olcu: GENIS });
+    return { boy: B.boy, kare: B.kare, git: function (k, canli) { B.sutunGoster(k === 2); if (k === 0) { B.x0 = .05; B.basa(); } else if (k === 1 || !canli) { if (!B.P.serbest) { B.basa(); B.birak(); } } else if (!B.P.serbest) B.birak(); } };
+  });
+
+  /* ---- 9. Deney, telefonda: üç görev. Tahtada kare durur; "Burada dene" karenin yerine aynı pisti koyar.
+     Sayfa çift tıkla açıldıysa ve yayın adresi yoksa kare olamaz; öğrenci bağlantıyı (?dene) bilgisayarda açtıysa kare gereksizdir: ikisinde de doğrudan pist durur ---- */
+  A.sahne('telefon', function (kok) {
+    var kare = $('.qr', kok), adres = window.QR && !/[?&]dene/.test(location.search) ? QR.adres('enerji.html', '?dene#telefon') : '', soz = $('.sonuc', kok), dugme = $('#tahtada', kok), pano = $('.tahtada svg', kok), B, T, gorev = 0, yer = [];
+    if (adres) { kare.innerHTML = QR.svg(adres) + '<p></p>'; QR.yaz($('p', kare), 'enerji-dene.html'); }
+    function panoAc(v) {
+      kare.hidden = v; if (v) pano.removeAttribute('hidden'); else pano.setAttribute('hidden', ''); dugme.textContent = v ? 'Karekodu göster' : 'Burada dene'; dugme.hidden = !adres;
+      if (v) { if (!T) { T = A.pist(pano, { x0: .08, sutun: true, cizgi: true, tut: true, tepeTut: true, hiz: .8, olcu: { dik: false, w: 1, x: 16, y: 424, s: 88, f: 1.12, W: 7.5, b: 34, h: 500 } }); T.tepeKondu = function () { T.basa(); A.sonra(.35, T.birak); }; } T.boy(); T.tepe(0); T.x0 = .08; T.basa(); }
+    }
+    dugme.onclick = function () { panoAc(!kare.hidden); };
+    function de(m) { soz.textContent = m; soz.hidden = !m; }
+    function kur() {
+      B = A.pist($('.telefonda svg', kok), { x0: .08, sutun: true, cizgi: true, tut: true, tepeTut: true, hiz: .8, olcu: function (dik) { return dik ? null : { dik: true, w: 1, h: 384, x: 14, y: 320, s: 60, f: .86 }; } }); B.boy();
+      B.tutuldu = function () { de(''); };
+      B.birakildi = function () { if (B.P.y(B.P.x) < .06) de('Burada kıpırdamaz. Daha yüksekten bırak.'); };
+      B.dondu = function (x) {
+        if (gorev === 0) { var h = Math.round(B.x0 * 20); if (yer.indexOf(h) < 0) yer.push(h); de(yer.length < 2 ? 'Bıraktığın yüksekliğe çıktı. Başka bir yerden de dene.' : 'Buldun: Hep bıraktığın yüksekliğe çıkıyor.'); }
+        else if ((x < .5) === (B.x0 < .5)) de(gorev === 1 ? 'Buldun: Bıraktığın yerden yüksek tepeyi aşamıyor.' : 'Aşamadı. Tepeyi biraz alçalt.');
+        else if (gorev === 1) de(B.P.tepe < .2 ? 'Önce ortadaki tepeyi yükselt.' : 'Bu tepeyi aştı. Biraz daha yükselt.');
+      };
+      B.gecti = function () { if (gorev !== 2) return; var ust = Math.abs(B.P.v) / Math.sqrt(2 * B.P.E0); de(ust < .3 ? 'Oldu: Tepede enerjisinin neredeyse hepsi potansiyel.' : 'Aştı ama hızlı geçti. Tepeyi biraz yükselt.'); };
+      B.tepeKondu = function () { de(''); B.basa(); A.sonra(.35, B.birak); };
+    }
+    panoAc(!adres);
+    return {
+      boy: function () { if (A.dar()) { if (B) B.boy(); else kur(); } else if (T) T.boy(); }, kare: function (dt) { var c = A.dar() ? B : kare.hidden && T; if (c) c.kare(dt); },
+      cik: function () { panoAc(!adres); },
+      git: function (k) { if (!A.dar()) return; gorev = k; yer = []; de(''); B.tepeGoster(k > 0); B.tepe(k === 2 ? 1 : 0); B.x0 = .08; B.basa(); },
+    };
+  });
+
+  /* ---- 10. Ne gördük: tepede, yamaçta, en altta. Sütunun mavisi kaykaycının ayağına kadar çıkar ---- */
+  A.sahne('gorduk', function (kok) {
+    var svg = resim(kok), yan, parca = [];
+    function kur() {
+      var dik = A.dik(); if (yan === dik) return; yan = dik; svg.textContent = ''; parca = [];
+      var W = dik ? 480 : 1240, H = dik ? 420 : 424, y0 = H - (dik ? 34 : 48), h = dik ? 230 : 238, f = dik ? .62 : 1.04, x1 = dik ? 96 : 250, x2 = dik ? 330 : 830, sw = dik ? 34 : 62;
+      ver(svg, { viewBox: '0 0 ' + W + ' ' + H }); var yk = function (x) { var k = A.sinir((x - x1) / (x2 - x1), 0, 1); return h * (1 + Math.cos(Math.PI * k)) / 2; };
+      var d = 'M-60 ' + (y0 - h); for (var x = x1; x <= x2; x += 6) d += 'L' + x + ' ' + (y0 - yk(x)).toFixed(1); d += 'H' + (W + 60);
+      el('path', { d: d + 'V' + (y0 + (dik ? 30 : 48)) + 'H-60Z', fill: R.zemin }, svg); cizgi(svg, d, 6);
+      var ust = cizgi(svg, 'M' + (dik ? 4 : 24) + ' ' + (y0 - h) + 'H' + (W - 6), 3); ver(ust, { 'stroke-dasharray': '3 10' });
+      [['Tepede', dik ? 34 : 80], ['Yarı yükseklikte', (x1 + x2) / 2], ['En altta', dik ? 356 : 960]].forEach(function (a, n) {
+        var x = a[1], y = yk(x), e = (yk(x + 1) - yk(x - 1)) / 2, ac = -Math.atan(e) * 180 / Math.PI, sx = x + (dik ? [42, 68, 34][n] : [96, 92, 92][n]);
+        el('g', { transform: 'translate(' + (x + Math.sin(ac * Math.PI / 180) * -3) + ' ' + (y0 - y - 3) + ') rotate(' + ac + ') scale(' + f + ')' }, svg).innerHTML = A.kayakci({ c: [0, .5, .9][n] });
+        var g = el('g', {}, svg); el('rect', { x: sx, y: y0 - y, width: sw, height: y, fill: R.mavi }, g); el('rect', { x: sx, y: y0 - h, width: sw, height: h - y, fill: R.sari }, g); kutu(g, sx, y0 - h, sw, h, 4, 'none', 4);
+        if (!dik) [['Potansiyel', [.5, .29][n]], ['Kinetik', [0, .75, .5][n]]].forEach(function (z) { if (z[1]) A.yazi(g, sx + sw + 14, y0 - h * z[1] + 11, z[0], { yer: 'start', b: 32 }); }); parca.push(g);
+        A.yazi(svg, dik ? [52, x + 42, 412][n] : (x - 40 + sx + sw) / 2, y0 + (dik ? 25 : 36), a[0], { b: dik ? 21 : 33, k: 700 });
+      });
+    }
+    return { boy: kur, git: function (k) { parca.forEach(function (g, n) { ver(g, { opacity: n < k ? 1 : 0 }); }); } };
+  });
+
+  /* ---- 12. Sürtünme: üstteki kırmızı pay büyür, çıkabildiği yükseklik iner ---- */
+  A.sahne('surtunme', function (kok) {
+    var B = A.pist(resim(kok), { x0: .05, sutun: 'gizli', cizgi: true, tut: true, mu: .035, hiz: 1, olcu: GENIS });
+    return { boy: B.boy, kare: B.kare, git: function (k, canli) { B.sutunGoster(k > 0); if (!canli || k === 0) { B.x0 = .05; B.basa(); B.birak(); } else if (k === 1 && B.P.isi / B.P.E0 > .75) { B.basa(); B.birak(); } } };
+  });
+
+  /* ---- 13. Bisikletli ile kamyon ---- */
+  A.sahne('soru1', function (kok) {
+    var svg = resim(kok); ver(svg, { viewBox: '0 -28 780 500' });
+    cizgi(svg, 'M0 178H780M0 446H780', 6); sutunOk(svg, 600, 92, 150); sutunOk(svg, 600, 336, 150);
+    var b = el('g', { transform: 'translate(422 178)' }, svg);                                                                                                // bisikletli
+    [-62, 62].forEach(function (x) { el('circle', { cx: x, cy: -39, r: 36, fill: '#fff', stroke: R.ink, 'stroke-width': 6 }, b); el('circle', { cx: x, cy: -39, r: 5, fill: R.ink }, b); });
+    cizgi(b, 'M-62-39-24-92H40L4-40H-62M4-40-28-100M62-39 38-104H56M-40-102H-16', 6, '#C2415B'); cizgi(b, 'M-40-102H-16M38-104H58', 8);
+    cizgi(b, 'M-24-104 14-74 4-40', 18); cizgi(b, 'M-24-104 14-74 4-40', 11, '#3A4A7A'); cizgi(b, 'M-22-110 4-152', 34); cizgi(b, 'M-22-110 4-152', 26, '#2A9D8F'); cizgi(b, 'M4-146 26-116 50-108', 14); cizgi(b, 'M4-146 26-116 50-108', 8, '#E9B48C');
+    el('circle', { cx: 20, cy: -178, r: 20, fill: '#E9B48C', stroke: R.ink, 'stroke-width': 5 }, b); sekil(b, 'M-2-180A22 22 0 0 1 42-182Q20-190-2-180Z', '#7259B8', 5); el('circle', { cx: 28, cy: -174, r: 2.6, fill: R.ink }, b);
+    var k = el('g', { transform: 'translate(40 446)' }, svg);                                                                                                 // kamyon
+    kutu(k, 0, -196, 330, 164, 8, '#C7D0DE'); cizgi(k, 'M66-192V-38M132-192V-38M198-192V-38M264-192V-38', 4, '#8C9BB5'); sekil(k, 'M340-32V-150H424Q440-150 448-136L480-84V-32Z', '#E3E8F0'); sekil(k, 'M392-132H422L446-90H392Z', '#fff', 4); cizgi(k, 'M0-30H480', 9);
+    [70, 142, 420].forEach(function (x) { el('circle', { cx: x, cy: -30, r: 28, fill: '#5C6784', stroke: R.ink, 'stroke-width': 6 }, k); el('circle', { cx: x, cy: -30, r: 9, fill: '#fff', stroke: R.ink, 'stroke-width': 4 }, k); });
+    return {};
+  });
+
+  /* ---- 14. Hafif ve ağır kaykaycı, iki ayrı pist ---- */
+  A.sahne('soru2', function (kok) {
+    var svg = resim(kok), L; ver(svg, { viewBox: '0 0 780 500' });
+    L = [0, 1].map(function (n) { return A.pist(svg, { kap: el('g', {}, svg), x0: .1, cizgi: true, olcu: { x: 90, y: [222, 476][n], s: 60, f: .74 }, canta: n === 1, ust: ['#2A9D8F', '#5B8DC9'][n], kask: ['#7259B8', '#C2415B'][n], hiz: .8 }); });
+    L.forEach(function (B, n) { B.dondu = function () { B.P.serbest = false; B.P.v = 0; B.sutunGoster(true); if (n) A.goster(); }; });          // kesik çizgi cevabı ele verir, ancak sonuçla görünür
+    return { boy: function () { L.forEach(function (B) { B.boy(); }); }, kare: function (dt) { L.forEach(function (B) { B.kare(dt); }); }, git: function (k, canli) { canli = canli && !A.az; L.forEach(function (B) { B.sutunGoster(!!k && !canli); B.basa(); if (k) { if (canli) B.birak(); else B.goster(.1, .9); } }); if (k && canli) A.beklet(); } };
+  });
+
+  /* ---- 15. Özet: her cümlenin yanında derste görülen resim ---- */
+  A.sahne('ozet', function (kok) {
+    var s = A.$$('li svg', kok), t;
+    cizgi(s[0], 'M20 106H240'); t = el('g', { transform: 'translate(98 26)' }, s[0]); A.top(t, 20); cizgi(s[0], 'M150 98V10M136 24 150 9 164 24', 7, R.mavi);
+    cizgi(s[1], 'M20 106H240'); t = el('g', { transform: 'translate(78 83)' }, s[1]); A.top(t, 20); sutunOk(s[1], 116, 83, 92);
+    [[54, 0], [118, 48], [182, 96]].forEach(function (k) { el('rect', { x: k[0], y: 8, width: 32, height: k[1], fill: R.sari }, s[2]); el('rect', { x: k[0], y: 8 + k[1], width: 32, height: 96 - k[1], fill: R.mavi }, s[2]); kutu(s[2], k[0], 8, 32, 96, 4, 'none', 4); });
+    return {};
+  });
+
+  /* ---- 16. Hız treni ---- */
+  A.sahne('tartisma', function (kok) {
+    var svg = resim(kok); ver(svg, { viewBox: '0 0 780 480' });
+    var y = function (x) { return 440 - (x < 90 ? 270 : x < 330 ? 40 + 230 * (1 + Math.cos(Math.PI * (x - 90) / 240)) / 2 : x < 560 ? 40 + 310 * (1 - Math.cos(Math.PI * (x - 330) / 230)) / 2 : 90 + 260 * (1 + Math.cos(Math.PI * (x - 560) / 230)) / 2); }, d = 'M-20 ' + y(0);
+    for (var x = 0; x <= 800; x += 8) d += 'L' + x + ' ' + y(x).toFixed(1);
+    for (x = 20; x < 780; x += 58) cizgi(svg, 'M' + x + ' 440V' + (y(x) + 4), 4, R.cizgi); cizgi(svg, 'M-20 440H800', 7); cizgi(svg, d, 11); cizgi(svg, d, 4, '#fff');
+    var v = el('g', { transform: 'translate(52 ' + (y(52) - 6) + ')' }, svg);
+    [[-16, '#4A2C22', '#E9B48C'], [18, '#1B2544', '#C98F68']].forEach(function (k) { el('circle', { cx: k[0], cy: -54, r: 14, fill: k[2], stroke: R.ink, 'stroke-width': 4 }, v); sekil(v, 'M' + (k[0] - 14) + '-56A14 14 0 0 1 ' + (k[0] + 14) + '-56Q' + k[0] + '-64 ' + (k[0] - 14) + '-56Z', k[1], 4); });
+    sekil(v, 'M-44-44H40Q52-44 50-32L46-10H-40Q-46-10-46-18Z', '#C2415B'); [-24, 26].forEach(function (x) { el('circle', { cx: x, cy: -6, r: 9, fill: '#fff', stroke: R.ink, 'stroke-width': 4.5 }, v); });
+    A.yazi(svg, 560, 66, '?', { b: 62, k: 700 });
+    $('#phet', kok).onclick = function () { A.ac({ baslik: 'PhET: Enerji Kaykay Parkı', phet: 'https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_tr.html?screens=3' }); }; return {};
+  });
+
+  A.basla({ dosya: 'enerji.html', yol: ['Giriş', 'Kavramlar', 'Deney', 'Sonuç', 'Tekrar'] });
+})();
+
+</script>
+</body>
+</html>

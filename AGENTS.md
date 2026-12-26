@@ -141,6 +141,7 @@ AGENTS.md                   bu not (CLAUDE.md ve GEMINI.md yalnız buraya gönde
 README.md                   insanlar için kısa tanıtım
 *.html                      üretilmiş sayfalar, elle dokunulmaz: dersler, giriş (index), ileri paket, öğretmen notları, kılavuz, QR kartları, 404
 fen-atolyesi.zip            internetsiz kullanım için bütün sayfalar, adsız derle.py yeniler
+sunum/                      deneme: tahtadan işlenen tek konuluk ders (üretilmiş üç sayfa). Kaynağı bu depoda değildir, buradaki derleme ve sınama ona dokunmaz, giriş sayfasından bağlantısı yoktur
 kaynak/
   ders-AD.js                her dersin kendisi
   karo/AD.svg, AD.js        giriş sayfasındaki resmi ve üstüne gelince oynayan hareketi
