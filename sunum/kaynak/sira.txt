@@ -1,0 +1,38 @@
+# Kuvvet ve hareket
+hiz: bisiklet
+kuvvet: itme surtunme halat
+agirlik: canta yay
+dusme: tuy
+denge: tahterevalli
+makine: makara
+salinim: sarkac yay
+# Enerji
+enerji: enerji
+donusum: zipla
+# Madde, ısı ve atom
+yuzme: kutuk yuzenbuz
+basinc: kar baraj
+tanecik: buz balon boya
+isi: karisim demir
+atom: altin kutu
+# Ses ve ışık
+dalga: ses uzayses yarasa
+golge: golge
+isik: elma prizma
+kirilma: cubuk
+mercek: ayna kasik buyutec gozluk
+# Elektrik ve mıknatıs
+duragan: duvar
+devre: ampul tel ampuller
+miknatis: dinamo
+# Gökyüzü
+evre: evre
+tutulma: tutulma
+mevsim: mevsim
+yorunge: ay
+# Meraklısına: Okulda anlatılmayan konular
+gorelilik: saat
+karadelik: karadelik
+kuantum: yarik
+zaman: film
+evren: evren

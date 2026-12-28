@@ -1,0 +1,5 @@
+
+/* ısı: gece sürerken de evin her şeyi değiştirilebilir, tutamaklar solmaz */
+.alan.gidiyor .tutamak{opacity:1}
+.dene .ayar button{max-width:calc(30*var(--a));white-space:nowrap}
+#telefon .birak,#gorev .birak{width:calc(20*var(--a))}

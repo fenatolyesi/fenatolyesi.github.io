@@ -1,0 +1,2 @@
+merriweather-sans-regular.woff2|Merriweather Sans|400
+merriweather-sans-bold.woff2|Merriweather Sans|700

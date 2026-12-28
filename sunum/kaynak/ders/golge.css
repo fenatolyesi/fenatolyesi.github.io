@@ -1,0 +1,25 @@
+/* Kapak ve kapanış gece gibi koyu: yazılar açık renk */
+body[data-slayt=kapak],body[data-slayt=kapanis]{background:var(--ink);color:#fff}
+body[data-slayt=kapak] #ogr,body[data-slayt=kapanis] #phet,body[data-slayt=kapak] #yol button,body[data-slayt=kapanis] #yol button,body[data-slayt=kapak] #alt .kucuk,body[data-slayt=kapanis] #alt .kucuk{color:#C9D3E6}
+body[data-slayt=kapak] #yol i,body[data-slayt=kapanis] #yol i{border-color:#C9D3E6}
+body[data-slayt=kapak] #yol .gecti i,body[data-slayt=kapanis] #yol .gecti i{background:#C9D3E6}
+body[data-slayt=kapak] #yol .simdi,body[data-slayt=kapanis] #yol .simdi{color:#fff}
+body[data-slayt=kapak] #yol .simdi i,body[data-slayt=kapanis] #yol .simdi i{background:#fff;border-color:#fff}
+body[data-slayt=kapak] #devam,body[data-slayt=kapanis] #devam{background:#fff!important;color:var(--ink)}
+body[data-slayt=kapak] #geri,body[data-slayt=kapanis] #geri{border-color:#5A6BA3!important}
+#kapanis .soz{position:relative;z-index:1}#kapanis h2{max-width:11em}
+/* ışığın hesaplandığı tuval, çizimin (svg) altında durur */
+.cizim canvas{position:absolute;pointer-events:none}
+/* tutulan kuklanın ve lambanın kenarı turuncu olur */
+.esya.tutuldu .kenar{stroke:var(--tut)}
+.esya{transition:opacity .25s;outline-offset:2px}
+.esya.sakli{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+/* yan telefon: düğmeler sahnenin sağında durur, sahne ekranın bütün boyunu kullanır */
+.dene .ayar button{max-width:none;white-space:nowrap}
+@media (max-height:499px) and (orientation:landscape),(max-width:499px) and (orientation:portrait){
+  .dene .alan{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px}
+  .dene .alan .baslik{grid-column:1/-1}
+  .dene .dugmeler{padding:0 max(12px,env(safe-area-inset-right)) 0 0;align-items:start}
+  .dene .ayar{flex-direction:column;justify-content:start;gap:8px;width:max(158px,22*var(--a))}
+  .dene .ayar button{width:100%;flex:none;padding:0 6px}
+}

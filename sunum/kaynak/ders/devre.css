@@ -1,0 +1,7 @@
+
+/* devre: üst sıradaki ampulün ışığı panonun dışına taşabilsin */
+#telefon .cizim svg,#gorev .cizim svg{overflow:visible}
+#telefon .baslik,#gorev .baslik{position:relative;z-index:1}
+/* devre: evin altındaki söz, resmin zemininin üstünde okunur */
+#ev{overflow:hidden}
+#ev .altsoz{position:relative;z-index:1}

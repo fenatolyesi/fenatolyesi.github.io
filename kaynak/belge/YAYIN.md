@@ -1,12 +1,12 @@
 # Yayınlama ve güncelleme
 
-Bu klasör olduğu gibi yayın köküdür. Sunucu, veri tabanı, derleme servisi yoktur: Kökteki `*.html` dosyaları hangi adrese konursa orada çalışır. Öğretmen adresi açar, çocuk QR okutur; ikisinin de hesap açması gerekmez.
+Bu klasör olduğu gibi yayın köküdür. Sunucu, veri tabanı, derleme servisi yoktur: Kökteki ve `sunum/` içindeki `*.html` dosyaları hangi adrese konursa orada çalışır. Kısa sorular kökte, konu dersleri `sunum/` altındadır. Öğretmen adresi açar, çocuk QR okutur; ikisinin de hesap açması gerekmez.
 
 ## 1. Nerede duruyor, neden orada
 
 Ana yol **GitHub Pages**, bir GitHub organizasyonunun altında. Seçerken bakılanlar (Aralık 2026):
 
-- Süresiz ücretsiz, kart istemez. Sınırları (site 1 GB, ayda yaklaşık 100 GB) bizden çok uzak: Bütün site 10 MB'tan küçük, bir ders açılışı yaklaşık 0,1 MB. https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+- Süresiz ücretsiz, kart istemez. Sınırları (site 1 GB, ayda yaklaşık 100 GB) bizden çok uzak: Bütün klasör yaklaşık 35 MB, bir ders açılışı 0,1 ile 0,2 MB (katalog 0,7 MB). https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - `github.io` Türkiye'de açılıyor: OONI ölçümlerinde (Ekim-Aralık 2026) 1963 denemenin 1951'i başarılı. `pages.dev` (Cloudflare) ve `netlify.app` engelli, `vercel.app` geçmişte engellendi. Siteyi bunlara taşıma: Çocuğun telefonunda açılmaz. https://ifade.org.tr/engelliweb/cloudflare-pages-erisime-engellendi-2/ , https://ifade.org.tr/engelliweb/netlify-erisime-engellendi/
 - Organizasyonun birden çok sahibi olabilir. Biri ayrılınca site ve adres sahipsiz kalmaz.
 - Her değişikliğin geçmişi durur, geri alınır. Ajan da, elle dosya sürükleyen biri de aynı yeri kullanır.
@@ -26,12 +26,15 @@ Sahibinin yapacağı (hesap ve şifre onundur, ajan açmaz):
 
 Ajanın yapacağı (sahibi onayladıktan sonra, `gh` girişi sahibince yapılmışken):
 
+Önce `kaynak/site.txt` dosyasına düzenleyicinle tek satır yaz (UTF-8): `https://ORG.github.io/`. ORG yerine organizasyonun adı gelir. İki paket de adresi buradan okur. Sonra tek tek:
+
 ```bash
-# ORG yerine organizasyonun adı
-echo "https://ORG.github.io/" > kaynak/site.txt
 python3 -B kaynak/derle.py
+python3 -B sunum/kaynak/derle.py
 node kaynak/sinama/dene.js sayfalar
-git init -b main && git add -A && git commit -m "Fen Atölyesi"
+git init -b main
+git add -A
+git commit -m "Fen Atölyesi"
 gh repo create ORG/ORG.github.io --public --source=. --push
 gh api -X POST repos/ORG/ORG.github.io/pages -f "source[branch]=main" -f "source[path]=/"
 ```
@@ -49,19 +52,44 @@ Depo herkese açıktır. İçine ad, e-posta, öğrenci bilgisi, şifre konmaz.
 
 ## 3. Güncelleme
 
-Klasör sende yoksa: `git clone https://github.com/fenatolyesi/fenatolyesi.github.io` . Göndermek için organizasyonda yazma izni olan bir hesapla `gh auth login` gerekir; girişi hesabın sahibi yapar.
-
-Ajanla:
+**Klasörü depoya bağlamak.** `git status` çalışıyorsa bağlıdır, geç. Teslim paketinden gelen `proje` klasöründe git geçmişi yoktur; bir kez şunu yap (klasörün içinde, sahibi onayladıktan sonra; hiçbir dosyayı değiştirmez, siteye bir şey göndermez):
 
 ```bash
-python3 -B kaynak/derle.py
-node kaynak/sinama/dene.js AD          # ortak kod değiştiyse: hepsi
-git add -A && git commit -m "AD: ne değişti" && git push
+git init -b main
+git remote add origin https://github.com/fenatolyesi/fenatolyesi.github.io.git
+git fetch origin
+git reset origin/main                  # geçmişi alır, klasördeki dosyalara dokunmaz
+git branch --set-upstream-to=origin/main main   # bir kez; yoksa git push "no upstream branch" deyip durur
+git status --short                     # paket ile site arasındaki fark
+```
+
+Son komut boşsa ikisi aynıdır. Fark varsa hangisi yeni, önce onu bul: `SURUM.txt` içindeki "Site kaydı" ile `git rev-parse --short=10 origin/main` çıktısını karşılaştır.
+
+- **Aynıysa** paket ileridedir: Fark, siteye henüz gitmemiş işlerdir. `git checkout` ile geri alma. `??` ile görünenler depoda henüz olmayan kaynak ya da belgelerdir. Göndermeden önce sahibine sor.
+- **Ayrıysa** siteye paketten sonra bir şey gönderilmiştir. `git log KAYIT..origin/main --stat` ile yalnız o dosyalara bak, onları `git checkout origin/main -- DOSYA` ile al; eskisini üstüne gönderme.
+
+Klasör Dropbox, OneDrive gibi bir yerdeyse 2. bölümdeki uyarıya bak.
+
+Göndermek için organizasyonda yazma izni olan bir hesapla `gh auth login` gerekir; girişi hesabın sahibi yapar. İlk kayıttan önce 2. bölümdeki `git config user.name` ve `user.email` satırlarını çalıştır.
+
+**Her güncellemede:**
+
+```bash
+python3 -B kaynak/derle.py                    # kısa soru değiştiyse
+node kaynak/sinama/dene.js AD                 # ortak kod değiştiyse: hepsi
+python3 -B sunum/kaynak/derle.py              # konu dersi değiştiyse (adsız: katalog da yenilenir)
+node sunum/kaynak/sinama/hepsi.js AD          # ortak parça değiştiyse: hepsi
+node kaynak/sinama/dene.js belge              # kökteki sayfalarda ölü bağlantı kalmasın
+git status --short                            # yalnız beklediğin dosyalar mı?
+git add -A
+git commit -m "AD: ne değişti"
+git push
+node sunum/kaynak/sinama/canli.js AD          # birkaç dakika sonra: yayındaki dosya aynı mı, karekod doğru mu
 ```
 
 Adsız çalışan `derle.py`, internetsiz kullanım için `fen-atolyesi.zip` dosyasını da yeniler. İçerik değişmediyse zip birebir aynı çıkar, depo boşuna büyümez.
 
-Ajansız, elle: Depo sayfasında "Add file", "Upload files", yeni dosyayı sürükle, "Commit changes". Aynı adlı dosya eskisinin yerine geçer. Bu yolla yalnız üretilmiş sayfa değişirse kaynak geride kalır; sonradan gelen ajan bunu 1. bölümdeki "değiştirmeden derle" denetimiyle görür.
+Ajansız, elle: Depo sayfasında "Add file", "Upload files", yeni dosyayı sürükle, "Commit changes". Aynı adlı dosya eskisinin yerine geçer. Bu yolla yalnız üretilmiş sayfa değişirse kaynak geride kalır; sonradan gelen ajan bunu `python3 -B kaynak/paketle.py --denetle` ile görür (AGENTS.md 1. bölüm, "İlk gün").
 
 Yayınlandı mı? Adresi gizli pencerede aç. Eski hâli görünüyorsa on dakika bekle, tarayıcı sayfayı saklıyor olabilir.
 
@@ -73,7 +101,7 @@ Basılmış QR kartları, öğretmenin yer imi, velilere giden mesaj hep bu adre
 - Organizasyonun ve deponun adını değiştirme.
 - Kurumun zaten bir alan adı varsa altına bir ad aç (örnek: `fen.kurum.org.tr`) ve **kart bastırmadan önce** bağla: Alan adını yönetenden `CNAME` kaydı iste (`fen` için `ORG.github.io`), sonra "Settings", "Pages", "Custom domain". Adres artık sizindir, siteyi başka yere taşısanız da kartlar çalışır. Eski `github.io` adresi yenisine kendiliğinden yönlenir.
 - Yalnız bu iş için yeni alan adı satın alma: Ücreti unutulursa adres başkasına geçer, kartlar da onunla gider.
-- Adres değiştiyse: `kaynak/site.txt`, `derle.py`, yayınla, kartları yeniden bastır.
+- Adres değiştiyse: `kaynak/site.txt` (iki paket de bunu okur), adsız iki `derle.py`, yayınla, kartları yeniden bastır. README.md, AGENTS.md, bu belge ve `kaynak/nasil/` içindeki belgelerde elle yazılmış adresleri de düzelt.
 
 ## 5. QR nasıl çalışıyor
 
@@ -85,7 +113,7 @@ Basılmış QR kartları, öğretmenin yer imi, velilere giden mesaj hep bu adre
 
 ## 6. İnternetsiz yedek
 
-`fen-atolyesi.zip` bütün dersleri, notları ve kısa bir okuma dosyasını içerir. Zip bir klasöre çıkarılır, `index.html` çift tıkla açılır. USB ile taşınır. PhET ve video dışında her şey çalışır.
+`fen-atolyesi.zip` bütün kısa soruları, notları ve kısa bir okuma dosyasını içerir; siteden de iner. Konu dersleriyle birlikte tam kopya teslim paketindeki `dersler/` klasörüdür (`python3 -B kaynak/paketle.py`). İkisi de bir klasöre çıkarılır, `index.html` çift tıkla açılır. USB ile taşınır. PhET ve video dışında her şey çalışır.
 
 ## 7. Bir şey ters giderse
 
@@ -97,7 +125,7 @@ Basılmış QR kartları, öğretmenin yer imi, velilere giden mesaj hep bu adre
 ## 8. Yayından önce bakılacaklar
 
 - [ ] `dene.js` temiz, resimlere bakıldı.
-- [ ] `site.txt` doğru, sonunda `/` var.
+- [ ] `kaynak/site.txt` doğru, sonunda `/` var.
 - [ ] Gizli pencerede giriş sayfası, bir ders, `kilavuz.html`, `qr.html` açılıyor.
 - [ ] Ekrandaki bir kare gerçek bir telefonla okutuldu, ders aynı adımdan açıldı. Hem Android hem iPhone, birinde mobil internet.
 - [ ] Bağlantı bir toplantının sohbetine yapıştırıldı, telefonda dokununca açıldı.

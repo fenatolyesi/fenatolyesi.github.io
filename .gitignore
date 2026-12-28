@@ -1,3 +1,13 @@
 kaynak/sinama/cikti/
+sunum/kaynak/sinama/cikti/
+kaynak/nasil/cikti/
 __pycache__/
 *.pyc
+SURUM.txt
+.claude/
+.codex/
+.gemini/
+.agents/
+.vscode/
+.idea/
+.DS_Store

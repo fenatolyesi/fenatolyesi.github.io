@@ -1,0 +1,21 @@
+/* Kapak ve kapanış gece gibi koyu: yazılar açık renk */
+body[data-slayt=kapak],body[data-slayt=kapanis]{background:var(--ink);color:#fff}
+body[data-slayt=kapak] #ogr,body[data-slayt=kapanis] #phet,body[data-slayt=kapak] #yol button,body[data-slayt=kapanis] #yol button,body[data-slayt=kapak] #alt .kucuk,body[data-slayt=kapanis] #alt .kucuk{color:#C9D3E6}
+body[data-slayt=kapak] #yol i,body[data-slayt=kapanis] #yol i{border-color:#C9D3E6}
+body[data-slayt=kapak] #yol .gecti i,body[data-slayt=kapanis] #yol .gecti i{background:#C9D3E6}
+body[data-slayt=kapak] #yol .simdi,body[data-slayt=kapanis] #yol .simdi{color:#fff}
+body[data-slayt=kapak] #yol .simdi i,body[data-slayt=kapanis] #yol .simdi i{background:#fff;border-color:#fff}
+body[data-slayt=kapak] #devam,body[data-slayt=kapanis] #devam{background:#fff!important;color:var(--ink)}
+body[data-slayt=kapak] #geri,body[data-slayt=kapanis] #geri{border-color:#5A6BA3!important}
+#kapanis .soz{position:relative;z-index:1}#kapanis h2{max-width:12em}
+@media not all and (max-width:699px) and (orientation:portrait){
+  #kapak .resim{height:auto;top:0}
+}
+/* yaş çizgisindeki yüz ve uzaktaki gezegen: çocuğun tuttuğu şeyin halkası turuncudur */
+.kisi .halkasi,.gezegen .halkasi{stroke:var(--tut)}
+.kisi.tutuldu .halkasi,.gezegen.tutuldu .halkasi{stroke-width:7}
+.gidiyor .kisi .halkasi,.kisi.kilit .halkasi{stroke:var(--ink)}
+.gidiyor .gezegen .halkasi{stroke:transparent}
+.gidiyor .kisi,.gidiyor .gezegen{cursor:default!important}
+/* dik telefonda söz bir ya da iki satır olur: resim yerinden oynamasın */
+@media (max-width:699px) and (orientation:portrait){#isik .ustsoz,#isik .altsoz,#ucak .altsoz,#saat .ustsoz{min-height:2.76em}#saat h2,#isik h2,#oda h2{min-height:2.28em}}

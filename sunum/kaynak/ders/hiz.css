@@ -1,0 +1,10 @@
+/* Kapak ve kapanış park gibi yeşil: çimen ekranı doldurur */
+body[data-slayt=kapak],body[data-slayt=kapanis]{background:#DFF0DA}
+/* iki düğme var: telefonda yazıları tek satırda kalsın */
+.dene .ayar button{max-width:calc(31*var(--a));white-space:nowrap}
+/* numaralı iğne: öteki tutamaklar gibi beyaz, tutulurken turuncu */
+.igne path{fill:#fff}
+.igne.tutuldu path{fill:var(--tut)}
+/* zil parkın dışında, düğmelerin yanında durur: parkta hiçbir yeri örtmez */
+.dugmeler .zil{flex:none;width:calc(5.8*var(--a));height:calc(5.8*var(--a));margin:calc(-.3*var(--a)) 0;overflow:visible}
+.dene .dugmeler .zil{width:max(50px,calc(6*var(--a)));height:max(50px,calc(6*var(--a)));margin:-1px 0}

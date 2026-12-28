@@ -1,0 +1,61 @@
+/* Enerji dersi: notta yazan yollar gerçekten sonuç verir, bağlantı kuranla aynı sonucu verir, tutulan kaykaycı ve top elin altında sıçramaz, çukurdaki topa dokunmak izi silmez,
+   telefonda iz ve top düğmenin arkasında kalmaz, yarıda bırakılan top asılı kalmaz, resmin içindeki dokunma alanları parmağa yeter */
+module.exports = async ({ T, U, bak, uyu, temiz }) => {
+  /* sahnenin saatini sınama yürütür (gec): arkada kalan sekme seyrek kare çizdiği için gerçek süreyle ölçülmez */
+  const ac = async (ad, k, o) => {
+    const b = await T.sekme(U + '#' + ad, o || { w: 1366, h: 768 }); await uyu(700); await b.ev(`(()=>{let q=[],ms=performance.now();window.requestAnimationFrame=f=>(q.push(f),1);window.bagli=()=>q.length>0;window.ilerlet=sn=>{for(let i=1;i<=sn*60;i++){ms+=1000/60;const c=q;q=[];c.forEach(f=>f(ms))}}})()`); await b.bekle('bagli()', 6000);
+    b.gec = sn => b.ev(`(ilerlet(${sn}),1)`); await b.gec(.1); for (let i = 0; i < (k || 0); i++) { await b.ev('(Sunum.bekler&&Sunum.goster(),Sunum.ileri(),1)'); await b.gec(.2); }
+    b.fare = (type, x, y, bas) => b.yolla('Input.dispatchMouseEvent', { type, x, y, button: bas ? 'left' : 'none', buttons: bas && type !== 'mouseReleased' ? 1 : 0, clickCount: type === 'mouseMoved' ? 0 : 1 });
+    b.tut = (x, y) => b.fare('mousePressed', x, y, true); b.cek = async (x, y) => { await b.fare('mouseMoved', x, y, true); await b.gec(.04); }; b.koy = async (x, y) => { await b.fare('mouseReleased', x, y, true); await b.gec(.04); };
+    b.orta = s => b.ev(`(()=>{const r=document.querySelector(${JSON.stringify(s)}).getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`); return b;
+  };
+  /* denemeyi sonuna kadar yürütür: karşıya geçti mi, döndü mü. kod: pistin yazısı */
+  const SON = `const B=Sunum.sonAlan,sonuc=()=>{B.birak();const P=B.P();for(let t=0;t<60&&P.serbest&&!P.don;t+=1/60)B.kare(1/60);const s=P.don?'döndü':P.cikti?'geçti':'durdu';B.hazir();return s},kod=(y,x,a)=>y.map(h=>('00'+Math.round(h*100)).slice(-3)).join('')+('000'+Math.round(x*1e4)).slice(-4)+(a||[0,0,0,0]).join('');`;
+  const isler = [async () => {
+    /* 10. ekran: notun söyledikleri aynen */
+    const b = await T.sekme(U + '#tepe', { w: 1366, h: 768 }); await uyu(800);
+    const G = await b.ev(`(()=>{${SON}const x0=B.D.x0,y=B.D.yuk.slice(),kur=(n,h)=>{const z=y.slice();if(n>=0)z[n]=h;return z},yuksek=(()=>{for(let k=x0;k>.01;k-=.002){B.oku(kod(y,k));if(B.P().y(k*15)>=2.25)return k}})(),L={hazır:[y,x0],derin:[kur(1,0),x0],çanta:[y,x0,[1,0,0,0]],Ay:[y,x0,[0,1,0,0]],'çantayla itme':[y,x0,[1,0,0,1]],itme:[y,x0,[0,0,0,1]],'sol uç':[kur(0,3),x0],'yüksekten başlamak':[y,yuksek],'birinci çukur yukarı':[kur(1,1.6),x0]},R={};for(const k in L)R[k]=B.oku(kod(...L[k]))&&sonuc();return R})()`), ad = Object.keys(G);
+    bak('görev: hazır pist, derin çukur, çanta, Ay ve çantayla itme geçirmez', ad.slice(0, 5).every(k => G[k] === 'döndü'), ad.slice(0, 5).map(k => k + ' ' + G[k]).join(', ')); bak('görev: notta yazan dört yol geçirir', ad.slice(5).every(k => G[k] === 'geçti'), ad.slice(5).map(k => k + ' ' + G[k]).join(', ')); bak('görev hatasız', !temiz(b), temiz(b)); await b.kapat();
+  }, async () => {
+    /* 8. ekran: tepe fareyle kıl payı kurulur; yazısı okununca değerler ve sonuç değişmez, gerçek bağlantı telefonda da aynısını verir */
+    const b = await ac('telefon', 5); await b.gec(3); const T2 = '#telefon [aria-label="Orta tepe"] circle', K = []; let sinir = 0, bag = 0;
+    for (let i = 0; i < 24; i++) {
+      const [x, y] = await b.orta(T2), dy = await b.ev(`(()=>{const B=Sunum.sonAlan,h=B.P().y(B.D.x0*15)+${((i - 12) * .0067).toFixed(4)};return (B.D.yuk[2]-h)*B.G().s})()`); await b.tut(x, y); await b.cek(x, y + dy / 2 + 9); await b.cek(x, y + dy); await b.koy(x, y + dy);
+      const r = await b.ev(`(()=>{${SON}const d=()=>JSON.stringify(B.D),a=[d(),sonuc()],y=B.yazi();B.oku(y);return [a,[d(),sonuc()],y]})()`); if (r[0].join() !== r[1].join()) K.push(r[2] + ' ' + r[0][1] + ' > ' + r[1][1]); if (r[0][1] === 'geçti') sinir++;
+      if (i % 8 === 3) { const c = await T.sekme(U + '?dene=' + r[2] + '#telefon', { w: 844, h: 390, dokunma: true }); await uyu(600); if (await c.ev(`(()=>{${SON}return sonuc()})()`) === r[0][1] && await c.ev('Sunum.sonAlan.yazi()') === r[2]) bag++; await c.kapat(); }
+    }
+    bak('kıl payı 24 pist: bağlantı kuranla aynı sonucu verir', !K.length && bag === 3 && sinir > 3 && sinir < 21, K.slice(0, 2).join(' | ') || sinir + ' tanesi geçti'); bak('eski kısa bağlantı da okunur', await b.ev(`(()=>{const B=Sunum.sonAlan;return B.oku('26001904151000100')&&JSON.stringify([B.D.yuk,B.D.x0,B.D.a])})()`) === '[[2.6,0,1.9,0.4,1.5],0.1,[0,1,0,0]]' && !await b.ev(`Sunum.sonAlan.oku('260019041510001000')`));
+    /* tutamak tutulurken Bırak: elin kıpırtısı denemeyi başa alır, düğme ve tutamaklar da geri gelir */
+    const [x, y] = await b.orta(T2); await b.tut(x, y); await b.cek(x, y + 12); await b.ev(`(document.querySelector('#telefon .birak').click(),1)`); await b.gec(.5); const g1 = await b.ev(`document.querySelector('#telefon .birak').textContent`); await b.cek(x, y + 22); const g2 = await b.ev(`[document.querySelector('#telefon .birak').textContent,document.querySelector('#telefon .alan').classList.contains('gidiyor'),Sunum.sonAlan.P().serbest].join()`); await b.koy(x, y + 22);
+    bak('tutarken Bırak: çekince deneme bütünüyle başa döner', g1 === 'Başa al' && g2 === 'Bırak,false,false', g1 + ' > ' + g2); bak('deneme alanı hatasız', !temiz(b), temiz(b)); await b.kapat();
+  }, async () => {
+    /* 6. ve 10. ekran: kaykaycı tutulunca yerinde kalır, sonra parmak kadar gider; aşağı çekince de iner */
+    const O = []; let kotu = 0; const yer = (b, id) => b.ev(`(()=>{const c=document.querySelector('#${id} [aria-label="Kaykaycı"]>circle').getBoundingClientRect(),h=document.querySelector('#${id} [aria-label="Kaykaycı"] circle[r="16"]').getBoundingClientRect();return [c.left+c.width/2,c.top+c.height/2,h.left+h.width/2,h.top+h.height/2,c.width/2]})()`), uz = (a, c) => Math.hypot(a[0] - c[0], a[1] - c[1]);
+    for (const [id, w, h] of [['deney', 1366, 768], ['deney', 390, 700], ['tepe', 1366, 768]]) {
+      const b = await ac(id, 0, { w, h }); for (const n of ['orta', 'kask', 'kenar']) { const v = await yer(b, id), p = n === 'orta' ? [v[0], v[1]] : n === 'kask' ? [v[2], v[3]] : [v[0] + v[4] * .7, v[1]]; await b.tut(...p); await b.gec(.05); const a = uz(v, await yer(b, id)); await b.cek(p[0] + 6, p[1] + 4); const c = uz(v, await yer(b, id)); await b.koy(p[0] + 6, p[1] + 4); if (a > .6 || c > 14) kotu++; O.push(a.toFixed(1) + '/' + c.toFixed(0)); }
+      const v = await yer(b, id), k = id === 'deney' && w < 500 ? 60 : 120; await b.tut(v[0], v[1]); for (let i = 1; i <= 6; i++) await b.cek(v[0], v[1] + k * i / 6); const z = await yer(b, id); await b.koy(v[0], v[1] + k); if (id === 'deney') { if (z[1] < v[1] + k * .2) kotu++; O.push('aşağı ' + (z[1] - v[1]).toFixed(0)); } await b.kapat();
+    }
+    bak('kaykaycı tutulunca sıçramaz, parmağı izler', !kotu, O.join(', '));
+  }, async () => {
+    /* 4. ekran, dik telefon: en yükseğe kaldırılan ağır topun izi düğmenin üstünde biter; çukurdaki topa dokunmak izi silmez */
+    const b = await ac('potansiyel', 2, { w: 390, h: 700 }), S = '#potansiyel [aria-label="Sağdaki top"]', olc = () => b.ev(`(()=>{const f=e=>e.getBoundingClientRect(),d=f(document.querySelector('#potansiyel [data-n="1"] rect[rx]')),t=f(document.querySelector('${S} .halka')),c=[...document.querySelectorAll('#potansiyel svg path[fill="var(--kagit)"]')][1];return [d.top,t.bottom,t.top+t.height/2,f(c).height]})()`), top = async () => { const o = await olc(), x = (await b.orta(S + ' .halka'))[0]; return [x, o[2]]; };
+    let p = await top(); await b.tut(...p); for (let i = 1; i <= 10; i++) await b.cek(p[0], p[1] - i * 22); await b.koy(p[0], p[1] - 220); await b.gec(2); const a = await olc(); bak('dik telefon: en derin iz düğmenin arkasında kalmaz', a[3] > 40 && a[1] <= a[0], a.map(x => x.toFixed(0)).join(' '));
+    p = await top(); await b.tut(...p); await b.gec(.1); await b.koy(...p); await b.gec(1); const c = await olc(); await b.tut(...p); await b.cek(p[0], p[1] - 10); await b.cek(p[0], p[1] - 20); const d = await olc(); await b.koy(p[0], p[1] - 20); await b.gec(1); const e = await olc();
+    bak('çukurdaki topa dokununca iz silinmez, top çukurdan sıçramaz', Math.abs(c[3] - a[3]) < .5 && Math.abs(c[2] - a[2]) < .5 && Math.abs(a[2] - d[2] - 20) < 3 && Math.abs(d[3] - a[3]) < .5 && Math.abs(e[2] - a[2]) < .5, [a, c, d, e].map(q => q[2].toFixed(0) + '/' + q[3].toFixed(0)).join(' '));
+    await b.tut(...p); for (let i = 1; i <= 8; i++) await b.cek(p[0], p[1] - i * 12); const f = await olc(); await b.koy(p[0], p[1] - 96); await b.gec(2); const g = await olc(); bak('çukurdan alınan top yeniden kaldırılır, yeni iz bırakır', f[3] < 1 && Math.abs(p[1] - f[2] - 96) < 3 && g[3] > 5 && g[3] < a[3], [f, g].map(q => q[2].toFixed(0) + '/' + q[3].toFixed(0)).join(' '));
+    await b.boyut(844, 390); await uyu(300); await b.gec(.2); bak('telefon çevrilince çocuğun kurduğu durur', (await olc())[3] > 3); await b.kapat();
+    /* top yoldayken başka ekrana geçilip dönülür */
+    const h = await ac('potansiyel', 2), y = await h.orta(S + ' .halka'); await h.tut(...y); await h.cek(y[0], y[1] - 60); await h.koy(y[0], y[1] - 60); await h.gec(.05); await h.ev('(Sunum.ileri(),Sunum.ileri(),1)'); await h.gec(.3); await h.ev('(Sunum.geri(),1)'); await h.gec(.3); const i1 = await h.ev(`[Sunum.$('.slayt.acik').id,[...document.querySelectorAll('#potansiyel svg path[fill="var(--kagit)"]')][1].getBoundingClientRect().height]`);
+    await h.ev(`(Sunum.git(Sunum.adla('kinetik'),2),1)`); await h.gec(.2); const u = await h.orta('#kinetik [aria-label="Alttaki topun sürati"] circle[r="21"]'); await h.tut(...u); await h.cek(u[0] + 40, u[1]); await h.koy(u[0] + 40, u[1]); await h.gec(.4); const on = await h.ev(`(()=>{const d=document.querySelector('#kinetik [data-n="1"]'),t=[...document.querySelectorAll('#kinetik svg>g')].filter(g=>g.querySelector('circle[r="27"]'))[1];return [!!(d.compareDocumentPosition(t)&4),getComputedStyle(t).pointerEvents].join()})()`);
+    await h.ev('(Sunum.ileri(),Sunum.ileri(),1)'); await h.gec(.3); await h.ev('(Sunum.geri(),1)'); await h.gec(.3); const i2 = await h.ev(`[...document.querySelectorAll('#kinetik svg>rect[rx="8"]')].map(r=>r.getAttribute('opacity')).join()`); bak('top yoldayken başka ekrana geçilip dönülünce yerine varmıştır', i1[0] === 'potansiyel' && i1[1] > 10 && i2 === '0,1', i1.concat(i2).join(' ')); bak('kinetik: top düğmenin önünden geçer, düğmeye yine basılır', on === 'true,none', on); bak('4. ve 5. ekran hatasız', !temiz(b) && !temiz(h), temiz(b) + temiz(h)); await h.kapat();
+  }, async () => {
+    /* telefonda resmin içinde dokunulan her şey en az 44 piksel; düğmenin görünen yeri hep düğmenindir */
+    const kotu = []; for (const [w, h] of [[390, 700], [360, 560], [844, 390], [740, 320]]) {
+      const b = await T.sekme(U + '#potansiyel', { w, h, dokunma: true }); await uyu(600); for (const id of ['potansiyel', 'kinetik', 'deney']) {
+        await b.ev(`(Sunum.git(Sunum.adla('${id}'),0),Sunum.git(Sunum.adla('${id}'),${id === 'deney' ? 0 : 2}),1)`); await uyu(250);
+        (await b.ev(`(()=>{const o=[],L=[...document.querySelectorAll('#${id} [role=slider],#${id} [role=button]')].filter(g=>g.getClientRects().length);if(L.length!==${id === 'deney' ? 1 : 4})o.push('eksik ${id}');L.forEach(g=>{const c=(g.querySelector('.halka,circle[r="21"],rect[rx]')).getBoundingClientRect(),X=c.left+c.width/2,Y=c.top+c.height/2,ic=(x,y)=>{const e=document.elementFromPoint(x,y);return !!e&&g.contains(e)},tara=(dx,dy)=>{let n=0;while(n<200&&ic(X+dx*(n+1),Y+dy*(n+1)))n++;return n},en=tara(1,0)+tara(-1,0)+1,boy=tara(0,1)+tara(0,-1)+1,ad=g.getAttribute('aria-label');if(Math.min(en,boy)<44)o.push(ad+' '+en+'x'+boy);if(g.getAttribute('role')==='button')for(const [u,v] of [[.06,.2],[.94,.2],[.06,.8],[.94,.8]])if(!ic(c.left+c.width*u,c.top+c.height*v))o.push(ad+' köşesi örtülü')});return o})()`)).forEach(x => kotu.push(w + ' ' + x));
+      } await b.kapat();
+    }
+    bak('telefonda düğme, top, ok ucu ve kaykaycı en az 44 piksel', !kotu.length, kotu.join(', '));
+  }]; await Promise.all([0, 1, 2].map(async () => { while (isler.length) await isler.shift()(); }));
+};

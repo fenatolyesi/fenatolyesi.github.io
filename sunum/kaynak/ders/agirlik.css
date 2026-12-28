@@ -1,0 +1,7 @@
+
+/* agirlik: gezegen değişince gök ve toprak yumuşak döner; deneme alanında düğme satırı yoktur, yeri resme kalır */
+.gecis{transition:fill .5s}
+.dugmesiz{grid-template-rows:auto minmax(0,1fr)!important}
+.dugmesiz .dugmeler{display:none}
+.cetvel.tutuldu .yenisi{stroke:var(--tut)}
+#kapanis h2{max-width:11.5em}

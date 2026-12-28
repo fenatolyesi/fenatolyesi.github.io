@@ -1,0 +1,4 @@
+
+/* ışığın hesaplandığı tuval, çizimin (svg) altında durur */
+.resim canvas,.cizim canvas{position:absolute;pointer-events:none}
+.lamba.tutuldu .yuz{stroke:var(--tut)}

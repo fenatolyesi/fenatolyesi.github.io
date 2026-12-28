@@ -1,0 +1,6 @@
+
+/* Kaşığın sapı alt satırın arkasında kalır, yazıların ve düğmelerin arasından geçmez */
+body[data-slayt=kapak] #alt,body[data-slayt=kapanis] #alt{background:var(--kagit)}
+/* tutulan parça, fener, duvar ya da çiçek öteki tutulan şeyler gibi belli olur */
+.nesne{cursor:grab}
+@media not all and (max-width:699px) and (orientation:portrait){#kapanis h2{max-width:11em}}

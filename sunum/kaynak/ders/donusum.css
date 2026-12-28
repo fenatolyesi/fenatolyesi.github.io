@@ -1,0 +1,10 @@
+
+/* donusum: zincir çalışırken de her şey değiştirilebilir, tutamak solmaz */
+.gidiyor .tutamak{opacity:1}
+/* parçanın zemini beyazdır; aldığı enerji ona uymuyorsa griye döner */
+.tas .zemin{fill:#fff;transition:fill .25s}
+.tas.uymaz .zemin{fill:#DDE3EE}
+.dene .ayar button{max-width:calc(34*var(--a))}
+/* kaynağı durduran düğme yalnız zincir çalışırken vardır; yazısı ne olacağını söyler, ayrıca basılı görünmez */
+.alan:not(.gidiyor) .kes{visibility:hidden}
+.kes i{display:none}

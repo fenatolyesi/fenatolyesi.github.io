@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+/* Katalog resimleri: kapaktaki çizim, yazısız ve düğmesiz. node sinama/katalog.js [ad ...]  ->  ders/resim/<ad>/katalog.jpg
+   Pencere kendiliğinden seçilir: çizginin en yoğun olduğu, kenarında en az şey kesilen 16:9 yer. */
+const fs = require('fs'), path = require('path'), { krom, uyu } = require('../../../kaynak/sinama/tarayici.js');
+const K = path.join(__dirname, '..'), oku = y => fs.readFileSync(path.join(K, y), 'utf8');
+const hepsi = oku('sira.txt').split('\n').filter(l => l.trim() && !/^[#?]/.test(l)).map(l => l.split(':')[0].trim()), adlar = process.argv.slice(2).length ? process.argv.slice(2) : hepsi;
+const kes = `(async u => { const r = new Image(); r.src = u; await r.decode(); const W = r.width, H = r.height, c = document.createElement('canvas'), n = 4; c.width = W / n; c.height = H / n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(r, 0, 0, c.width, c.height);
+  const w = c.width, h = c.height, d = g.getImageData(0, 0, w, h).data, E = new Float32Array(w * h), T = new Float64Array((w + 1) * (h + 1)); for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) { const i = (y * w + x) * 4; let s = 0; for (let k = 0; k < 3; k++) s += Math.abs(d[i + k] - d[i + 4 + k]) + Math.abs(d[i + k] - d[i + w * 4 + k]); E[y * w + x] = Math.min(s, 160) > 40 ? Math.min(s, 160) : 0; }
+  for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) { s += E[y * w + x]; T[(y + 1) * (w + 1) + x + 1] = T[y * (w + 1) + x + 1] + s; } } const top = (x, y, a, b) => T[(y + b) * (w + 1) + x + a] - T[y * (w + 1) + x + a] - T[(y + b) * (w + 1) + x] + T[y * (w + 1) + x];
+  let iyi = null; for (const o of [.5, .58, .66, .75, .85]) { const a = Math.round(w * o), b = Math.round(a * 9 / 16); if (b > h) continue; for (let y = 0; y + b <= h; y += 2) for (let x = 0; x + a <= w; x += 2) { const ic = top(x, y, a, b), dik = top(x, y, 2, b) + top(x + a - 2, y, 2, b), ust = top(x, y, a, 2) + top(x, y + b - 2, a, 2) * .3, p = ic - (dik + ust) * 6 - ic * o * .42; if (!iyi || p > iyi.p) iyi = { p, x, y, a, b }; } }
+  const s = document.createElement('canvas'); s.width = 640; s.height = 360; const q = s.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(r, iyi.x * n, iyi.y * n, iyi.a * n, iyi.b * n, 0, 0, 640, 360); return s.toDataURL('image/jpeg', .84); })`;
+(async () => { const T = await krom(); let kotu = 0; try { const bos = await T.sekme('about:blank', { w: 800, h: 600 }), sira = adlar.slice();
+  await Promise.all([0, 1, 2].map(async () => { for (let ad; (ad = sira.shift());) { try { const b = await T.sekme(require('url').pathToFileURL(path.join(K, '..', ad + '.html')).href, { w: 1366, h: 768, dpr: 1.5 }); await uyu(1500);
+    await b.ev(`(()=>{const s=document.createElement('style');s.textContent='#ogr,#alt,#kapak h1,#kapak h2,#kapak p,#kapak .soz{visibility:hidden!important}';document.head.append(s)})()`); await uyu(150); const r = await b.resim(1); await b.kapat();
+    const u = await bos.ev(kes + `('data:image/jpeg;base64,${r}')`); fs.writeFileSync(path.join(K, 'ders/resim', ad, 'katalog.jpg'), Buffer.from(u.split(',')[1], 'base64')); console.log('çekildi', ad); } catch (e) { kotu++; console.log('SORUN', ad, String(e).slice(0, 200)); } } }));
+} finally { await T.kapat(); } process.exit(kotu ? 1 : 0); })();

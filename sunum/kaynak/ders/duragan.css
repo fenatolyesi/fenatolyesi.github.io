@@ -1,0 +1,2 @@
+/* kapanışta başlık iki satır olsun, sağ üstteki PhET yazısına değmesin */
+@media (min-width:700px){#kapanis h2{max-width:12em}}

@@ -1,0 +1,11 @@
+/* filmin iki ucundaki kesme kolları: öteki tutamaklar gibi beyaz, tutulunca turuncu */
+.kes .govde{fill:#fff}
+.kes.tutuldu .govde{fill:var(--tut)}
+/* "Kutuyu boşalt" aç kapa değil, bir kez basılan düğme */
+.ayar button:last-child i{display:none}
+/* film oynarken de sarma tutamağı canlı durur */
+.alan.gidiyor .tutamak{opacity:1}
+/* kutuya dokunulduğunda ne yapılabileceğini gösteren küçük kıpırtı: biten filmde "Başa sar", dolu kutuda silgi */
+.alan .birak.bak{animation:zbak .45s}
+.alan svg .bak>*{animation:zbak .45s}
+@keyframes zbak{40%{scale:1.13}}

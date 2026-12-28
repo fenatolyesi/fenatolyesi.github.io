@@ -1,0 +1,4 @@
+/* taş tutulunca turuncu olur, öteki tutulan şeyler gibi */
+.cizim .tutuldu path:first-child{fill:var(--tut)}
+/* üç düğme var: telefonda yazıları tek satırda kalsın */
+.dene .ayar button{max-width:calc(34*var(--a));white-space:nowrap}

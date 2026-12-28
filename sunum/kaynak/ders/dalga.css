@@ -1,0 +1,6 @@
+/* Deneme alanı hep canlı: İp sallanırken de her şey tutulur, tutamaklar solmaz */
+.gidiyor .tutamak{opacity:1}
+.dene .ayar button{padding:0 4px;white-space:nowrap}
+#kapanis h2{max-width:14em}
+/* Tek dalgada düğme hep Salla'dır: rengi solmaz, her basış yeni bir dalga yollar */
+.tekli.gidiyor .birak{background:var(--tut);border-color:var(--tut)}

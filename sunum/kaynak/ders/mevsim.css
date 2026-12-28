@@ -1,0 +1,13 @@
+/* Kapak ve kapanış açık gök rengi; kapakta resim bütün ekranı kaplar */
+body[data-slayt=kapak],body[data-slayt=kapanis]{background:#D3EBFA}
+#kapanis .soz{position:relative;z-index:1}#kapanis h2{max-width:11.5em}
+@media not all and (max-width:699px) and (orientation:portrait){
+  #kapak .resim{height:auto;top:0}
+}
+/* yıl akarken de tutamaklar çalışır */
+.gidiyor .tutamak{opacity:1}
+.gezegen.tutuldu .halkasi{stroke:var(--tut)}
+/* en küçük telefonlar: dört ayar düğmesi tek sıraya sığsın */
+@media (max-width:619px) and (orientation:landscape),(max-height:619px) and (max-width:499px) and (orientation:portrait){
+  .dene .dugmeler{gap:8px}.dene .ayar{gap:6px}.dene .ayar button{font-size:14px;padding:0 5px}.dene .ayar i{display:none}
+}

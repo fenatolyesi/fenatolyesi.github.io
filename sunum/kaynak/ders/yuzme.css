@@ -1,0 +1,7 @@
+
+/* yuzme: gemi yüzerken de değiştirilebilir, tutamaklar bu yüzden solmaz */
+.gidiyor .tutamak{opacity:1}
+.sivi{transition:fill .5s}
+.belir{animation:belir .4s ease-out}
+@keyframes belir{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.belir{animation:none}}
