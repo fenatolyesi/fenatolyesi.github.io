@@ -37,7 +37,7 @@ button{cursor:pointer;touch-action:manipulation}
 #yol{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
 #yol button{display:flex;align-items:center;gap:.4em;border:0;background:none;height:calc(4.9*var(--b));color:var(--sonuk);white-space:nowrap}
 #yol{gap:calc(1.5*var(--b))}
-#ogr{position:absolute;right:calc(3.2*var(--b));top:calc(2.7*var(--b));z-index:2}
+#ogr,#phet{border:0;background:none;text-decoration:underline;text-underline-offset:.2em;position:absolute;right:calc(3.2*var(--b));top:calc(2.7*var(--b));z-index:2}
 #yol i{width:.72em;height:.72em;border-radius:50%;border:calc(.2*var(--b)) solid var(--sonuk)}
 #yol .gecti i{background:var(--sonuk)}
 #yol .simdi{color:var(--ink);font-weight:700}
@@ -55,7 +55,6 @@ h2{grid-column:1/-1;font-size:calc(3.7*var(--b));margin-bottom:calc(1.5*var(--b)
 /* ust: başlığın altında ekranı boydan boya geçen bir satır var; genis: resim de boydan boya */
 .ustsoz{grid-column:1/-1;margin-bottom:.45em}
 .ust{grid-template-rows:auto auto minmax(0,1fr)}.genis .resim,.genis .soz{grid-column:1/-1}
-#enerji{grid-template-rows:auto auto minmax(0,1fr)}
 .slayt:not(#kapak) p{text-wrap:balance}
 @media (min-width:700px){.slayt:not(.ust)>h2{margin-bottom:calc(2.2*var(--b))}}
 .ek{color:var(--sonuk);font-size:calc(2.2*var(--b))}
@@ -66,7 +65,8 @@ svg text{font-family:var(--yazitipi)}
 .telefonda{display:none!important}
 /* Kavramların rengi: kalemle üstü çizilmiş gibi, bütün derste aynı */
 .pot,.kin,.isi{white-space:nowrap;font-weight:700;padding:.03em .16em .08em;margin:0 -.04em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pot{background:#C6DCFA}.kin{background:#FFE28F}.isi{background:#F9C3CB}
+.mavi,.sari,.kirmizi,.yesil,.mor{white-space:nowrap;font-weight:700;padding:.03em .16em .08em;margin:0 -.04em;border-radius:.14em}
+.pot,.mavi{background:#C6DCFA}.kin,.sari{background:#FFE28F}.isi,.kirmizi{background:#F9C3CB}.yesil{background:#BFE6CF}.mor{background:#DDD0F5}
 .kural{border-left:calc(.55*var(--b)) solid var(--ink);padding-left:.7em}
 
 /* Kapak */
@@ -77,37 +77,75 @@ svg text{font-family:var(--yazitipi)}
 #kapak .resim{position:absolute;left:0;right:0;bottom:calc(-7.6*var(--b));height:72%;z-index:-1}
 body[data-slayt=kapak]{overflow:hidden}
 
-/* Numaralı liste */
-.liste{list-style:none;counter-reset:s;display:grid;gap:calc(1.9*var(--b));align-content:start}
-.liste li{counter-increment:s;position:relative;padding-left:1.5em}
-.liste li::before{content:counter(s);font-weight:700;font-size:1.15em;position:absolute;left:0;top:-.1em}
-#ozet .liste{grid-column:1/-1;gap:calc(1.6*var(--b))}
-#ozet li{display:grid;grid-template-columns:minmax(0,1fr) calc(24*var(--b));gap:calc(3*var(--b));align-items:center;min-height:calc(9.8*var(--b))}
-#ozet li::before{top:auto}
-#ozet li p{max-width:24em}
-#ozet li svg{width:100%;height:calc(9.8*var(--b));overflow:visible}
+/* Kapanış: kaykaycı altta, soru üstte */
+#kapanis{grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding-bottom:0}
+#kapanis h2{font-size:calc(4.6*var(--b));max-width:18em;margin:0}
+#kapanis .resim{margin:0 calc(-3.2*var(--b)) calc(-7.6*var(--b));z-index:-1}
 
-/* Yoklama sorusu */
-.secenekler{display:grid;gap:calc(1.1*var(--b))}
-.secenekler button{font-size:calc(2.65*var(--b));display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.6em;text-align:left;background:#fff;border:calc(.24*var(--b)) solid #B9C5DA;border-radius:calc(1*var(--b));padding:.34em .7em .34em .42em;line-height:1.24;min-height:calc(5*var(--b))}
-.secenekler i{font-style:normal;font-weight:700;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;background:#DFE7F4}
-.secenekler .secili{border-color:var(--ink)}
-.secenekler .secili i{background:var(--ink);color:#fff}
-.secenekler .dogru{border-color:var(--yesil);background:#DDF2E7}
-.secenekler .dogru i{background:var(--yesil);color:#fff}
-.secenekler .sonuk{opacity:.5}
+/* Tartışma ekranı: soru, resim, deneyden sonra açılan tek cümle (altsoz). Hazır fikir ya da şık yazılmaz: Fikirler çocuklardan gelir */
+.tartisma{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+.kavram{grid-template-rows:auto auto minmax(0,1fr) auto}
+.slayt .altsoz{text-wrap:pretty}
+.altsoz{grid-column:1/-1;margin-top:calc(1*var(--b));min-height:1.4em}
+
+/* Turuncu düğme */
 .dugme{border:0;background:var(--tut);color:var(--ink);font-weight:700;border-radius:calc(1*var(--b));min-height:max(48px,calc(4.9*var(--b)));padding:.3em 1.2em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;justify-self:start}
 
-/* QR ekranı */
-@media (min-width:700px){#telefon{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}}
-.qr{display:grid;place-items:center;align-content:start;gap:calc(.8*var(--b));text-align:center;height:100%}
-.resim .qr svg{position:static;height:calc(29*var(--b));width:auto;aspect-ratio:1;border-radius:calc(1*var(--b))}
-.qr p{font-weight:700}
+/* Kendi pistini kur: önce karekod, sonra deneme alanı */
+.pistli{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.davet{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:calc(3*var(--b));min-height:0}
+.davet h2{font-size:calc(5*var(--b));margin:0}
+.davet .soz{align-self:center;gap:calc(2.4*var(--b))}
+.qr{display:grid;place-items:center;align-content:center;gap:calc(1*var(--b));text-align:center;min-height:0}
+.qr svg{height:calc(36*var(--b));width:auto;aspect-ratio:1;border-radius:calc(1*var(--b))}
+.qr p{font-weight:700;font-size:calc(2.6*var(--b))}
 .sade{border:calc(.2*var(--b)) solid #B9C5DA;background:#fff;border-radius:calc(.9*var(--b));min-height:max(44px,calc(4.6*var(--b)));padding:0 1em;font-size:calc(2.2*var(--b));justify-self:start}
+
+/* Deneme alanı. --a yazının birimidir: tahtada --b, telefonda alanın kendi boyundan */
+.alan{--a:var(--b);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:calc(1*var(--a));min-height:0;-webkit-user-select:none;user-select:none}
+.alan .baslik{display:flex;align-items:baseline;gap:calc(2.4*var(--a));min-height:calc(4.6*var(--a))}
+.alan h2{margin:0;font-size:calc(3.5*var(--a))}
+.baska,.paylas{border:0;background:none;text-decoration:underline;text-underline-offset:.28em;font-size:calc(2.2*var(--a));white-space:nowrap;padding:.5em 0;color:var(--sonuk)}
+body:not(.dene) .baska{display:none}
+/* düğme belirince satırın boyu değişmesin: alan küçülürse süren deneme başa döner */
+.baslik .paylas,.baslik .baska{margin:-.7em 0}
+.cizim{position:relative;min-height:0;margin:0 calc(-3.2*var(--b))}
+.cizim svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:block}
+.ne{position:absolute;right:0;display:flex;flex-wrap:wrap;align-items:start;align-content:start;justify-content:center;gap:.16em;line-height:1.25;pointer-events:none}
+.ne .pot{order:-2}.ne .kin{order:-1}
+.dugmeler{display:flex;gap:calc(3.4*var(--a));align-items:center}
+.birak{width:calc(17*var(--a));height:calc(5.2*var(--a));border:calc(.3*var(--a)) solid var(--tut);background:var(--tut);border-radius:calc(1*var(--a));font-weight:700;font-size:calc(2.5*var(--a));flex:none}
+.gidiyor .birak{background:#fff;border-color:#8C9BB5}
+.ayar{display:flex;gap:calc(1.2*var(--a));flex:1}
+.ayar button{height:calc(5.2*var(--a));min-width:calc(12.5*var(--a));padding:0 calc(1.3*var(--a));display:flex;align-items:center;justify-content:center;gap:.5em;font-size:calc(2.15*var(--a));background:#fff;border:calc(.2*var(--a)) solid #B9C5DA;border-radius:calc(1*var(--a))}
+.ayar i{width:.72em;height:.72em;border-radius:50%;border:calc(.2*var(--a)) solid #8C9BB5;flex:none}
+.ayar [aria-pressed=true]{background:#DFE7F4;border-color:var(--ink);box-shadow:inset 0 0 0 calc(.1*var(--a)) var(--ink);font-weight:700}
+.ayar [aria-pressed=true] i{background:var(--ink);border-color:var(--ink)}
+.tutamak circle:not(.bos){fill:#fff}
+.tutamak.tutuldu circle:not(.bos){fill:var(--tut)}
+.ayar b{font-weight:700}
+.gidiyor .tutamak{opacity:.45}
+.gidiyor .halka{stroke:transparent!important;animation:none}
+
+/* Karekodla gelen telefon: yalnız deneme alanı */
+.dene #alt{display:none}
+.dene #telefon{position:static;padding:0;animation:none}
+.dene .alan{--a:min(1.06vmax,2.5vmin);position:fixed;background:var(--kagit);padding:max(8px,calc(1*var(--a))) 0;gap:calc(1*var(--a));font-size:calc(2.2*var(--a))}
+.dene .alan .baslik,.dene .dugmeler{padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-left))}
+.dene .cizim{margin:0}
+.dene .dugmeler{gap:max(10px,calc(1.6*var(--a)))}
+.dene .birak,.dene .ayar button{height:max(48px,calc(5.2*var(--a)))}
+.dene .birak{font-size:max(18px,calc(2.5*var(--a)))}
+.dene .ayar{gap:max(8px,calc(1.2*var(--a)))}
+.dene .ayar button{font-size:max(15px,calc(2.15*var(--a)));min-width:0;flex:1 1 auto;padding:0 8px;max-width:calc(25*var(--a));white-space:nowrap}
+.dene .alan h2{font-size:max(18px,calc(3.2*var(--a)))}
+.dene .alan .baslik{align-items:center;min-height:44px}.dene .baslik .baska,.dene .baslik .paylas{margin:0}
+.dene .baska,.dene .paylas{font-size:max(15px,calc(2.2*var(--a)));min-height:44px}
+
 
 .halka{animation:davet 1.8s ease-in-out infinite}
 .tutuldu .halka{animation:none}
-@keyframes davet{50%{stroke-opacity:.2}}
+@keyframes davet{50%{stroke-opacity:.25}}
 
 /* PhET ve video */
 #kat{position:fixed;inset:0;background:#101833;color:#fff;z-index:20;display:none;grid-template-rows:auto 1fr auto}
@@ -125,19 +163,19 @@ body[data-slayt=kapak]{overflow:hidden}
   body{font-size:18px}
   #alt{flex-wrap:wrap;height:auto;padding:0 16px max(12px,env(safe-area-inset-bottom));gap:8px;font-size:17px;justify-content:space-between}
   #alt>button{height:52px;border-radius:12px}#devam{flex:1!important;justify-content:center}.kucuk{display:none!important}
-  #yol{order:-1;flex:1 0 100%;justify-content:center}#yol button{height:32px;font-size:15px}#ogr{display:none}#yol{gap:18px}#yol span{display:none}#yol .simdi span{display:inline}#yol i{width:11px;height:11px;border-width:2px}
+  #yol{order:-1;flex:1 0 100%;justify-content:center}#yol button{height:32px;font-size:15px}#ogr,#phet{display:none}#yol{gap:18px}#yol span{display:none}#yol .simdi span{display:inline}#yol i{width:11px;height:11px;border-width:2px}
   .slayt,.slayt.ust{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding:18px 16px 6px;row-gap:12px;overflow-y:auto}
   .slayt>*{grid-column:1!important}
   .slayt.ust:not(.genis){grid-template-rows:auto auto auto minmax(0,1fr)}
   h2{font-size:26px;margin:0}.ek{font-size:16px}
-  .soz,.liste,.secenekler{gap:12px}.resim{min-height:min(236px,26vh)}
-  .secenekler button{font-size:18px;min-height:52px;border-width:2.5px;border-radius:12px}
-  #ozet li{grid-template-columns:minmax(0,1fr);gap:6px}#ozet li svg{height:76px;width:176px}#ozet li::before{top:-.1em}
+  .soz{gap:12px}.resim{min-height:min(236px,26vh)}
+  .slayt.kavram{grid-template-rows:auto auto minmax(min(236px,26vh),1fr) auto}.slayt.tartisma{grid-template-rows:auto minmax(min(236px,26vh),1fr) auto}
   #kapak{padding:0;overflow:visible}#kapak .soz{left:20px;top:36px;right:20px;gap:14px}#kapak h1{font-size:42px}#kapak .resim{height:54%;bottom:-104px}
-  #telefon .tahtada{display:none!important}#telefon .telefonda{display:block!important}#telefon .soz.telefonda{display:grid!important;min-height:8.6em;align-content:start}
+  #kapanis{overflow:visible}#kapanis h2{font-size:32px}
+  body:not(.dene) .pistli{grid-template:minmax(0,1fr)/minmax(0,1fr)}.davet{grid-template-columns:minmax(0,1fr)}.davet .qr{display:none}.davet h2{font-size:32px}.telefonda{display:inline-flex!important}.sade{font-size:17px;border-width:2px;border-radius:12px}
 }
 /* Yan telefon */
-@media (max-height:439px){#telefon .tahtada{display:none!important}#telefon .telefonda{display:block!important}#telefon .soz.telefonda{display:grid!important}#telefon{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}.slayt{padding-top:10px}h2{margin-bottom:8px}}
+@media (max-height:439px){.davet .qr{display:none}.telefonda{display:inline-flex!important}.slayt{padding-top:10px}h2{margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.slayt.acik,.halka{animation:none}}
 
 </style>
@@ -145,163 +183,92 @@ body[data-slayt=kapak]{overflow:hidden}
 <body>
 <main id="sahne">
 <!-- başlık: Potansiyel ve kinetik enerji -->
+<!-- araçlar: pist cizim alan -->
 
-<section class="slayt" id="kapak" data-bolum="0" data-devam="Derse başla">
+<section class="slayt" id="kapak" data-bolum="0" data-devam="Başla">
   <div class="soz"><h1>Potansiyel ve kinetik enerji</h1><p>Kaykaycı kendini hiç itmeden nasıl hızlanır?</p></div>
   <a id="ogr" class="ek" href="enerji-ogretmen.html" target="_blank">Öğretmen sayfası</a>
   <div class="resim"><svg aria-hidden="true"></svg></div>
 </section>
 
-<section class="slayt" id="hedef" data-bolum="0">
-  <h2>Dersin sonunda bu üç soruyu cevaplayacaksın</h2>
-  <ol class="liste">
-    <li>Potansiyel enerji nedir, neye&nbsp;bağlıdır?</li>
-    <li>Kinetik enerji nedir, neye&nbsp;bağlıdır?</li>
-    <li>Biri ötekine nasıl dönüşür?</li>
-  </ol>
-  <div class="resim"><svg aria-hidden="true"></svg></div>
-</section>
-
-<section class="slayt soru ust" id="isinma" data-bolum="0">
+<section class="slayt soru ust genis kavram" id="isinma" data-bolum="0" data-adim="1" data-devam0="Bırak" data-resim="0 500" data-resimjs="[[880,480],[1000,410],[1100,325]].forEach(function(p){document.querySelector('#isinma svg').dispatchEvent(new PointerEvent('pointerdown',{clientX:p[0],clientY:p[1]}))})">
   <h2>Kaykaycı karşı yamaçta nereye kadar çıkar?</h2>
-  <p class="ustsoz">Kendini bırakıyor, hiç itmiyor. Sürtünme yok.</p>
-  <div class="soz">
-    <div class="secenekler"><button>Daha alçağa</button><button>Aynı yüksekliğe</button><button>Daha yükseğe</button></div>
-    <p class="ek">Cevabı deneyle bulacağız.</p>
-  </div>
-  <div class="resim"><svg role="img" aria-label="Çukur bir pistin sol yamacında duran kaykaycı; karşı yamaçta alttan üste doğru A, B ve C işaretleri"></svg></div>
+  <p class="ustsoz">Kendini itmiyor, sürtünme yok. Yamaca dokun, tahminini işaretle.</p>
+  <div class="resim"><svg role="group" aria-label="Çukur bir pistin sol yamacında duran kaykaycı; karşı yamaca dokununca tahmin işareti konur"></svg></div>
+  <p class="altsoz" data-k="1"><b>Tam aynı yüksekliğe çıktı. Sizce neden?</b></p>
 </section>
 
-<section class="slayt genis" id="enerji" data-bolum="1" data-adim="1">
-  <h2>Enerji nedir?</h2>
-  <div class="soz">
-    <p>Bir şeyi hareket ettirebilme, kaldırabilme ya da ısıtabilme yeteneğidir.</p>
-    <p data-k="1">Bugünkü iki türü: <span class="pot">potansiyel enerji</span> ve <span class="kin">kinetik enerji</span>.</p>
-  </div>
-  <div class="resim"><svg role="img" aria-label="Yuvarlanan top, yük kaldıran vinç ve su ısıtan ocak"></svg></div>
-</section>
-
-<section class="slayt ust" id="potansiyel" data-bolum="1" data-adim="3" data-devam0="Bırak" data-devam1="Ağır topla" data-devam2="Bırak">
-  <h2>Yüksekteki cismin potansiyel enerjisi vardır</h2>
-  <p class="ustsoz" data-yalniz="0 1">İki top birbirinin aynısı. Kumda hangisinin izi daha derin olur?</p>
-  <p class="ustsoz" data-yalniz="2 3">Yükseklik aynı, sağdaki top iki kat ağır. Şimdi hangisi?</p>
-  <div class="soz">
-    <p class="kural" data-k="1">Yükseklik artarsa <span class="pot">potansiyel enerji</span> artar.</p>
-    <p class="kural" data-k="3">Kütle artarsa <span class="pot">potansiyel enerji</span> artar.</p>
-  </div>
-  <div class="resim"><svg role="img" aria-label="Kum havuzunun üstünde iki top"></svg></div>
-</section>
-
-<section class="slayt ust" id="kinetik" data-bolum="1" data-adim="3" data-devam0="Gönder" data-devam1="Ağır topla" data-devam2="Gönder">
-  <h2>Hareket eden cismin kinetik enerjisi vardır</h2>
-  <p class="ustsoz" data-yalniz="0 1">İki top birbirinin aynısı. Bloğu hangisi daha uzağa iter?</p>
-  <p class="ustsoz" data-yalniz="2 3">Süratler aynı, alttaki top iki kat ağır. Şimdi hangisi?</p>
-  <div class="soz">
-    <p class="kural" data-k="1">Sürat artarsa <span class="kin">kinetik enerji</span> artar.</p>
-    <p class="kural" data-k="3">Kütle artarsa <span class="kin">kinetik enerji</span> artar.</p>
-  </div>
-  <div class="resim"><svg role="img" aria-label="İki yolda birer top, köpük bloklara doğru yuvarlanıyor"></svg></div>
-</section>
-
-<section class="slayt soru" id="yoklama" data-bolum="1" data-adim="1" data-devam0="Cevabı aç">
+<section class="slayt soru genis tartisma" id="kitap" data-bolum="1" data-adim="1" data-devam0="Enerji ne demek?">
   <h2>Kitap rafta duruyor. Enerjisi var mı?</h2>
-  <div class="soz">
-    <div class="secenekler" data-dogru="B"><button>Yok, hareket etmiyor</button><button>Var, çünkü yüksekte</button><button>Yalnız düşerken var</button></div>
-    <p data-k="1">Kıpırdamıyor ama yüksekte: <span class="pot">Potansiyel enerjisi</span> var.</p>
-  </div>
   <div class="resim"><svg role="img" aria-label="Yüksek bir rafın ucunda duran kitap"></svg></div>
+  <p class="altsoz" data-k="1"><b>Enerji:</b> Bir şeyi hareket ettirebilme, kaldırabilme ya da ısıtabilme yeteneği.</p>
 </section>
 
-<section class="slayt ust genis" id="deney" data-bolum="2" data-adim="2" data-devam0="Bırak" data-devam1="Enerjiyi aç">
-  <h2>Kaykaycı aşağı inerken hangi enerjisi artar?</h2>
-  <p class="ustsoz" data-yalniz="0 1">Sürati ve yüksekliği izle: Hangisi artıyor, hangisi azalıyor?</p>
-  <p class="ustsoz" data-yalniz="2">Mavi <span class="pot">potansiyel</span>, sarı <span class="kin">kinetik</span> enerji. Tut, başka yerden bırak.</p>
-  <div class="resim"><svg role="group" aria-label="Kaykay pisti"></svg></div>
+<section class="slayt ust genis kavram" id="potansiyel" data-surer data-bolum="1" data-adim="3" data-devam0="Bırak" data-devam1="Siz deneyin" data-devam2="Özetle" data-resim="2 700">
+  <h2 data-yalniz="0 1">Hangisinin izi daha derin olur?</h2>
+  <h2 data-yalniz="2 3">Hafif top, ağır top kadar derin iz bırakabilir mi?</h2>
+  <p class="ustsoz" data-yalniz="0 1">Aynı yükseklikten kuma düşecekler.</p>
+  <p class="ustsoz" data-yalniz="2 3">Topu tut, kaldır, bırak. Altındaki düğme topu değiştirir.</p>
+  <div class="resim"><svg role="group" aria-label="Kum havuzunun üstünde iki top"></svg></div>
+  <p class="altsoz" data-k="3">Yüksekteki cismin <span class="pot">potansiyel enerjisi</span> vardır. Yükseklik ve kütle arttıkça artar.</p>
 </section>
 
-<section class="slayt" id="telefon" data-ek="?dene" data-bolum="2" data-adim-dar="2" data-devam0-dar="Sonraki görev" data-devam1-dar="Sonraki görev">
-  <h2 class="tahtada">Önce serbestçe dene, sonra üç görev</h2>
-  <div class="soz tahtada">
-    <ol class="liste">
-      <li>Farklı yerlerden bırak. Nereye kadar çıkıyor?</li>
-      <li>Tepeyi yükselt. Hangi tepeyi aşamıyor?</li>
-      <li>Tepeyi aşsın, ama çok yavaş geçsin.</li>
-    </ol>
-    <button type="button" class="sade" id="tahtada">Burada dene</button>
+<section class="slayt ust genis kavram" id="kinetik" data-surer data-bolum="1" data-adim="3" data-devam0="Gönder" data-devam1="Siz deneyin" data-devam2="Özetle" data-resim="2 700">
+  <h2 data-yalniz="0 1">İki kat hızlı top mu, iki kat ağır top mu?</h2>
+  <h2 data-yalniz="2 3">Hafif top bloğu ağır top kadar itebilir mi?</h2>
+  <p class="ustsoz" data-yalniz="0 1">Bloğu hangisi daha uzağa iter?</p>
+  <p class="ustsoz" data-yalniz="2 3">Sarı okun ucunu çek, bırak. Ok uzadıkça top hızlanır.</p>
+  <div class="resim"><svg role="group" aria-label="İki yolda birer top, köpük bloklara doğru yuvarlanıyor"></svg></div>
+  <p class="altsoz" data-k="3">Hareket eden cismin <span class="kin">kinetik enerjisi</span> vardır. Sürat ve kütle arttıkça artar.</p>
+</section>
+
+<section class="slayt ust genis" id="deney" data-bolum="1" data-adim="2" data-devam0="Bırak" data-devam1="Özetle" data-resim="1 2300">
+  <h2 data-yalniz="0">Kaykaycı inerken enerjisine ne olacak?</h2>
+  <h2 data-yalniz="1 2">Renkler değişiyor. Sütunun boyu neden değişmiyor?</h2>
+  <p class="ustsoz" data-yalniz="0 1">Mavi <span class="pot">potansiyel</span>, sarı <span class="kin">kinetik</span> enerji.</p>
+  <p class="ustsoz" data-yalniz="2">Biri azalırken öteki artar. <b>Sürtünme ve itme yoksa toplam değişmez.</b></p>
+  <div class="resim"><svg role="img" aria-label="Kaykay pisti ve kaykaycının enerji sütunu"></svg></div>
+</section>
+
+<section class="slayt soru genis tartisma" id="ay" data-bolum="1" data-adim="2" data-devam0="Bırak" data-devam1="Özetle" data-resim="1 4000">
+  <h2>Aynı pisti Ay’a kurduk. Ne değişir?</h2>
+  <div class="resim"><svg role="img" aria-label="Alt alta iki pist: biri Dünya’da, biri Ay’da"></svg></div>
+  <p class="altsoz" data-k="2">Ay’da daha az hızlanır. Ama yükselmek de daha az enerji ister.</p>
+</section>
+
+<section class="slayt pistli" id="telefon" data-surer data-bolum="2" data-adim="5" data-adim-dar="0" data-devam0="Burada kur" data-devam0-dar="Devam" data-devam1="Soru ver" data-devam2="Başka soru" data-devam3="Başka soru" data-devam4="Başka soru" data-resim="1 700">
+  <div class="davet">
+    <div class="soz"><h2>Kendi pistini kur</h2><p>Biri pist kursun, öteki tahmin etsin: Geçer mi? Sonra değişin.</p><a class="dugme telefonda" href="?dene#telefon">Pisti aç</a></div>
+    <div class="qr"></div>
   </div>
-  <div class="resim tahtada"><div class="qr"></div><svg hidden role="group" aria-label="Kaykay pisti"></svg></div>
-  <h2 class="telefonda">Kaykay pisti</h2>
-  <div class="soz telefonda">
-    <p data-yalniz="0"><b>1.</b> Kaykaycıyı tut, çek, bırak. Karşıda nereye kadar çıkıyor?</p>
-    <p data-yalniz="1"><b>2.</b> Turuncu düğmeyle tepeyi yükselt. Kaykaycı hangi tepeyi aşamıyor?</p>
-    <p data-yalniz="2"><b>3.</b> Kaykaycı tepeyi aşsın, ama üstünden çok yavaş geçsin.</p>
-    <p class="kural sonuc" aria-live="polite"></p>
-    <p class="ek">Sütun: <span class="pot">potansiyel</span> <span class="kin">kinetik</span></p>
+  <div class="alan" hidden>
+    <div class="baslik"><h2 class="sorusu" aria-live="polite"></h2><button type="button" class="baska">Başka soru</button><button type="button" class="paylas" hidden>Bağlantıyı kopyala</button></div>
+    <div class="cizim"><svg role="group" aria-label="Kaykay pisti"></svg><p class="ne"><span class="isi" hidden>ısı</span><span class="kin">kinetik</span><span class="pot">potansiyel</span></p></div>
+    <div class="dugmeler"><button type="button" class="birak">Bırak</button><div class="ayar"></div></div>
   </div>
-  <div class="resim telefonda"><svg role="group" aria-label="Kaykay pisti"></svg></div>
 </section>
 
-<section class="slayt ust genis" id="gorduk" data-bolum="3" data-adim="4" data-devam0="Enerjiyi aç" data-devam1="Enerjiyi aç" data-devam2="Enerjiyi aç" data-devam3="Sonucu aç">
-  <h2>Potansiyel ve kinetik enerji birbirine dönüşür</h2>
-  <p class="ustsoz" data-yalniz="0 1 2 3">Telefonlar ters, gözler tahtada. Kaykaycının enerjisi hangi türden?</p>
-  <p class="ustsoz" data-yalniz="4">Biri azalırken öteki artar. <b>Sürtünme yoksa toplam değişmez.</b></p>
-  <div class="resim"><svg role="img" aria-label="Kaykaycı tepede, yamaçta ve en altta; her birinin yanında enerji sütunu"></svg></div>
+<section class="slayt soru genis tartisma" id="durma" data-bolum="3" data-adim="2" data-devam0="Enerjiyi aç" data-devam1="Özetle" data-resim="1 5400">
+  <h2>Kaykaycı durunca enerjisi nereye gider?</h2>
+  <div class="resim"><svg role="img" aria-label="Sürtünmeli pistte yavaşlayıp duran kaykaycı"></svg></div>
+  <p class="altsoz" data-k="2">Eksilen enerji yok olmadı. Tekerlekler, pist ve hava çok az <span class="isi">ısındı</span>.</p>
 </section>
 
-<section class="slayt soru ust" id="cevap" data-bolum="3" data-adim="1" data-devam0="Bırak">
-  <h2>Kaykaycı karşı yamaçta nereye kadar çıkar?</h2>
-  <p class="ustsoz">Kendini bırakıyor, hiç itmiyor. Sürtünme yok.</p>
-  <div class="soz">
-    <div class="secenekler" data-dogru="B"><button>Daha alçağa</button><button>Aynı yüksekliğe</button><button>Daha yükseğe</button></div>
-    <p data-k="1">Toplam enerjisi değişmedi: Aynı yüksekliğe kadar çıkar.</p>
+<section class="slayt pistli" id="tepe" data-surer data-bolum="3" data-resim="0 1500" data-resimjs="document.querySelector('#tepe .birak').click()">
+  <div class="davet">
+    <div class="soz"><h2>Tepeyi alçaltmadan karşıya nasıl geçer?</h2><a class="dugme telefonda" href="?dene#telefon">Pisti aç</a></div>
   </div>
-  <div class="resim"><svg role="img" aria-label="Kaykaycı ve karşı yamaçta A, B, C işaretleri"></svg></div>
-</section>
-
-<section class="slayt ust genis" id="surtunme" data-bolum="3" data-adim="1" data-devam0="Enerjiyi aç">
-  <h2>Gerçek pistte kaykaycı neden sonunda durur?</h2>
-  <p class="ustsoz" data-yalniz="0">Sürtünme var. Her seferinde biraz daha az yükseliyor.</p>
-  <p class="ustsoz" data-yalniz="1">Eksilen enerji yok olmaz. Tekerlekler, pist ve hava çok az <span class="isi">ısınır</span>.</p>
-  <div class="resim"><svg role="group" aria-label="Sürtünmeli kaykay pisti"></svg></div>
-</section>
-
-<section class="slayt soru" id="soru1" data-bolum="4" data-adim="1" data-devam0="Cevabı aç">
-  <h2>Süratleri aynı. Kinetik enerjisi büyük olan hangisi?</h2>
-  <div class="soz">
-    <div class="secenekler" data-dogru="C"><button>Bisikletli, yoruluyor</button><button>Eşit, süratleri aynı</button><button>Kamyon, kütlesi büyük</button></div>
-    <p data-k="1"><span class="kin">Kinetik enerji</span> yalnız sürate değil, kütleye de bağlıdır.</p>
+  <div class="alan" hidden>
+    <div class="baslik"><h2 class="sorusu" aria-live="polite"></h2></div>
+    <div class="cizim"><svg role="group" aria-label="Kaykay pisti"></svg><p class="ne"><span class="isi" hidden>ısı</span><span class="kin">kinetik</span><span class="pot">potansiyel</span></p></div>
+    <div class="dugmeler"><button type="button" class="birak">Bırak</button><div class="ayar"></div></div>
   </div>
-  <div class="resim"><svg role="img" aria-label="Aynı süratle yan yana giden bisikletli ve kamyon"></svg></div>
 </section>
 
-<section class="slayt soru ust" id="soru2" data-bolum="4" data-adim="1" data-devam0="Bırak">
-  <h2>Sürtünme yoksa hangisi daha yükseğe çıkar?</h2>
-  <p class="ustsoz">Aynı yerden bırakılıyorlar. Birinin çantası çok ağır.</p>
-  <div class="soz">
-    <div class="secenekler" data-dogru="C"><button>Hafif olan</button><button>Ağır olan</button><button>Aynı yüksekliğe</button></div>
-    <p data-k="1">Ağır olanı yükseltmek çok enerji ister, onda da çok var.</p>
-  </div>
-  <div class="resim"><svg role="img" aria-label="Aynı yükseklikte iki kaykaycı, birinin sırtında büyük çanta"></svg></div>
-</section>
-
-<section class="slayt ust" id="ozet" data-bolum="4" data-adim="3" data-devam0="Cümleyi aç" data-devam1="Cümleyi aç" data-devam2="Cümleyi aç">
-  <h2>Defterimize yazalım</h2>
-  <p class="ustsoz" data-yalniz="0">Önce sen söyle: Bugün ne öğrendik?</p>
-  <ol class="liste">
-    <li data-k="1"><p>Yüksekteki cismin <span class="pot">potansiyel enerjisi</span> vardır. Yükseklik ve kütle artarsa artar.</p><svg viewBox="0 0 260 112" aria-hidden="true"></svg></li>
-    <li data-k="2"><p>Hareket eden cismin <span class="kin">kinetik enerjisi</span> vardır. Sürat ve kütle artarsa artar.</p><svg viewBox="0 0 260 112" aria-hidden="true"></svg></li>
-    <li data-k="3"><p>Enerji bir türden ötekine dönüşür, ama yok olmaz.</p><svg viewBox="0 0 260 112" aria-hidden="true"></svg></li>
-  </ol>
-</section>
-
-<section class="slayt" id="tartisma" data-bolum="4">
-  <h2>İkinci tepe birinciden yüksek olabilir mi?</h2>
-  <div class="soz">
-    <p>Bir hız treni tasarlıyorsun. Tren, ilk tepeden kendiliğinden iniyor.</p>
-    <p>Yanındakiyle konuş: Olması için ne değişmeli?</p>
-    <button type="button" class="dugme" id="phet">PhET’te pistini kur</button>
-  </div>
-  <div class="resim"><svg role="img" aria-label="İkinci tepesi birinciden yüksek bir hız treni yolu"></svg></div>
+<section class="slayt" id="kapanis" data-bolum="3">
+  <div class="soz"><h2>Kaykaycı kendini hiç itmeden nasıl hızlanıyordu?</h2><p>Küçük bir çocuğa tek cümleyle anlat.</p></div>
+  <button type="button" class="ek" id="phet">PhET’te de pist kur</button>
+  <div class="resim"><svg aria-hidden="true"></svg></div>
 </section>
 
 </main>
@@ -400,7 +367,7 @@ body[data-slayt=kapak]{overflow:hidden}
     document.head.appendChild(s);
   }
   function kopyala(m, b) {
-    var ad = 'Bağlantıyı kopyala', oldu = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = ad; }, 2200); };
+    var ad = b.getAttribute('data-ad') || b.textContent; b.setAttribute('data-ad', ad); var oldu = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = ad; }, 2200); };
     var eski = function () { var t = document.createElement('textarea'); t.value = m; t.style.position = 'fixed'; t.style.opacity = 0; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) oldu(); } catch (e) {} t.remove(); b.focus(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(oldu, eski); else eski();
   }
@@ -410,9 +377,10 @@ body[data-slayt=kapak]{overflow:hidden}
     el.innerHTML = '<header><button type="button" class="don"></button></header><main><div class="kare">' + svg(A) + '</div><div class="soz"><h2>Telefonunla devam et</h2><p>Kamerayı bu kareye tut.</p><p class="adr">Ya da tarayıcıya yaz:<b></b></p><button type="button" class="kop">Bağlantıyı kopyala</button><p class="soh">Derse telefonla katılanlar için sohbete yapıştır.</p></div></main>';
     el.querySelector('.don').textContent = baslik || 'Derse dön'; yaz(el.querySelector('.adr b'), elle || d);
     el.querySelector('.don').onclick = kapat; el.querySelector('.kop').onclick = function () { kopyala(A, this); };
-    document.body.appendChild(el); el.querySelector('.don').focus();
+    document.body.appendChild(el); arka(true); el.querySelector('.don').focus();
   }
-  function kapat() { if (!el) return; el.remove(); el = null; if (onceki && onceki.focus) onceki.focus(); }
+  function arka(v) { ['sahne', 'alt'].forEach(function (a) { var e = document.getElementById(a); if (e) e.inert = v; }); }
+  function kapat() { if (!el) return; el.remove(); el = null; arka(false); if (onceki && onceki.focus) onceki.focus(); }
   // Katman açıkken tuşlar derse gitmez; kumandanın ileri tuşu da kapatır
   window.addEventListener('keydown', function (e) {
     if (!el) return; if (e.key !== 'Tab' && e.key !== 'Enter' && e.key !== ' ') { e.stopImmediatePropagation(); }
@@ -420,7 +388,7 @@ body[data-slayt=kapak]{overflow:hidden}
   }, true);
 
   window.QR = {
-    kod: kod, svg: svg, adres: adres, kisa: kisa, yaz: yaz, dosya: dosya, ac: ac, kapat: kapat, ikon: IKON, acikMi: function () { return !!el; },
+    kod: kod, svg: svg, adres: adres, kisa: kisa, yaz: yaz, dosya: dosya, ac: ac, kapat: kapat, ikon: IKON, kopyala: kopyala, acikMi: function () { return !!el; },
     /* Sayfaya küçük QR işaretini ve Q kısayolunu ekler. ek(): adresin sonuna gelecek "#adım". Adres bilinmiyorsa hiçbir şey eklemez */
     dugme: function (ek, baslik) {
       if (!kok) return null; var f = function () { ac(dosya(), ek ? ek() : '', baslik); }, b = document.createElement('button');
@@ -443,6 +411,8 @@ body[data-slayt=kapak]{overflow:hidden}
   A.yumusak = function (k) { k = A.sinir(k, 0, 1); return k * k * (3 - 2 * k); };
   A.dik = function () { return innerWidth < 700 && innerHeight > innerWidth; };
   A.dar = function () { return A.dik() || innerHeight < 440; };                                     // sunum.css'teki telefon kurallarıyla aynı
+  A.dene = /[?&]dene/.test(location.search);                                                        // karekodla gelen çocuk: yalnız deneme alanı açılır, ders yolu ve alt satır yoktur
+  A.kopyala = function (m, b) { if (window.QR) QR.kopyala(m, b); };
   A.sahne = function (ad, kur) { tarif[ad] = kur; };
 
   /* ---- zaman: slayt değişince bekleyen işler düşer ---- */
@@ -454,50 +424,36 @@ body[data-slayt=kapak]{overflow:hidden}
   function sahneAc(s) { var ad = s.id; if (!kurulu[ad] && tarif[ad]) kurulu[ad] = tarif[ad](s, A) || {}; return kurulu[ad] || {}; }
 
   A.git = function (i, k, canli) {
-    i = A.sinir(i, 0, L.length - 1); var s = L[i], son = parca(s), yeni = i !== A.i;
-    k = k === 'son' ? son : A.sinir(k || 0, 0, son); isler = [];
+    if (A.dene) { i = A.adla('telefon'); k = 'son'; } i = A.sinir(i, 0, L.length - 1); var s = L[i], son = parca(s), yeni = i !== A.i;
+    k = k === 'son' ? son : A.sinir(k || 0, 0, son); if (yeni || !s.hasAttribute('data-surer')) isler = [];     // data-surer: çocuğun başlattığı hareket Devam'a basılınca yarım kalmasın
     if (yeni && A.i >= 0) { var e = L[A.i], es = kurulu[e.id]; if (es && es.cik) es.cik(); e.classList.remove('acik'); e.setAttribute('aria-hidden', 'true'); e.inert = true; }
     A.i = i; A.k = k; document.body.setAttribute('data-slayt', s.id); document.body.classList.toggle('koyu', s.classList.contains('koyu'));
     s.classList.add('acik'); s.removeAttribute('aria-hidden'); s.inert = false;
     $$('[data-k]', s).forEach(function (o) { o.classList.toggle('gizli', +o.getAttribute('data-k') > k); });
     $$('[data-yalniz]', s).forEach(function (o) { o.hidden = o.getAttribute('data-yalniz').split(' ').indexOf(String(k)) < 0; });
-    A.bekler = null; soruYaz(s); yolYaz(s);
-    var h = sahneAc(s); if (h.boy) h.boy(); if (h.git) h.git(k, !!canli);
+    A.bekler = null; yolYaz(s);
+    var h = sahneAc(s), olcu = innerWidth + 'x' + innerHeight; if (h.boy && (yeni || h._olcu !== olcu || s.classList.contains('pistli'))) { h._olcu = olcu; h.boy(); }      // aynı ekranda Devam'a basılınca resim baştan kurulmaz: Çocuğun ayarı ve süren hareket durur
+    if (h.git) h.git(k, !!canli);
     $('#geri').disabled = i === 0 && k === 0; $('#devam').disabled = i === L.length - 1 && k === son;
     $('#devam span').textContent = (A.dar() && s.getAttribute('data-devam' + k + '-dar')) || s.getAttribute('data-devam' + k) || s.getAttribute('data-devam') || 'Devam';
     try { history.replaceState(null, '', location.pathname + location.search + '#' + s.id); } catch (x) {}
     if (yeni) { s.scrollTop = 0; $('#duyur').textContent = (($('h1,h2', s) || {}).textContent || ''); }
   };
   function parca(s) { var d = A.dar() && s.getAttribute('data-adim-dar'); return +(d || s.getAttribute('data-adim')) || 0; }
-  /* Cevap deneyden önce görünmesin: sahne A.beklet() derse bu parçanın sözü ve doğru şık saklanır, A.goster() hareket bitince açar. Beklerken Devam'a basılırsa önce cevap açılır */
+  /* Sonuç deneyden önce görünmesin: sahne A.beklet() derse bu parçanın sözü saklanır, A.goster() hareket bitince açar. Beklerken Devam'a basılırsa önce söz açılır */
   A.beklet = function () {
-    var s = L[A.i], g = $$('[data-k="' + A.k + '"]', s), q = $('.secenekler', s); g.forEach(function (o) { o.classList.add('gizli'); });
-    if (q) { q.classList.remove('cozuldu'); $$('button', q).forEach(function (b) { b.classList.remove('dogru', 'sonuk'); }); }
-    A.bekler = function () { A.bekler = null; g.forEach(function (o) { o.classList.remove('gizli'); }); soruYaz(s); };
+    var g = $$('[data-k="' + A.k + '"]', L[A.i]); if (!g.length) return; g.forEach(function (o) { o.classList.add('gizli'); });
+    A.bekler = function () { A.bekler = null; g.forEach(function (o) { o.classList.remove('gizli'); }); };
   };
   A.goster = function () { if (A.bekler) A.bekler(); };
-  A.ileri = function () { if (A.bekler) A.bekler(); else if (A.k < parca(L[A.i])) A.git(A.i, A.k + 1, true); else if (A.i < L.length - 1) A.git(A.i + 1, 0, true); };
-  A.geri = function () { if (A.k > 0) A.git(A.i, A.k - 1); else if (A.i > 0) A.git(A.i - 1, 'son'); };
+  A.ileri = function () { if (A.dene) return; if (A.bekler) A.bekler(); else if (A.k < parca(L[A.i])) A.git(A.i, A.k + 1, true); else if (A.i < L.length - 1) A.git(A.i + 1, 0, true); };
+  A.geri = function () { if (A.dene) return; if (A.k > 0) A.git(A.i, A.k - 1); else if (A.i > 0) A.git(A.i - 1, 'son'); };
   A.adla = function (ad) { for (var i = 0; i < L.length; i++) if (L[i].id === ad) return i; return -1; };
 
   /* ---- ders yolu ---- */
   function yolYaz(s) {
     var b = +s.getAttribute('data-bolum');
     $$('#yol button').forEach(function (d, n) { d.className = n < b ? 'gecti' : n === b ? 'simdi' : ''; if (n === b) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
-  }
-
-  /* ---- yoklama sorusu: seçenek işaretlenir, cevabı Devam açar ---- */
-  function soruYaz(s) {
-    var q = $('.secenekler', s); if (!q || !q.hasAttribute('data-dogru')) return;
-    var acik = A.k >= (+q.getAttribute('data-ac') || 1), d = q.getAttribute('data-dogru');
-    q.classList.toggle('cozuldu', acik);
-    $$('button', q).forEach(function (b, n) { b.classList.toggle('dogru', acik && 'ABCD'[n] === d); b.classList.toggle('sonuk', acik && 'ABCD'[n] !== d); });
-  }
-  function soruKur(q) {
-    $$('button', q).forEach(function (b, n) {
-      b.type = 'button'; b.innerHTML = '<i>' + 'ABCD'[n] + '</i><span>' + b.innerHTML + '</span>'; b.setAttribute('aria-pressed', 'false');
-      b.onclick = function () { $$('button', q).forEach(function (x) { x.classList.toggle('secili', x === b); x.setAttribute('aria-pressed', x === b); }); A.secim = A.secim || {}; A.secim[q.closest('.slayt').id] = 'ABCD'[n]; };
-    });
   }
 
   /* ---- döngü ---- */
@@ -519,16 +475,16 @@ body[data-slayt=kapak]{overflow:hidden}
       var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i><span>' + ad + '</span>';
       b.onclick = function () { for (var j = 0; j < L.length; j++) if (+L[j].getAttribute('data-bolum') === n) { A.git(j, 0, true); return; } }; $('#yol').appendChild(b);
     });
-    $$('.secenekler').forEach(soruKur);
+    document.body.classList.toggle('dene', A.dene);
     $('#devam').onclick = A.ileri; $('#geri').onclick = A.geri; if ($('#tam')) $('#tam').onclick = tamEkran;
-    if (window.QR && QR.adres(o.dosya)) { $('#qrd').hidden = false; $('#qrd').onclick = function () { var ek = L[A.i].getAttribute('data-ek') || ''; QR.ac(o.dosya, ek + '#' + L[A.i].id, 'Derse dön', ek && o.dosya.replace('.html', '-dene.html')); }; }
+    if (window.QR && QR.adres(o.dosya)) { $('#qrd').hidden = false; $('#qrd').onclick = function () { QR.ac(o.dosya, '?dene#telefon', 'Derse dön', o.dosya.replace('.html', '-dene.html')); }; }
     addEventListener('keydown', function (e) {
       if (window.QR && QR.acikMi()) return; if ($('#kat').classList.contains('acik')) { if (e.key === 'Escape') A.kapat(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target, tut = t && t.getAttribute && t.getAttribute('role') === 'slider';
       if (e.key === 'PageDown' || (!tut && e.key === 'ArrowRight') || (e.key === ' ' && !(t && t.closest && t.closest('button,a,[role=slider]')))) { e.preventDefault(); A.ileri(); }
       else if (e.key === 'PageUp' || (!tut && e.key === 'ArrowLeft')) { e.preventDefault(); A.geri(); }
       else if (e.key === 'f' || e.key === 'F') tamEkran();
-      else if ((e.key === 'q' || e.key === 'Q') && !$('#qrd').hidden) $('#qrd').click();
+      else if ((e.key === 'q' || e.key === 'Q') && !A.dene && !$('#qrd').hidden) $('#qrd').click();
     });
     var boyut = innerWidth + 'x' + innerHeight; addEventListener('resize', function () { var y = innerWidth + 'x' + innerHeight; if (y === boyut) return; boyut = y; A.git(A.i, Math.min(A.k, parca(L[A.i]))); });
     addEventListener('hashchange', function () { var n = A.adla(location.hash.slice(1)); if (n >= 0 && n !== A.i) A.git(n, 0); });
@@ -550,43 +506,8 @@ body[data-slayt=kapak]{overflow:hidden}
   A.kapat = function () { var k = $('#kat'); k.classList.remove('acik'); k.innerHTML = ''; };
 })();
 
-/* Kaykay pisti: hareketin hesabı. Uzunluk metre, süre saniye. Çizimle işi yoktur.
-   Biçim: 10 metre genişlikte (dik telefonda 7), iki yanı 3 metre yüksek çanak; ortasında istenen yükseklikte bir tepe.
-   Sürat her an enerji farkından bulunur, bu yüzden sürtünme yokken toplam enerji hiç kaymaz. */
-function Pist(o) {
-  'use strict';
-  o = o || {};
-  var P = { W: o.W || 10, H: 3, g: 9.8, tepe: o.tepe || 0, mu: o.mu || 0, x: 1, v: 0, E: 0, E0: 0, isi: 0, serbest: false };
-  var D = .30, B = .56;                                                        // dibin yarı genişliği, tepenin yarı genişliği (yarım genişliğe oran)
-  P.y = function (x) {                                                         // pistin yüksekliği
-    var u = Math.abs(2 * x / P.W - 1), r = u > D ? (u - D) / (1 - D) : 0;
-    return P.H * (r > 1 ? 1 : (1 - Math.cos(Math.PI * r)) / 2) + (u < B ? P.tepe * (1 + Math.cos(Math.PI * u / B)) / 2 : 0);
-  };
-  P.egim = function (x) { return (P.y(x + .001) - P.y(x - .001)) / .002; };
-  P.koy = function (x) { P.x = Math.max(.02, Math.min(P.W - .02, x)); P.v = 0; P.E = P.E0 = P.g * P.y(P.x); P.isi = 0; P.serbest = false; };
-  P.birak = function () { P.serbest = true; };
-  P.adim = function (dt) {
-    if (!P.serbest) return;
-    var n = Math.max(1, Math.ceil(dt / .001)), h = dt / n;
-    for (var i = 0; i < n; i++) {
-      var e = P.egim(P.x), L = Math.sqrt(1 + e * e), k;
-      P.v += -P.g * e / L * h;
-      if (P.mu && P.v) { var kayip = P.mu * P.g / L * Math.abs(P.v) * h; P.E -= kayip; P.isi += kayip; }
-      P.x += P.v / L * h;
-      if (P.x < .02) { P.x = .02; P.v = Math.abs(P.v); } if (P.x > P.W - .02) { P.x = P.W - .02; P.v = -Math.abs(P.v); }
-      k = 2 * (P.E - P.g * P.y(P.x));
-      if (k > .02) P.v = (P.v < 0 ? -1 : 1) * Math.sqrt(k);
-      else if (P.mu && Math.abs(P.egim(P.x)) < P.mu * 1.05 && Math.abs(P.v) < .15) { P.v = 0; P.isi = P.E0 - P.g * P.y(P.x); P.E = P.E0 - P.isi; P.serbest = false; return; }
-    }
-  };
-  P.pot = function () { return Math.min(P.g * P.y(P.x), P.E0 - P.isi); };      // kütle başına, joule/kilogram; dönüş noktasındaki binde birlik aşımı kırpar
-  P.kin = function () { return P.E0 - P.isi - P.pot(); };
-  P.koy(P.x); return P;
-}
-if (typeof module !== 'undefined') module.exports = Pist;
-
-/* Ortak çizimler (SVG): kaykaycı, enerji sütunlu pist, kuma düşen toplar, bloğu iten toplar.
-   Renklerin anlamı bütün sunumda aynıdır: mavi potansiyel, sarı kinetik, kırmızı ısı, turuncu yalnız tutulan şey. */
+/* Bütün derslerin ortak araçları: renkler, SVG kısaltmaları, tutulan şey, çizgi, ok, çocuk.
+   Renk kuralı: turuncu yalnız basılan ya da tutulan şeyindir; mavi, sarı, kırmızı, yeşil, mor derste tek bir anlam taşır ve ders boyunca değişmez. */
 (function () {
   'use strict';
   var A = window.Sunum, NS = 'http://www.w3.org/2000/svg';
@@ -596,16 +517,147 @@ if (typeof module !== 'undefined') module.exports = Pist;
   A.nokta = function (svg, e) { var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 }; m = m.inverse(); return { x: e.clientX * m.a + e.clientY * m.c + m.e, y: e.clientX * m.b + e.clientY * m.d + m.f }; };
   A.yazi = function (ust, x, y, m, o) { o = o || {}; return el('text', { x: x, y: y, 'text-anchor': o.yer || 'middle', 'font-size': o.b || 28, fill: o.renk || R.ink, 'font-weight': o.k || 500, m: m }, ust); };
 
-  /* Tutulan şey: hem fare ve parmak, hem klavye. cek(x, y) svg birimiyle, tus(yön) ok tuşlarıyla */
+  /* Tutulan şey: hem fare ve parmak, hem klavye. cek(x, y) svg birimiyle, tus(yön) ok tuşlarıyla, koy() bırakınca. o.esik: bu kadar piksel kaymadan tutulmuş sayılmaz; o.nokta: resmin kendi ölçüsü */
   A.tut = function (svg, g, o) {
-    var t = false, bek; svg.style.touchAction = 'none'; ver(g, { tabindex: 0, role: 'slider', 'aria-label': o.ad, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': 0 }); g.style.cursor = 'grab'; g.style.touchAction = 'none';
-    g.addEventListener('pointerdown', function (e) { t = true; try { g.setPointerCapture(e.pointerId); } catch (x) {} g.style.cursor = 'grabbing'; g.classList.add('tutuldu'); var p = A.nokta(svg, e); if (o.al) o.al(p.x, p.y); o.cek(p.x, p.y); e.preventDefault(); });
-    g.addEventListener('pointermove', function (e) { if (t) { var p = A.nokta(svg, e); o.cek(p.x, p.y); } });
-    var son = function () { if (!t) return; t = false; g.style.cursor = 'grab'; g.classList.remove('tutuldu'); if (o.koy) o.koy(); };
+    var kim = null, basla = null, bek, nokta = o.nokta || function (e) { return A.nokta(svg, e); }; svg.style.touchAction = 'none'; ver(g, { tabindex: 0, role: 'slider', 'aria-label': o.ad, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': 0 }); g.style.cursor = 'grab'; g.style.touchAction = 'none';
+    function al(p) { g.classList.add('tutuldu'); g.style.cursor = 'grabbing'; if (o.al) o.al(p.x, p.y); basla = null; }
+    g.addEventListener('pointerdown', function (e) { if (kim !== null) return; kim = e.pointerId; try { g.setPointerCapture(kim); } catch (x) {} var p = nokta(e); basla = { p: p, x: e.clientX, y: e.clientY }; if (!o.esik) { al(p); o.cek(p.x, p.y); } e.preventDefault(); });
+    g.addEventListener('pointermove', function (e) { if (e.pointerId !== kim) return; if (basla) { if (Math.abs(e.clientX - basla.x) + Math.abs(e.clientY - basla.y) < o.esik) return; al(basla.p); } var p = nokta(e); o.cek(p.x, p.y); });
+    var son = function (e) { if (e.pointerId !== kim) return; kim = null; g.style.cursor = 'grab'; g.classList.remove('tutuldu'); if (!basla && o.koy) o.koy(); basla = null; };
     g.addEventListener('pointerup', son); g.addEventListener('pointercancel', son);
     g.addEventListener('keydown', function (e) { var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); if (o.al) o.al(0, 0); o.tus(d); if (o.koy) { A.birak(bek); bek = A.sonra(.8, o.koy); } } else if ((e.key === 'Enter' || e.key === ' ') && o.koy) { e.preventDefault(); A.birak(bek); o.koy(); } });
     return g;
   };
+
+  /* ---- çizgi, dolu biçim, köşesi yuvarlak kutu ---- */
+  A.cizgi = function (ust, d, w, renk) { return el('path', { d: d, fill: 'none', stroke: renk || R.ink, 'stroke-width': w || 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ust); };
+  A.sekil = function (ust, d, dolgu, w) { return el('path', { d: d, fill: dolgu, stroke: R.ink, 'stroke-width': w || 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, ust); };
+  A.kutu = function (ust, x, y, w, h, r, dolgu, k) { return el('rect', { x: x, y: y, width: w, height: h, rx: r, fill: dolgu, stroke: R.ink, 'stroke-width': k || 5 }, ust); };
+  /* ok: boyu bir büyüklüğü gösterir. O.ciz(x, y, dx, dy): kuyruğu (x, y); 6 birimden kısa ok görünmez */
+  A.ok = function (ust, renk, w) {
+    w = w || 10; var g = el('g', {}, ust), kenar = el('path', { fill: 'none', stroke: R.ink, 'stroke-linejoin': 'round' }, g), ic = el('path', { stroke: 'none', fill: renk || R.sari }, g);
+    return { g: g, ciz: function (x, y, dx, dy) {
+      var L = Math.hypot(dx, dy); if (L < 6) { g.style.display = 'none'; return; } g.style.display = ''; var u = w / 2, b = Math.min(w * 1.7, L * .6), s = Math.min(w * 1.25, L * .6), m = L - b;
+      var d = 'M0 ' + -u + 'H' + m + 'V' + -s + 'L' + L + ' 0L' + m + ' ' + s + 'V' + u + 'H0Z'; ver(kenar, { d: d, 'stroke-width': Math.max(3, w * .5) }); ver(ic, { d: d }); ver(g, { transform: 'translate(' + x + ' ' + y + ') rotate(' + Math.atan2(dy, dx) * 180 / Math.PI + ')' });
+    } };
+  };
+  /* resmin ölçüsü: geniş ekranda ve dik telefonda ayrı. A.tuval(svg, [1240, 400], [480, 420]) -> { w, h, dik }. boy() içinde çağrılır */
+  A.tuval = function (svg, yatay, dik) { var d = A.dik(), q = d ? dik : yatay; svg.textContent = ''; ver(svg, { viewBox: '0 0 ' + q[0] + ' ' + q[1] }); return { w: q[0], h: q[1], dik: d }; };
+
+  /* ---- ayakta çocuk: (0, 0) iki ayağın ortası, boyu 120 birim, sağa bakar (sola için scale(-1 1)). Ellerin ve ayakların yeri verilir: kol, dirsek ve diz kendiliğinden bükülür.
+     o.el: [[x, y], [x, y]] (arkadaki, öndeki; y yukarı eksi), o.ayak: aynı biçimde, o.kal: kalçanın yeri [x, y], o.om: omzun yeri [x, y], o.ust, o.alt, o.sac, o.ten: renk, o.uzun: uzun saç, o.agiz: 1 gülen, 0 düz, -1 şaşkın ---- */
+  A.cocuk = function (o) {
+    o = o || {}; var I = R.ink, u = o.ust || '#2A9D8F', p = o.alt || '#3A4A7A', sac = o.sac || '#4A2C22', t = o.ten || '#E9B48C', kal = o.kal || [0, -48], om = o.om || [0, -80], eller = o.el || [[-18, -48], [18, -48]], ayak = o.ayak || [[-9, 0], [9, 0]];
+    var ax = om[0] - kal[0], ay = om[1] - kal[1], L = Math.hypot(ax, ay) || 1, bx = om[0] + ax / L * 22, by = om[1] + ay / L * 22, n = function (v) { return v.toFixed(1); };
+    function uzuv(d, w, r) { return '<path d="' + d + '" fill="none" stroke="' + I + '" stroke-width="' + (w + 5) + '"/><path d="' + d + '" fill="none" stroke="' + r + '" stroke-width="' + w + '"/>'; }
+    /* iki parçalı uzuv: a ile b arası, toplam boy B; yon: eklemin büküldüğü yan */
+    function eklem(a, b, B, yon) { var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(B * .995, Math.hypot(dx, dy) || 1), k = Math.sqrt(Math.max(0, B * B / 4 - d * d / 4)), q = Math.hypot(dx, dy) || 1; return [(a[0] + b[0]) / 2 + dy / q * k * yon, (a[1] + b[1]) / 2 - dx / q * k * yon]; }
+    function yol(a, e, b) { return 'M' + n(a[0]) + ' ' + n(a[1]) + 'L' + n(e[0]) + ' ' + n(e[1]) + 'L' + n(b[0]) + ' ' + n(b[1]); }
+    function bacak(f, y) { var a = [kal[0] + y * 4, kal[1]], b = [f[0], f[1] - 6], e = eklem(a, b, 48, 1); return uzuv(yol(a, e, b), 10, p) + '<path d="M' + n(f[0] - 7) + ' ' + n(f[1]) + 'V' + n(f[1] - 7) + 'H' + n(f[0] + 5) + 'Q' + n(f[0] + 13) + ' ' + n(f[1] - 6) + ' ' + n(f[0] + 13) + ' ' + n(f[1]) + 'Z" fill="#fff" stroke="' + I + '" stroke-width="3"/>'; }
+    function kol(h) { var a = [om[0], om[1] + 4], e = eklem(a, h, 46, -1), m = [a[0] + (e[0] - a[0]) * .62, a[1] + (e[1] - a[1]) * .62]; return uzuv(yol(a, e, h), 7.5, t) + uzuv('M' + n(a[0]) + ' ' + n(a[1]) + 'L' + n(m[0]) + ' ' + n(m[1]), 9.5, u); }
+    var g1 = Math.atan2(ax, -ay) * 180 / Math.PI, govde = '<g transform="translate(' + n(kal[0]) + ' ' + n(kal[1]) + ') rotate(' + n(g1) + ')"><path d="M-11 ' + n(-L - 2) + 'Q0 ' + n(-L - 6) + ' 11 ' + n(-L - 2) + 'L13 5Q0 9-13 5Z" fill="' + u + '" stroke="' + I + '" stroke-width="3.2"/></g>';
+    var yuz = '<g transform="translate(' + n(bx) + ' ' + n(by) + ') rotate(' + n(g1 * .35) + ')">' + (o.uzun ? '<path d="M-17-4Q-22 14-15 22L2 20 4-10Z" fill="' + sac + '" stroke="' + I + '" stroke-width="3.2"/>' : '') + '<circle r="16" fill="' + t + '" stroke="' + I + '" stroke-width="3.2"/><path d="M-16.500 3Q-19-16 0-18Q14-18 16.500-4Q6-3-1-9Q-5 0-11 1Q-12 5-16.500 3Z" fill="' + sac + '" stroke="' + I + '" stroke-width="3.2"/><circle cx="2" cy="2" r="1.900" fill="' + I + '"/><circle cx="10.500" cy="2" r="1.900" fill="' + I + '"/>' +
+      (o.agiz === -1 ? '<ellipse cx="7" cy="9" rx="2.600" ry="3.400" fill="' + I + '"/>' : '<path d="M2.500 ' + (o.agiz === 0 ? '9H11' : '7.500Q7 11.500 11.500 7') + '" fill="none" stroke="' + I + '" stroke-width="2.200"/>') + '</g>';
+    return '<g stroke-linecap="round" stroke-linejoin="round">' + kol(eller[0]) + bacak(ayak[0], -1) + bacak(ayak[1], 1) + govde + yuz + kol(eller[1]) + '</g>';
+  };
+
+  /* ---- tahmin işaretleri: çocuk resme dokunur, numaralı işaret kalır; işaretine yeniden dokunan kaldırır. Dokunulacak yol, ilk işarete kadar turuncu yanıp söner.
+     o.yer(k): 0..1 arasındaki yerin { x, y, a } noktası (a: numaranın duracağı yön, radyan; yazılmazsa aşağı), o.bas, o.son: yolun uçları (0..1), o.uzak: yoldan en çok bu kadar uzağa dokunulur, o.r: numaranın yarıçapı, o.w: yanıp sönen çizginin kalınlığı, o.yak: bundan yakın dokunuş aynı işaret sayılır
+     Dönen: { ciz(kat), isaret }. ciz, git() ve boy() içinde çağrılır; yalnız A.k 0 iken işaret konur ---- */
+  A.tahmin = function (svg, o) {
+    var T = { isaret: [] }, kat, bas = o.bas || 0, son = o.son === undefined ? 1 : o.son;
+    T.ciz = function (g) {
+      kat = g || kat; if (!kat) return; kat.textContent = ''; var r = o.r || (A.dik() ? 17 : 23), i, d = '';
+      if (!T.isaret.length && !A.k) { for (i = 0; i <= 60; i++) { var p = o.yer(bas + (son - bas) * i / 60); d += (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); } A.cizgi(kat, d, o.w || (A.dik() ? 13 : 20), R.tut).setAttribute('class', 'halka'); }
+      T.isaret.forEach(function (q) { var p = o.yer(q.k), a = p.a === undefined ? Math.PI / 2 : p.a, u = Math.cos(a), v = Math.sin(a), t = el('g', { transform: 'translate(' + p.x + ' ' + p.y + ')' }, kat); A.cizgi(t, 'M' + -u * 12 + ' ' + -v * 12 + 'L' + u * r + ' ' + v * r, A.dik() ? 5 : 7); el('circle', { cx: u * r * 1.9, cy: v * r * 1.9, r: r, fill: '#fff', stroke: R.ink, 'stroke-width': 4 }, t); A.yazi(t, u * r * 1.9, v * r * 1.9 + r * .42, String(q.no), { b: r * 1.25, k: 700 }); });
+    };
+    svg.addEventListener('pointerdown', function (e) {
+      if (A.k) return; var p = A.nokta(svg, e), en = 1e9, k = 0, i, q, u, yak = o.yak || (A.dik() ? 24 : 34); for (i = 0; i <= 100; i++) { q = o.yer(bas + (son - bas) * i / 100); u = Math.hypot(q.x - p.x, q.y - p.y); if (u < en) { en = u; k = bas + (son - bas) * i / 100; } }
+      if (en > (o.uzak || (A.dik() ? 70 : 120))) return; var z = o.yer(k), eski = T.isaret.filter(function (s) { var y = o.yer(s.k); return Math.hypot(y.x - z.x, y.y - z.y) < yak; })[0];
+      if (eski) T.isaret.splice(T.isaret.indexOf(eski), 1); else if (T.isaret.length < 9) { for (i = 1; T.isaret.some(function (s) { return s.no === i; });) i++; T.isaret.push({ k: k, no: i }); } T.ciz();
+    });
+    return T;
+  };
+
+  /* resmin içinde basılan küçük düğme (beyaz, turuncu kenarlı): D.yaz(söz). x, y düğmenin ortası */
+  A.dugme = function (ust, x, y, m, bas, o) {
+    o = o || {}; var b = o.b || 28, g = el('g', { transform: 'translate(' + x + ' ' + y + ')', role: 'button', tabindex: 0 }, ust), w = o.w || Math.max(b * 2.6, m.length * b * .6 + b), h = b * 1.6, pay = Math.max(8, (46 - h) / 2); g.style.cursor = 'pointer';
+    el('rect', { x: -w / 2 - 6, y: -h / 2 - pay, width: w + 12, height: h + 2 * pay, fill: 'transparent' }, g); el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: b * .36, fill: '#fff', stroke: o.renk || R.tut, 'stroke-width': b * .13 }, g); var t = A.yazi(g, 0, b * .35, m, { b: b, k: 600 });
+    function f(e) { e.preventDefault(); e.stopPropagation(); bas(); } g.addEventListener('click', f); g.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') f(e); });
+    return { g: g, yaz: function (s) { t.textContent = s; g.setAttribute('aria-label', s); } };
+  };
+})();
+
+/* Kaykay pisti: hareketin hesabı. Uzunluk metre, süre saniye. Çizimle işi yoktur.
+   Biçim: yatay yerleri sabit noktalardan geçen yol. İki nokta arası yay, düz parça, yay diye gider; kavis yarıçapı hiçbir zaman
+   aralığın yaklaşık yarısından küçük olmaz. Bu yüzden dar kuyu, sivri tepe kurulamaz (yükseklik farkı aralığın 0,8 katını geçmedikçe).
+   Sürat her an enerji farkından bulunur, bu yüzden sürtünme yokken toplam enerji hiç kaymaz. */
+function Pist(o) {
+  'use strict';
+  o = o || {};
+  var P = { W: o.W || 10, H: 3, g: o.g || 9.8, mu: o.mu || 0, x: 1, v: 0, E: 0, E0: 0, isi: 0, serbest: false, acik: !!o.acik }, N = [], S = [];
+  /* a0 açısıyla başlayıp a1 açısıyla biten, w genişlikte D kadar yükselen parça: yay (R), düz, yay (R) */
+  function parca(w, D, a0, a1) {
+    var iki = D ? (w * w + D * D) / (4 * D) : w * 4, R = Math.min(w * 1.6, w / 2 + (iki - w / 2) * .5), a, b, m, i, L;
+    for (var t = 0; t < 40; t++, R *= .93) {
+      var ust = Math.min(1.5, Math.asin(Math.min(1, (w / R + Math.sin(a0) + Math.sin(a1)) / 2)));                  // düz parçanın boyu eksiye düşmesin
+      a = 0; b = ust; for (i = 0; i < 50; i++) { m = (a + b) / 2; if (yuk(m) < D) a = m; else b = m; }
+      if (Math.abs(yuk(a) - D) < 1e-4) break;
+    }
+    function duz(m) { return (w - R * Math.abs(Math.sin(m) - Math.sin(a0)) - R * Math.abs(Math.sin(m) - Math.sin(a1))) / Math.cos(m); }
+    function yuk(m) { return R * Math.abs(Math.cos(a0) - Math.cos(m)) + duz(m) * Math.sin(m) + R * Math.abs(Math.cos(m) - Math.cos(a1)); }
+    L = duz(a); return { w: w, a: a, a0: a0, a1: a1, R: R, L: L, x1: R * Math.abs(Math.sin(a) - Math.sin(a0)), y1: R * Math.abs(Math.cos(a0) - Math.cos(a)), D: D };
+  }
+  function aci(p, u) {                                                          // parçanın başından u kadar ötede yolun açısı
+    if (u < p.x1) return Math.asin(Math.sin(p.a0) + (p.a > p.a0 ? u : -u) / p.R);
+    var x2 = p.x1 + p.L * Math.cos(p.a); if (u <= x2) return p.a;
+    return Math.asin(Math.max(-1, Math.min(1, Math.sin(p.a) + (p.a1 > p.a ? u - x2 : x2 - u) / p.R)));
+  }
+  function yer(p, u) {
+    var t = aci(p, u), x2 = p.x1 + p.L * Math.cos(p.a);
+    if (u < p.x1) return p.R * Math.abs(Math.cos(p.a0) - Math.cos(t));
+    if (u <= x2) return p.y1 + (u - p.x1) * Math.tan(p.a);
+    return p.y1 + p.L * Math.sin(p.a) + p.R * Math.abs(Math.cos(p.a) - Math.cos(t));
+  }
+  /* noktalar: [[x, y], ...]. Tepe ve çukurda yol yataydır; hep çıkan ya da hep inen yerde iki yanın yatık olanına uyar */
+  P.kur = function (n) {
+    N = n; S = []; var k = [], i, a = [0]; for (i = 0; i < n.length - 1; i++) k.push(Math.atan2(n[i + 1][1] - n[i][1], n[i + 1][0] - n[i][0]));
+    for (i = 1; i < k.length; i++) a.push(k[i - 1] * k[i] > 0 ? Math.min(Math.abs(k[i - 1]), Math.abs(k[i])) * .85 : 0); a.push(0);
+    for (i = 0; i < k.length; i++) { var p = parca(n[i + 1][0] - n[i][0], Math.abs(n[i + 1][1] - n[i][1]), a[i], a[i + 1]); p.x = n[i][0]; p.y = n[i][1]; p.yon = k[i] < 0 ? -1 : 1; S.push(p); }
+    P.W = n[n.length - 1][0];
+  };
+  function bul(x) { for (var i = 0; i < S.length - 1; i++) if (x < S[i + 1].x) return S[i]; return S[S.length - 1]; }
+  P.y = function (x) { if (x <= 0) return N[0][1]; if (x >= P.W) return N[N.length - 1][1]; var p = bul(x); return p.y + p.yon * yer(p, x - p.x); };
+  P.egim = function (x) { if (x <= 0 || x >= P.W) return 0; var p = bul(x); return p.yon * Math.tan(aci(p, x - p.x)); };
+  P.kavis = function () { return S.reduce(function (e, p) { return Math.min(e, p.a === p.a0 && p.a === p.a1 ? 1e9 : p.R); }, 1e9); };           // en dar yerin yarıçapı
+  P.koy = function (x) { P.x = Math.max(.02, Math.min(P.W - .02, x)); P.v = 0; P.E = P.E0 = P.g * P.y(P.x); P.isi = 0; P.serbest = false; };
+  P.birak = function () { P.serbest = true; };
+  P.it = function (e, yon) { P.E += e; P.E0 += e; P.v = (yon || 1) * Math.sqrt(P.v * P.v + 2 * e); };                                          // itme: kütle başına e kadar enerji verir
+  P.adim = function (dt) {
+    if (!P.serbest) return;
+    var n = Math.max(1, Math.ceil(dt / .001)), h = dt / n;
+    for (var i = 0; i < n; i++) {
+      var e = P.egim(P.x), L = Math.sqrt(1 + e * e), k;
+      P.v += -P.g * e / L * h;
+      if (P.mu && P.v) { var kayip = Math.min(P.mu * P.g / L * Math.abs(P.v) * h, Math.max(0, P.E - P.g * P.y(P.x))); P.E -= kayip; P.isi += kayip; var fr = P.mu * P.g / L * h; P.v = Math.abs(P.v) > fr ? P.v - (P.v < 0 ? -fr : fr) : 0; }
+      P.x += P.v / L * h;
+      if (!P.acik) { if (P.x < .02) { P.x = .02; P.v = Math.abs(P.v); } if (P.x > P.W - .02) { P.x = P.W - .02; P.v = -Math.abs(P.v); } }
+      k = 2 * (P.E - P.g * P.y(P.x));
+      if (k > .02 * P.g / 9.8) P.v = (P.v < 0 ? -1 : 1) * Math.sqrt(k);
+      else if (P.mu && Math.abs(e) < P.mu && Math.abs(P.v) < .05) { P.v = 0; P.isi = P.E0 - P.g * P.y(P.x); P.E = P.E0 - P.isi; P.serbest = false; return; }
+    }
+  };
+  P.pot = function () { return Math.min(P.g * P.y(P.x), P.E0 - P.isi); };      // kütle başına, joule/kilogram; dönüş noktasındaki binde birlik aşımı kırpar
+  P.kin = function () { return P.E0 - P.isi - P.pot(); };
+  P.kur(o.nokta || [[0, P.H], [P.W / 2, 0], [P.W, P.H]]); P.koy(P.x); return P;
+}
+if (typeof module !== 'undefined') module.exports = Pist;
+
+/* Enerji dersinin ortak çizimleri (SVG): kaykaycı, enerji sütunlu pist, kuma düşen toplar, bloğu iten toplar.
+   Renklerin anlamı bütün derste aynıdır: mavi potansiyel, sarı kinetik, kırmızı ısı, turuncu yalnız tutulan şey. */
+(function () {
+  'use strict';
+  var A = window.Sunum, R = A.renk, el = A.el, ver = A.ver;
 
   /* ---- kaykaycı: (0, 0) tekerleklerin yere değdiği yer, boyu yaklaşık 126 birim. c: çömelme 0..1 ---- */
   A.kayakci = function (o) {
@@ -624,44 +676,77 @@ if (typeof module !== 'undefined') module.exports = Pist;
       '<circle cx="-5.500" cy="' + (bas + 4) + '" r="1.900" fill="' + I + '"/><circle cx="5.500" cy="' + (bas + 4) + '" r="1.900" fill="' + I + '"/><path d="M-4.500 ' + (bas + 8.5) + 'Q0 ' + (bas + 12) + ' 4.500 ' + (bas + 8.5) + '" fill="none" stroke="' + I + '" stroke-width="2.200"/></g>';
   };
 
+  /* ---- pistteki kaykaycı: iki tekeri de yola basar, bu yüzden kavislerde yumuşak döner. Duruşu hiç değişmez: Kendi kendine enerji katmıyor.
+     G.X, G.Y: metreden resme; G.s: 1 metre, G.f: kaykaycının boyu. o.gri: önceki denemenin soluk kaykaycısı ---- */
+  A.binici = function (kap, G, o) {
+    o = o || {}; var g = el('g', {}, kap), C = { g: g }, c, m = A.kayakci({ c: .3, ust: o.ust, kask: o.kask, canta: o.canta });
+    if (o.gri) m = m.replace(/fill="#[^"]+"/g, 'fill="#E3E9F2"').replace(/stroke="(#[^"]+)"/g, function (_, r) { return 'stroke="' + (r === R.ink ? '#8C9BB5' : '#E3E9F2') + '"'; });
+    if (o.halka) C.halka = el('circle', { r: Math.max(30, 64 * G.f), cy: -58 * G.f, fill: 'transparent', stroke: R.tut, 'stroke-width': G.f > .7 ? 5 : 3.5, 'class': 'halka' }, g);
+    c = el('g', { transform: 'scale(' + G.f + ')' }, g); c.innerHTML = m;
+    C.ciz = function (P, yukari) {
+      var d = 21 * G.f / G.s, a = Math.atan(P.egim(P.x)), x1, x2, y1, y2;
+      for (var i = 0; i < 4; i++) { x1 = P.x - d * Math.cos(a); x2 = P.x + d * Math.cos(a); y1 = P.y(x1); y2 = P.y(x2); a = Math.atan2(y2 - y1, x2 - x1); }
+      ver(g, { transform: 'translate(' + (G.X(P.x) - Math.sin(a) * 3).toFixed(2) + ' ' + (G.Y((y1 + y2) / 2) - Math.cos(a) * 3 - (yukari || 0)).toFixed(2) + ') rotate(' + (-a * 180 / Math.PI).toFixed(2) + ')' });
+    };
+    return C;
+  };
+
+  /* yol: ön kenar koyu, arka kenar ince; arada beyaz bant. Yolun yazısı bir kez kurulur; bant ile arka kenar aynı yolun yukarı kaydırılmışıdır, bandın altını zemin örter */
+  A.yol = function (kap, kalin) {
+    var Y = { bant: el('path', { fill: '#fff' }, kap), zemin: el('path', {}, kap), arka: el('path', { fill: 'none', stroke: R.cizgi, 'stroke-width': Math.max(2, kalin / 2.4), 'stroke-linejoin': 'round' }, kap), ek: el('g', {}, kap), on: el('path', { fill: 'none', stroke: R.ink, 'stroke-width': kalin, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, kap) };
+    Y.ciz = function (n, bant, dip, renk) {
+      var d = 'M' + n.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L'), dolu = d + 'L' + n[n.length - 1][0] + ' ' + dip + 'L' + n[0][0] + ' ' + dip + 'Z', kay = 'translate(0 ' + -bant + ')';
+      ver(Y.on, { d: d }); ver(Y.zemin, { d: dolu, fill: renk || R.zemin }); ver(Y.arka, { d: d, transform: kay }); ver(Y.bant, { d: dolu, transform: kay });
+    };
+    return Y;
+  };
+
+  /* bas ile son arasında f'yi en küçük yapan yer: önce kaba, sonra ince arama. Çekilen kaykaycının yolda durduğu yeri bulur */
+  A.yakin = function (bas, son, f) {
+    var d = (son - bas) / 240, en = 1e9, s = bas, i, u; for (i = 0; i <= 240; i++) { u = f(bas + d * i); if (u < en) { en = u; s = bas + d * i; } }
+    for (var ince = (son - bas) * 1e-5; d > ince;) { for (i = -1; i < 2; i += 2) { var m = A.sinir(s + i * d / 2, bas, son); u = f(m); if (u < en) { en = u; s = m; break; } } if (i > 1) d /= 2; }
+    return s;
+  };
+
+  /* resim küçülünce parmağa yetecek pay: 23 ekran pikseli kaç birim eder */
+  function pay(svg) { var m = svg.getScreenCTM(); return m && m.a ? 23 / m.a : 23; }
+
+  /* sol yamaçta h yüksekliğindeki yer */
+  A.yamac = function (P, h) { var x = 0; while (x < P.W && P.y(x) > h) x += .005; return x; };
+
   /* ---- pist sahnesi ----
-     o.sutun: enerji sütunu, o.tut: kaykaycı tutulur, o.tepeTut: ortadaki tepe tutulur, o.cizgi: çıkabileceği yükseklik çizgisi, o.x0: bırakıldığı yer (0..1), o.mu: sürtünme,
-     o.genis: yol iki yana uzar, o.olcu: hazır ölçüler ya da ekran çevrilince yeniden sorulan bir işlev, o.kap: çizimin konacağı grup, o.arka(kap, B): kaykaycının arkasına ek çizim */
+     o.yuk: yolun eşit aralıklı noktalarının yüksekliği (metre), o.sutun: enerji sütunu, o.tut: ilk Devam'dan önce kaykaycı yamaçta istenen yere konur, o.cizgi: çıkabileceği yükseklik çizgisi, o.x0: bırakıldığı yer (0..1) ya da o.h0: bırakıldığı yükseklik, o.mu: sürtünme, o.g: yer çekimi,
+     o.acik: ucundan çıkıp gidebilir, o.genis: yol iki yana uzar, o.olcu: hazır ölçüler ya da ekran çevrilince yeniden sorulan bir işlev, o.kap: çizimin konacağı grup, o.arka(kap, B): kaykaycının arkasına ek çizim */
   A.pist = function (svg, o) {
-    o = o || {}; var B = { hiz: o.hiz || .9, x0: o.x0 === undefined ? .08 : o.x0 }, G = {}, P, g = {}, cok = [], tepe = o.tepe || 0, mu = o.mu || 0, enX = 0, fark = 0, kap = o.kap || svg, sutunVar = o.sutun !== 'gizli';
+    o = o || {}; var B = { hiz: o.hiz || .9, x0: o.x0 === undefined ? .08 : o.x0 }, G = {}, P, g = {}, yuk = (o.yuk || [3, 0, 3]).slice(), kap = o.kap || svg, sutunVar = o.sutun !== 'gizli';
     function X(m) { return G.x + m * G.s; } function Y(m) { return G.y - m * G.s; }
+    function nokta() { return yuk.map(function (h, j) { return [G.W * j / (yuk.length - 1), h]; }); }
     B.boy = function () {
       var dik = A.dik(), an = dik + '|' + A.dar(), v = P && P.serbest, olcu = typeof o.olcu === 'function' ? o.olcu(dik) : o.olcu; if (G.w && an === G.an) return; kap.textContent = ''; g = {};
-      G = olcu ? Object.assign({ dik: dik, W: 10 }, olcu) : dik ? { dik: true, w: 480, h: o.sutun ? 440 : 300, x: 12, y: o.sutun ? 372 : 262, s: 54, W: 7, f: .74 } : { dik: false, w: o.sutun ? 1080 : 940, h: 480, x: 50, y: 420, s: 84, W: 10, f: 1 };
-      if (!o.sutun && dik && !olcu) G.w = 402;
-      G.an = an;
-      if (!o.kap) ver(svg, { viewBox: '0 0 ' + G.w + ' ' + G.h }); P = B.P = Pist({ W: G.W, tepe: tepe, mu: mu });
-      g.zemin = el('path', { fill: o.zemin || R.zemin }, kap); g.yol = el('path', { fill: 'none', stroke: R.ink, 'stroke-width': G.dik ? 5 : 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, kap);
-      if (o.arka) o.arka(el('g', {}, kap), B);
+      G = olcu ? Object.assign({ dik: dik, W: 11 }, olcu) : dik ? { dik: true, w: 402, h: 300, x: 12, y: 262, s: 43, W: 8.8, f: .74 } : { dik: false, w: 940, h: 480, x: 40, y: 430, s: 78, W: 11, f: 1 };
+      G.an = an; G.X = X; G.Y = Y; if (!o.kap) ver(svg, { viewBox: '0 0 ' + G.w + ' ' + G.h }); P = B.P = Pist({ W: G.W, nokta: nokta(), mu: o.mu, g: o.g, acik: o.acik }); if (o.h0) B.x0 = A.yamac(P, o.h0) / G.W;
+      g.yol = A.yol(kap, G.dik ? 5 : 6); if (o.arka) o.arka(el('g', {}, kap), B);
       if (o.cizgi) g.ust = el('path', { stroke: R.ink, 'stroke-width': 3, 'stroke-dasharray': '3 10', 'stroke-linecap': 'round', fill: 'none' }, kap);
       if (o.sutun) {
-        if (olcu) G.w = X(G.W) + (G.dik ? 84 : 64); var bb = G.b || 27, sx = X(G.W) + (G.dik ? 34 : 64), sw = G.dik ? 44 : 60; G.sx = sx; G.sw = sw;
+        var bb = G.b || 27, sx = X(G.W) + (G.dik ? 34 : 64), sw = G.dik ? 44 : 60; G.sx = sx; G.sw = sw;
         g.pot = el('rect', { x: sx, width: sw, fill: R.mavi }, svg); g.kin = el('rect', { x: sx, width: sw, fill: R.sari }, svg); g.isi = el('rect', { x: sx, width: sw, fill: R.kirmizi }, svg);
         g.kutu = el('rect', { x: sx, width: sw, rx: 4, fill: 'none', stroke: R.ink, 'stroke-width': 4 }, svg);
-        if (!G.dik) { g.yk = A.yazi(svg, sx + sw + 12, 0, 'Kinetik', { yer: 'start', b: bb }); g.yp = A.yazi(svg, sx + sw + 12, 0, 'Potansiyel', { yer: 'start', b: bb }); g.yi = A.yazi(svg, sx + sw + 12, 0, 'Isı', { yer: 'start', b: bb }); G.w += olcu ? sw + 12 + bb * 5.6 : 100; }
-        ver(svg, { viewBox: '0 0 ' + G.w + ' ' + G.h });
+        if (!G.dik) { g.yk = A.yazi(svg, sx + sw + 12, 0, 'Kinetik', { yer: 'start', b: bb }); g.yp = A.yazi(svg, sx + sw + 12, 0, 'Potansiyel', { yer: 'start', b: bb }); g.yi = A.yazi(svg, sx + sw + 12, 0, 'Isı', { yer: 'start', b: bb }); }
+        G.w = sx + sw + (G.dik ? 6 : 12 + bb * 5.6); ver(svg, { viewBox: '0 0 ' + G.w + ' ' + G.h });
       }
-      if (o.tepeTut) { g.tepe = el('g', {}, svg); g.tepe.innerHTML = '<circle r="38" fill="transparent"/><circle r="' + (G.dik ? 19 : 28) + '" fill="' + R.tut + '" stroke="' + R.ink + '" stroke-width="4"/><path d="M0-10V10M-6-5 0-11 6-5M-6 5 0 11 6 5" fill="none" stroke="' + R.ink + '" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>';
-        A.tut(svg, g.tepe, { ad: 'Ortadaki tepe', al: function (x, y) { B.dur(); fark = tepe - (G.y - y) / G.s; }, cek: function (x, y) { B.tepe((G.y - y) / G.s + fark); }, tus: function (d) { B.tepe(tepe + d * .15); }, koy: function () { if (B.tepeKondu) B.tepeKondu(tepe); } }); }
-      g.kisi = el('g', {}, kap); cok = [];
-      if (o.tut) g.halka = el('circle', { r: 60 * G.f, fill: 'transparent', stroke: R.tut, 'stroke-width': 5, 'class': 'halka' }, g.kisi);
-      for (var i = 0; i < 4; i++) { var c = el('g', { transform: 'scale(' + G.f + ')' }, g.kisi); c.innerHTML = A.kayakci({ c: i / 3, ust: o.ust, kask: o.kask, canta: o.canta }); c.style.display = 'none'; cok.push(c); }
-      if (g.halka) ver(g.halka, { cy: -58 * G.f });
-      if (o.tut) A.tut(svg, g.kisi, { ad: 'Kaykaycı', al: function () { P.serbest = false; P.v = 0; if (B.tutuldu) B.tutuldu(); }, cek: function (x, y) { B.koy(yakin(x, y)); }, tus: function (d) { B.koy(A.sinir(P.x + d * .25, .1, G.W - .1)); }, koy: function () { B.x0 = P.x / G.W; B.birak(); if (B.birakildi) B.birakildi(); } });
+      g.kisi = A.binici(kap, G, { halka: o.tut, ust: o.ust, kask: o.kask, canta: o.canta });
+      if (o.tut) {                                                                // tutulduğu yer ile yoldaki yeri arasındaki fark korunur: yalnız dokununca kıpırdamaz
+        var fx = 0, fy = 0, yerlestir = function (k) { if (A.k) return; B.x0 = A.sinir(k, .02, .36); B.basa(); };
+        A.tut(svg, g.kisi.g, { ad: 'Kaykaycı', al: function (x, y) { fx = X(P.x) - x; fy = Y(P.y(P.x)) - y; }, cek: function (x, y) { yerlestir(A.yakin(.02, .36, function (k) { var dx = X(k * G.W) - x - fx, dy = Y(P.y(k * G.W)) - y - fy; return dx * dx * 2 + dy * dy; })); }, tus: function (d) { yerlestir(B.x0 + d / 40); } });
+      }
       yolCiz(); B.koy(B.x0 * G.W); if (v) B.birak(); ciz();
     };
-    function yakin(x, y) { var en = 1e9, s = P.x; for (var i = 1; i < 200; i++) { var m = G.W * i / 200, dx = X(m) - x, dy = Y(P.y(m)) - 58 * G.f - y, u = dx * dx * 1.6 + dy * dy; if (u < en) { en = u; s = m; } } return s; }
-    function yolCiz() { var sol = o.genis ? -40 : (3 - G.x) / G.s, d = 'M' + X(sol) + ' ' + Y(P.y(0)); for (var i = 0; i <= 140; i++) d += 'L' + X(G.W * i / 140).toFixed(1) + ' ' + Y(P.y(G.W * i / 140)).toFixed(1); var son = o.genis ? X(G.W + 40) : o.sutun ? X(G.W) + 20 : o.kap ? X(G.W + 1.2) : G.w - 3, dip = G.y + (o.genis ? 400 : o.tepeTut ? (G.dik ? 58 : 72) : 26); d += 'L' + son + ' ' + Y(P.y(G.W)); ver(g.yol, { d: d }); ver(g.zemin, { d: d + 'L' + son + ' ' + dip + 'L' + X(sol) + ' ' + dip + 'Z' }); if (g.tepe) ver(g.tepe, { transform: 'translate(' + X(G.W / 2) + ' ' + (Y(tepe) + (G.dik ? 28 : 35)) + ')' }); }
+    function yolCiz() {
+      var sol = o.genis ? -40 : ((G.sol === undefined ? 3 : G.sol) - G.x) / G.s, son = o.genis ? G.W + 40 : (G.sag || (o.sutun ? X(G.W) + 20 : G.w - 3)) / G.s - G.x / G.s, n = [[X(sol), Y(P.y(sol))]]; for (var i = 0; i <= 200; i++) n.push([X(G.W * i / 200), Y(P.y(G.W * i / 200))]); n.push([X(son), Y(P.y(son))]);
+      g.yol.ciz(n, 20 * G.f, G.y + (o.genis ? 400 : G.dip || 26), o.zemin);
+    }
     function ciz() {
-      var e = P.egim(P.x), a = -Math.atan(e), nx = Math.sin(a) * -3, k = P.E0 ? 1 / P.g : 0;
-      ver(g.kisi, { transform: 'translate(' + (X(P.x) - nx).toFixed(2) + ' ' + (Y(P.y(P.x)) - 3).toFixed(2) + ') rotate(' + (a * 180 / Math.PI).toFixed(2) + ')' });
-      var c = Math.min(3, Math.round(Math.abs(P.v) / 7.6 * 3)); cok.forEach(function (q, i) { q.style.display = i === c ? '' : 'none'; });
-      var hp = P.pot() * k * G.s, hk = P.kin() * k * G.s, hi = P.isi * k * G.s, t = hp + hk + hi;
+      g.kisi.ciz(P); var k = P.E0 ? 1 / P.g : 0, hp = P.pot() * k * G.s, hk = P.kin() * k * G.s, hi = P.isi * k * G.s, t = hp + hk + hi;
       if (g.ust) ver(g.ust, { opacity: sutunVar ? 1 : 0, d: 'M' + X(.05) + ' ' + (G.y - hp - hk) + 'H' + (o.sutun ? G.sx + G.sw : X(G.W)) });
       if (g.pot) {
         [g.pot, g.kin, g.isi, g.kutu].forEach(function (e) { e.style.display = sutunVar ? '' : 'none'; });
@@ -670,18 +755,14 @@ if (typeof module !== 'undefined') module.exports = Pist;
       }
     }
     function yaz(e, y, h) { ver(e, { y: y + 10, opacity: sutunVar ? A.sinir((h - (G.b || 27) - 2) / 10, 0, 1) : 0 }); }
-    B.koy = function (m) { P.koy(A.sinir(m, .1, G.W - .1)); enX = 0; ciz(); };
+    B.koy = function (m) { P.koy(A.sinir(m, .1, G.W - .1)); ciz(); }; B.it = function (e) { P.it(e, 1); ciz(); };
     B.basa = function () { B.koy(B.x0 * G.W); };
     B.birak = function () { P.birak(); };
-    B.dur = function () { B.basa(); };
-    B.tepe = function (v) { tepe = A.sinir(v, 0, 3.1); P.tepe = tepe; yolCiz(); if (!P.serbest) B.koy(P.x); if (B.tepeDegisti) B.tepeDegisti(tepe); };
-    B.tepeGoster = function (v) { if (g.tepe) g.tepe.style.display = v ? '' : 'none'; };
+    B.yuk = function (h) { yuk = h.slice(); P.kur(nokta()); yolCiz(); if (!P.serbest) B.koy(P.x); };
     B.sutunGoster = function (v) { sutunVar = v; ciz(); };
-    B.surtunme = function (v) { mu = v; P.mu = v; };
-    /* yon: bırakıldığı yamaçtan karşıya. dondu ve gecti yalnız gidişte çağrılır */
-    B.kare = function (dt) { if (!P.serbest) return; var on = P.v, oncekiX = P.x, yon = B.x0 < .5 ? 1 : -1; P.adim(dt * B.hiz); enX = Math.max(enX, P.x); if (on * yon > 0 && P.v * yon <= 0 && B.dondu) B.dondu(P.x / G.W); if ((oncekiX - G.W / 2) * yon < 0 && (P.x - G.W / 2) * yon >= 0 && B.gecti) B.gecti(); if (!P.serbest && B.durdu) B.durdu(); ciz(); };
-    B.yer = function (m) { P.x = m; P.v = 0; P.E = P.E0; ciz(); };            // E0'ı koruyarak: donmuş kareler için
-    B.goster = function (x0, x) { P.koy(x0 * G.W); P.x = x * G.W; var k = Math.max(0, 2 * (P.E0 - P.g * P.y(P.x))); P.v = Math.sqrt(k); ciz(); };
+    /* yon: bırakıldığı yamaçtan karşıya. dondu yalnız gidişte çağrılır */
+    B.kare = function (dt) { if (!P.serbest) return; var on = P.v, yon = B.x0 < .5 ? 1 : -1; P.adim(dt * B.hiz); if (on * yon > 0 && P.v * yon <= 0 && B.dondu) B.dondu(P.x / G.W); if (!P.serbest && B.durdu) B.durdu(); ciz(); };
+    B.goster = function (x0, x, e) { P.koy(x0 * G.W); if (e) P.it(e, 1); P.x = x * G.W; var k = Math.max(0, 2 * (P.E0 - P.g * P.y(P.x))); P.v = Math.sqrt(k); ciz(); };
     B.G = function () { return G; }; B.X = X; B.Y = Y; B.ciz = ciz; B.svg = svg;
     return B;
   };
@@ -696,62 +777,207 @@ if (typeof module !== 'undefined') module.exports = Pist;
   }
   A.top = topCiz;
 
-  /* ---- kuma düşen iki top: izin derinliği potansiyel enerjiyle orantılı ---- */
+  /* ---- basılınca değişen küçük düğme (hafif / ağır). g.olc(p, asagi): görünmeyen dokunma payı en az p yarıçapında; asagi ise pay yalnız alta uzar ---- */
+  function degis(svg, x, y, ad, m, bas) {
+    var g = el('g', { transform: 'translate(' + x + ' ' + y + ')', role: 'button', tabindex: 0, 'aria-label': ad + ': ' + m, style: 'cursor:pointer' }, svg);
+    var dok = el('rect', { fill: 'transparent' }, g); el('rect', { x: -66, y: -26, width: 132, height: 52, rx: 12, fill: '#fff', stroke: R.tut, 'stroke-width': 4 }, g); var t = A.yazi(g, 0, 11, m, { b: 32 });
+    g.onclick = function () { bas(); }; g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); bas(); } });
+    g.yaz = function (m) { t.textContent = m; g.setAttribute('aria-label', ad + ': ' + m); };
+    g.olc = function (p, asagi) { var w = Math.max(66, p), h = Math.max(26, p); ver(dok, { x: -w, y: asagi ? -26 : -h, width: 2 * w, height: 2 * h }); }; return g;
+  }
+
+  /* ---- kuma düşen iki top: izin derinliği potansiyel enerjiyle orantılı. elle: top tutulup kaldırılır, bırakılınca düşer; düğmesi hafif ya da ağır yapar.
+     EN: en çok bu kadar kaldırılır; dik telefonda iz, altındaki düğmeye değmez. Çukurdaki top parmak kaymadan tutulmuş sayılmaz (iz durur), çukurundan çıkmadan bırakılırsa geri düşer ---- */
   A.dusur = function (svg) {
-    var B = {}, W, YK, H, r = 27, M = [], g = {}, dik;
-    B.kur = function (L) {
-      dik = A.dik(); W = dik ? 540 : 800; YK = dik ? 360 : 330; H = dik ? 500 : 470; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
+    var B = {}, W, YK, H, EN, AZ = 24, r = 27, M = [], g = {}, dik;
+    B.kur = function (L, elle) {
+      M.forEach(function (q) { A.birak(q.is); }); dik = A.dik(); W = dik ? 540 : 1240; YK = dik ? 330 : 286; H = dik ? 480 : 420; EN = dik ? 190 : 228; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
       svg.textContent = ''; M = []; el('rect', { x: 0, y: YK, width: W, height: H - YK, fill: R.kum }, svg);
-      for (var i = 0; i < 46; i++) el('circle', { cx: (i * 173 + 40) % W, cy: YK + 22 + (i * 71) % (H - YK - 32), r: 2.4, fill: '#C9AE74' }, svg);
+      for (var i = 0; i < 64; i++) el('circle', { cx: (i * 173 + 40) % W, cy: YK + 22 + (i * 71) % (H - YK - 32), r: 2.4, fill: '#C9AE74' }, svg);
       g.cukur = el('g', {}, svg); el('path', { d: 'M0 ' + YK + 'H' + W, stroke: R.ink, 'stroke-width': 5 }, svg); g.ust = el('g', {}, svg);
       L.forEach(function (m, n) {
-        var x = dik ? [74, 314][n] : [210, 560][n], q = { x: x, h: m.h, d: m.h * .32 * (m.agir ? 2 : 1), y: YK - m.h - r };
+        var x = dik ? [elle ? 130 : 64, elle ? 400 : 296][n] : [370, 790][n], q = { x: x, h: Math.min(m.h, EN), agir: m.agir, elle: elle, kuyu: 0 };
         q.cukur = el('path', { fill: 'var(--kagit)', stroke: R.ink, 'stroke-width': 5, 'stroke-linejoin': 'round', d: '' }, g.cukur); q.ust = el('path', { stroke: 'var(--kagit)', 'stroke-width': 7, d: '' }, g.ust);
-        q.ok = el('g', {}, svg); var ox = x + 62; el('path', { d: 'M' + ox + ' ' + (YK - 8) + 'V' + (YK - m.h + 6), stroke: R.mavi, 'stroke-width': 7, 'stroke-linecap': 'round' }, q.ok); el('path', { d: 'M' + (ox - 13) + ' ' + (YK - m.h + 17) + 'L' + ox + ' ' + (YK - m.h + 3) + 'L' + (ox + 13) + ' ' + (YK - m.h + 17), fill: 'none', stroke: R.mavi, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q.ok);
-        A.yazi(q.ok, ox + 22, YK - m.h / 2 + 9, m.ad, { yer: 'start', b: 32 });
-        el('path', { d: 'M' + (x - 44) + ' ' + (YK - m.h) + 'H' + (x + 44), stroke: R.cizgi, 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, svg);
-        q.top = topCiz(svg, r, m.agir); q.iz = A.yazi(svg, x - 52, YK + q.d / 2 + 14, '', { yer: 'end', b: 26 }); q.izAd = m.iz; q.ok2 = el('path', { stroke: R.ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', d: '' }, svg); M.push(q); yer(q, q.y);
+        q.ok = el('path', { stroke: R.mavi, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg); q.ad = A.yazi(svg, x + 84, 0, elle ? '' : m.ad, { yer: 'start', b: dik ? 29 : 36 });
+        q.cizgi = el('path', { stroke: R.cizgi, 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, svg);
+        q.kap = el('g', {}, svg); q.iz = A.yazi(svg, x - 52, 0, '', { yer: 'end', b: 26 }); q.izAd = elle ? '' : m.iz; q.ok2 = el('path', { stroke: R.ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', d: '' }, svg); M.push(q); topKoy(q); boyOk(q); yer(q, YK - q.h - r);
+        if (elle) {
+          q.tut = { ad: (n ? 'Sağdaki' : 'Soldaki') + ' top', al: function (x, y) { A.birak(q.is); q.is = null; q.fark = q.y - y; q.ic = q.y > YK - r - AZ; q.kuyu = Math.max(0, q.y + r - YK); }, cek: function (x, y) { var m = Math.min(y + q.fark, YK - r + q.d); if (q.ic && m > YK - r - AZ) yer(q, m); else kaldir(q, YK - r - m); }, tus: function (d) { kaldir(q, q.h + d * 12); }, koy: function () { if (q.ic) don(q); else dus(q); } };
+          A.tut(svg, q.kap, q.tut); yer(q, q.y);
+          q.dugme = degis(svg, x + (dik ? 0 : 150), dik ? H - 34 : YK + 46, (n ? 'Sağdaki' : 'Soldaki') + ' top', q.agir ? 'ağır' : 'hafif', function () { A.birak(q.is); q.is = null; q.agir = !q.agir; topKoy(q); B.olc(); kaldir(q, q.h); q.dugme.yaz(q.agir ? 'ağır' : 'hafif'); });
+          q.dugme.setAttribute('data-n', n); svg.insertBefore(q.dugme, q.kap);                    // payları üst üste binerse parmak topu tutar
+        }
+        if (m.bitti) bit(q);
       });
+      B.olc();
     };
+    /* dokunma payları: resmin ekrandaki boyu değişince yeniden ölçülür. Topun payı yukarı uzar, düğmenin görünen yerini örtmez */
+    B.olc = function () { var p = pay(svg); M.forEach(function (q) { if (!q.elle) return; var u = Math.max(39, p); ver(q.dok, { x: -u, y: 39 - 2 * u, width: 2 * u, height: 2 * u }); q.dugme.olc(p); }); };
+    function topKoy(q) { q.kap.textContent = ''; if (q.elle) { q.dok = el('rect', { fill: 'transparent' }, q.kap); el('circle', { r: r + 9, fill: 'none', stroke: R.tut, 'stroke-width': 5, 'class': 'halka' }, q.kap); } topCiz(q.kap, r, q.agir); q.d = q.h * .2 * (q.agir ? 2 : 1); }
+    function boyOk(q) { var ox = q.x + 62, u = YK - q.h; ver(q.ok, { d: q.h > 34 ? 'M' + ox + ' ' + (YK - 8) + 'V' + (u + 6) + 'M' + (ox - 13) + ' ' + (u + 17) + 'L' + ox + ' ' + (u + 3) + 'L' + (ox + 13) + ' ' + (u + 17) : '' }); ver(q.ad, { y: YK - q.h / 2 + 9 }); ver(q.cizgi, { d: 'M' + (q.x - 44) + ' ' + u + 'H' + (q.x + 44) }); }
+    function kaldir(q, h) { q.ic = false; q.kuyu = 0; q.h = A.sinir(h, AZ, EN); q.d = q.h * .2 * (q.agir ? 2 : 1); ver(q.ok2, { d: '' }); boyOk(q); yer(q, YK - q.h - r); }
     function yer(q, y) {
-      ver(q.top, { transform: 'translate(' + q.x + ' ' + y + ')' }); var d = Math.max(0, y + r - YK), c = Math.min(d, r), en = d > 0 ? (d < r ? Math.sqrt(r * r - (r - d) * (r - d)) : r) + 3 : 0;
+      q.y = y; if (q.tut) q.tut.esik = y > YK - r ? 6 : 0; ver(q.kap, { transform: 'translate(' + q.x + ' ' + y + ')' }); var d = Math.max(q.kuyu, y + r - YK), c = Math.min(d, r), en = d > 0 ? (d < r ? Math.sqrt(r * r - (r - d) * (r - d)) : r) + 3 : 0;
       ver(q.cukur, { d: d > .5 ? 'M' + (q.x - en) + ' ' + YK + 'V' + (YK + d - c) + 'A' + en + ' ' + (c + 3) + ' 0 0 0 ' + (q.x + en) + ' ' + (YK + d - c) + 'V' + YK : '' }); ver(q.ust, { d: d > .5 ? 'M' + (q.x - en + 2.5) + ' ' + YK + 'H' + (q.x + en - 2.5) : '' });
     }
-    function bit(q) { yer(q, YK - r + q.d); q.iz.textContent = q.izAd || ''; ver(q.ok2, { d: 'M' + (q.x - 40) + ' ' + (YK + 3) + 'V' + (YK + q.d) + 'M' + (q.x - 48) + ' ' + (YK + q.d) + 'H' + (q.x - 32) }); }
-    B.birak = function (bitti) {
-      var kalan = M.length; M.forEach(function (q) {
-        var g0 = 980, t = Math.sqrt(2 * q.h / g0), v = g0 * t, a = v * v / (2 * q.d), t2 = v / a;                 // kum hep aynı kuvvetle durdurur
-        A.yuru(t + t2, function (k) { var s = k * (t + t2); yer(q, s < t ? q.y + g0 * s * s / 2 : YK - r + v * (s - t) - a * (s - t) * (s - t) / 2); }, function () { bit(q); if (!--kalan && bitti) bitti(); });
-      });
-    };
-    B.son = function () { M.forEach(bit); }; return B;
+    function bit(q) { q.is = null; q.ic = false; q.kuyu = 0; yer(q, YK - r + q.d); q.iz.textContent = q.izAd || ''; ver(q.iz, { y: YK + q.d / 2 + 14 }); ver(q.ok2, { d: 'M' + (q.x - 40) + ' ' + (YK + 3) + 'V' + (YK + q.d) + 'M' + (q.x - 48) + ' ' + (YK + q.d) + 'H' + (q.x - 32) }); }
+    function don(q) { var y0 = q.y, u = YK - r + q.d - y0; q.is = A.yuru(.18, function (k) { yer(q, y0 + u * k * k); }, function () { bit(q); }); }
+    function dus(q, son) {
+      q.kuyu = 0;
+      var g0 = 980, t = Math.sqrt(2 * q.h / g0), v = g0 * t, a = v * v / (2 * q.d), t2 = v / a;                 // iz, topun başlangıçtaki enerjisiyle orantılı; gerçek kum bu kadar düzenli değildir
+      q.is = A.yuru(t + t2, function (k) { var s = k * (t + t2); yer(q, s < t ? YK - r - q.h + g0 * s * s / 2 : YK - r + v * (s - t) - a * (s - t) * (s - t) / 2); }, function () { bit(q); if (son) son(); });
+    }
+    B.birak = function (bitti) { var kalan = M.length; M.forEach(function (q) { dus(q, function () { if (!--kalan && bitti) bitti(); }); }); };
+    B.son = function () { M.forEach(bit); }; B.bitir = function () { M.forEach(function (q) { if (q.is) { A.birak(q.is); bit(q); } }); };
+    B.hal = function () { return M.map(function (q) { return { h: q.h, agir: q.agir, bitti: !!q.is || q.y > YK - r }; }); }; return B;
   };
 
-  /* ---- köpük bloğu iten iki top: blok, topun kinetik enerjisi bitene kadar gider ---- */
+  /* ---- köpük bloğu iten iki top: blok, topun kinetik enerjisi bitene kadar gider. elle: sarı okun ucu çekilir (sürat), bırakılınca top gider ---- */
   A.it = function (svg) {
-    var B = {}, W, H = 470, r = 27, XB, M = [], dik;
-    B.kur = function (L) {
-      dik = A.dik(); W = dik ? 580 : 800; XB = dik ? 236 : 330; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
+    var B = {}, W, H, r = 27, XB, M = [], dik;
+    B.kur = function (L, elle) {
+      M.forEach(function (q) { A.birak(q.is); }); dik = A.dik(); W = dik ? 580 : 1240; H = dik ? 460 : 416; XB = dik ? 250 : 450; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
       svg.textContent = ''; M = [];
       L.forEach(function (m, n) {
-        var y = [178, 402][n], q = { y: y, x0: 44, v: m.v, d: m.v * m.v * (m.agir ? 2 : 1) * (dik ? 52 : 56) };
+        var y = dik ? [168, 394][n] : [146, 350][n], q = { y: y, x0: 44, v: m.v, agir: m.agir };
         el('path', { d: 'M0 ' + (y + 3) + 'H' + W, stroke: R.ink, 'stroke-width': 6 }, svg); for (var x = XB + 12; x < W; x += 20) el('path', { d: 'M' + x + ' ' + (y + 12) + 'l-9 13', stroke: R.cizgi, 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
         q.iz = el('path', { stroke: R.ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', d: '' }, svg);
         q.eski = el('rect', { x: XB, y: y - 62, width: 58, height: 62, rx: 8, fill: 'none', stroke: R.cizgi, 'stroke-width': 3, 'stroke-dasharray': '3 9', 'stroke-linecap': 'round', opacity: 0 }, svg);
         q.blok = el('g', {}, svg); el('rect', { x: 0, y: y - 62, width: 58, height: 62, rx: 8, fill: '#F6C6D0', stroke: R.ink, 'stroke-width': 4 }, q.blok);
-        q.ok = el('g', {}, svg); var u = 46 + 40 * m.v; el('path', { d: 'M0 0H' + (u - 12), stroke: R.ink, 'stroke-width': 15, 'stroke-linecap': 'round' }, q.ok); el('path', { d: 'M' + (u - 16) + '-20 ' + (u + 12) + ' 0 ' + (u - 16) + ' 20Z', fill: R.sari, stroke: R.ink, 'stroke-width': 4, 'stroke-linejoin': 'round' }, q.ok); el('path', { d: 'M0 0H' + (u - 10), stroke: R.sari, 'stroke-width': 8, 'stroke-linecap': 'round' }, q.ok);
-        A.yazi(svg, 30, y - r - 94, m.ad, { yer: 'start', b: 32 }); q.top = topCiz(svg, r, m.agir); q.izYazi = A.yazi(svg, 0, y + 52, m.iz || '', { b: 26 }); ver(q.izYazi, { opacity: 0 }); M.push(q); yer(q, q.x0);
+        q.ad = dik ? A.yazi(svg, 30, y - r - 94, elle ? '' : m.ad, { yer: 'start', b: 32 }) : A.yazi(svg, 210, y - r - 46, elle ? '' : m.ad, { yer: 'start', b: 36 }); q.kap = el('g', {}, svg); q.ok = el('g', {}, svg); q.izYazi = A.yazi(svg, 0, y + 52, m.iz || '', { b: 26 }); ver(q.izYazi, { opacity: 0 }); M.push(q); topKoy(q);
+        if (elle) {
+          q.uc = el('g', {}, svg); q.dok = el('rect', { fill: 'transparent' }, q.uc); el('circle', { r: 40, fill: 'transparent' }, q.uc); el('circle', { r: 21, fill: R.tut, stroke: R.ink, 'stroke-width': 4 }, q.uc); el('path', { d: 'M-10 0H10M-5-6-11 0-5 6M5-6 11 0 5 6', fill: 'none', stroke: R.ink, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q.uc);
+          A.tut(svg, q.uc, { ad: (n ? 'Alttaki' : 'Üstteki') + ' topun sürati', al: function (x, y) { A.birak(q.is); q.is = null; q.fark = x || y ? ucu(q) - x : 0; }, cek: function (x) { hizla(q, (x + q.fark - q.x0 + 10 - 46 - 26) / 60); }, tus: function (d) { hizla(q, q.v + d * .1); }, koy: function () { git(q); } });
+          q.dugme = degis(svg, dik ? 76 : 300, dik ? y + 38 : y - 34, (n ? 'Alttaki' : 'Üstteki') + ' top', q.agir ? 'ağır' : 'hafif', function () { A.birak(q.is); q.is = null; q.agir = !q.agir; topKoy(q); hizla(q, q.v); q.dugme.yaz(q.agir ? 'ağır' : 'hafif'); });
+          q.dugme.setAttribute('data-n', n); svg.appendChild(q.kap); q.kap.style.pointerEvents = 'none';                    // top düğmenin önünden geçer, düğmeye yine basılır
+        }
+        okCiz(q); yer(q, q.x0); if (m.bitti) bit(q);
       });
+      B.olc();
     };
-    function yer(q, x) { var it = Math.max(0, x + r + 2 - XB); q.x = x; ver(q.top, { transform: 'translate(' + x + ' ' + (q.y - r) + ')' }); q.top.don((x - q.x0) / r * 57.3); ver(q.blok, { transform: 'translate(' + (XB + it) + ' 0)' }); ver(q.ok, { transform: 'translate(' + (x - 10) + ' ' + (q.y - r - 58) + ')', opacity: A.sinir((XB - r - x) / 40, 0, 1) }); }
-    function bit(q) { yer(q, XB - r - 2 + q.d); ver(q.eski, { opacity: 1 }); ver(q.iz, { d: 'M' + XB + ' ' + (q.y + 34) + 'H' + (XB + q.d) + 'M' + XB + ' ' + (q.y + 26) + 'v16M' + (XB + q.d) + ' ' + (q.y + 26) + 'v16' }); }
-    B.birak = function (bitti) {
-      var kalan = M.length; M.forEach(function (q) {
-        var v = q.v * 210, y0 = XB - r - 2 - q.x0, t = y0 / v, a = v * v / (2 * q.d), t2 = v / a;                 // sürtünen zemin hep aynı kuvvetle durdurur
-        A.yuru(t + t2, function (k) { var s = k * (t + t2); yer(q, s < t ? q.x0 + v * s : q.x0 + y0 + v * (s - t) - a * (s - t) * (s - t) / 2); }, function () { bit(q); if (!--kalan && bitti) bitti(); });
+    /* dokunma payları: geniş ekranda okun ucununki yukarı, düğmeninki aşağı uzar; birbirlerinin görünen yerini örtmezler */
+    B.olc = function () { var p = pay(svg); M.forEach(function (q) { if (!q.uc) return; var u = Math.max(p, 24), a = dik ? u : 24; ver(q.dok, { x: -u, y: a - 2 * u, width: 2 * u, height: 2 * u }); q.dugme.olc(p, !dik); }); };
+    function ucu(q) { return q.x0 - 10 + 46 + 60 * q.v + 26; }
+    function topKoy(q) { q.kap.textContent = ''; q.top = topCiz(q.kap, r, q.agir); q.d = q.v * q.v * (q.agir ? 2 : 1) * (dik ? 32 : 82); }
+    function okCiz(q) { q.ok.textContent = ''; var u = q.uc ? 46 + 60 * q.v : 69 * q.v - 12; el('path', { d: 'M0 0H' + (u - 12), stroke: R.ink, 'stroke-width': 15, 'stroke-linecap': 'round' }, q.ok); el('path', { d: 'M' + (u - 16) + '-20 ' + (u + 12) + ' 0 ' + (u - 16) + ' 20Z', fill: R.sari, stroke: R.ink, 'stroke-width': 4, 'stroke-linejoin': 'round' }, q.ok); el('path', { d: 'M0 0H' + (u - 10), stroke: R.sari, 'stroke-width': 8, 'stroke-linecap': 'round' }, q.ok); }
+    function hizla(q, v) { q.v = A.sinir(v, .5, 2); q.d = q.v * q.v * (q.agir ? 2 : 1) * (dik ? 32 : 82); okCiz(q); ver(q.iz, { d: '' }); ver(q.eski, { opacity: 0 }); yer(q, q.x0); }
+    function yer(q, x) { var it = Math.max(0, x + r + 2 - XB), so = A.sinir((XB - r - x) / 40, 0, 1); q.x = x; ver(q.top, { transform: 'translate(' + x + ' ' + (q.y - r) + ')' }); q.top.don((x - q.x0) / r * 57.3); ver(q.blok, { transform: 'translate(' + (XB + it) + ' 0)' }); ver(q.ok, { transform: 'translate(' + ((q.uc ? q.x0 : x) - 10) + ' ' + (q.y - r - 58) + ')', opacity: q.uc ? 1 : so }); if (q.uc) ver(q.uc, { transform: 'translate(' + ucu(q) + ' ' + (q.y - r - 58) + ')' }); }
+    function bit(q) { q.is = null; yer(q, XB - r - 2 + q.d); ver(q.eski, { opacity: 1 }); ver(q.iz, { d: 'M' + XB + ' ' + (q.y + 34) + 'H' + (XB + q.d) + 'M' + XB + ' ' + (q.y + 26) + 'v16M' + (XB + q.d) + ' ' + (q.y + 26) + 'v16' }); }
+    function git(q, son) {
+      var v = q.v * 210, y0 = XB - r - 2 - q.x0, t = y0 / v, a = v * v / (2 * q.d), t2 = v / a;                 // sürtünen zemin hep aynı kuvvetle durdurur
+      q.is = A.yuru(t + t2, function (k) { var s = k * (t + t2); yer(q, s < t ? q.x0 + v * s : q.x0 + y0 + v * (s - t) - a * (s - t) * (s - t) / 2); }, function () { bit(q); if (son) son(); });
+    }
+    B.birak = function (bitti) { var kalan = M.length; M.forEach(function (q) { git(q, function () { if (!--kalan && bitti) bitti(); }); }); };
+    B.son = function () { M.forEach(bit); }; B.bitir = function () { M.forEach(function (q) { if (q.is) { A.birak(q.is); bit(q); } }); };
+    B.hal = function () { return M.map(function (q) { return { v: q.v, agir: q.agir, bitti: !!q.is || q.x > q.x0 }; }); }; return B;
+  };
+})();
+
+/* Serbest deneme alanı: beş tutamaklı pist, aç kapa dört ayar, tek başlatma düğmesi. Hiçbir şeye "doğru" demez, yalnız ne olduğunu gösterir.
+   A.alan(kap, { sorular, adres, yuk: hazır pist, h0: başlangıç yüksekliği, kilit: [değiştirilemeyen noktalar] }) : kap = .alan kutusu (sayfa.html değil, dersin slaydı içinde). Bütün ölçüler tutamakların arasından (w) çıkar, her ekranda aynı oran kalır:
+   tutamaklar 0,8 w yükselir, kavis yarıçapı en az w/2, kaykaycı 0,44 w. Bu yüzden hangi yükseklikler seçilirse seçilsin dar kuyu olmaz.
+   Çizgi üstü kaykaycının, çizgi altı tutamaklarındır. Turuncu: kaykaycının halkası, Bırak ve o an tutulan tutamak */
+(function () {
+  'use strict';
+  var A = window.Sunum, R = A.renk, el = A.el, ver = A.ver, $ = A.$;
+  var AYAR = ['Çanta', 'Ay', 'Sürtünme', 'İtme'], CANTA = 0, AY = 1, SURT = 2, ITME = 3, MU = .06, AYG = 1.62, YER = 9.8, ITIS = 9.8 * .4;   // itme: her seferinde aynı enerji (boş çantayla, Dünya'da 0,4 metre, Ay'da 2,4 metre yükseltir)
+  var AD = ['Sol uç', 'Birinci çukur', 'Orta tepe', 'İkinci çukur', 'Sağ uç'];
+  A.alan = function (kap, o) {
+    o = o || {}; var B = {}, svg = $('.cizim svg', kap), D = { yuk: (o.yuk || [2.6, 0, 1.25, .35, 1.5]).slice(), x0: 0, a: [0, 0, 0, 0] }, G = {}, P, Q, g = {}, son = null, dugme = [], bekle, soru = 0, gen = 1, kirli = false, gidiyor = false, dokundu = false, kip = null, an = 0, birak = $('.birak', kap);
+    function X(m) { return G.x + m * G.s; } function Y(m) { return G.y - m * G.s; }
+    function agirlik(a) { return (a[CANTA] ? 2 : 1) * (a[AY] ? AYG / YER : 1); }
+    function pist(a) { return Pist({ nokta: D.yuk.map(function (h, j) { return [G.W * j / 4, h]; }), g: a[AY] ? AYG : YER, mu: a[SURT] ? MU : 0, acik: true }); }
+    D.x0 = Math.round(A.yamac(Pist({ nokta: D.yuk.map(function (h, j) { return [15 * j / 4, h]; }) }), o.h0 || 1.9) / 15 * 1000) / 1000;             // hazır başlangıç yüksekliği
+    /* parmağın resimdeki yeri: resmin birimi pikseldir, alan yan çevrilmişse (dik telefon) eksenler yer değiştirir */
+    function nokta(e) { var k = svg.getBoundingClientRect(); return A.yan ? { x: e.clientY - k.top, y: k.right - e.clientX } : { x: e.clientX - k.left, y: e.clientY - k.top }; }
+
+    B.boy = function () {
+      if (A.dene) yanCevir(); var k = svg.parentNode, en = k.clientWidth, h = k.clientHeight; if (!en || !h || (en === G.en && h === G.h)) return; hazirla();
+      var bk = A.sinir(en * .042, 24, 58), mx = A.sinir(en * .055, 38, 78), serit = Math.max(78, 2 * bk + A.sinir(en * .04, 22, 60)), w = (en - mx * 2 - serit) / 4, yer, yazi = A.sinir((serit + 10) / 6.6, 13, 28), dipi = function () { return Math.max(yazi * 3.1, A.sinir(w * .3, 40, 110)); };      // sütunun altında renk adlarına iki satır yer kalır
+      for (;;) { yer = h - 122 * w * .0035 - dipi() - 8; if (yer >= w * .8 || w < 50) break; w *= .98; }          // alçak ekranda her şey birlikte küçülür: Pist her ekranda 15 metredir, aynı bağlantı her yerde aynı sonucu verir
+      var f = w * .0035, dip = dipi(), H = Math.min(w * .8, yer); mx = Math.max(mx, (en - serit - 4 * w) / 2);
+      G = { en: en, h: h, w: w, x: mx, s: H / 3, W: 4 * w / (H / 3), f: f, dip: dip, hr: A.sinir(w * .092, 14, 24), bant: A.sinir(w * .14, 14, 36), bk: bk, X: X, Y: Y }; G.y = Math.min(h - dip, 122 * f + 8 + H + Math.max(0, yer - H) * .55); G.son = X(G.W) + Math.min(mx, G.hr + 26); G.sx = G.son + (en - G.son) / 2; var ne = $('.ne', kap); if (ne) { ne.style.fontSize = yazi + 'px'; ne.style.width = en - G.son + 'px'; ne.style.top = G.y + yazi * .4 + 'px'; }
+      svg.textContent = ''; g = {}; ver(svg, { viewBox: '0 0 ' + en + ' ' + h }); var ince = w < 200;
+      g.gok = el('g', {}, svg); g.yol = A.yol(svg, ince ? 4 : 6); g.varis = el('g', {}, g.yol.ek); g.doku = el('path', { fill: 'none', stroke: R.kirmizi, 'stroke-width': ince ? 3 : 5, 'stroke-dasharray': '1 ' + (ince ? 8 : 13), 'stroke-linecap': 'round' }, svg);
+      g.duz = el('path', { stroke: R.ink, 'stroke-width': ince ? 2 : 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, svg);
+      g.renk = [R.mavi, R.sari, R.kirmizi].map(function (r) { return el('rect', { fill: r }, svg); }); g.kutu = el('path', { fill: 'none', stroke: R.ink, 'stroke-linejoin': 'round' }, svg);
+      g.tut = D.yuk.map(function (_, n) {
+        var t = el('g', { 'class': 'tutamak' }, svg), fark = 0, r = G.hr, q = Math.min(w * .42, 56); el('path', { d: 'M' + -q + ' ' + (-r - 4) + 'H' + q + 'V' + (dip * 1.6 + 40) + 'H' + -q + 'Z', fill: 'transparent' }, t); el('circle', { r: r, stroke: R.ink, 'stroke-width': ince ? 2.5 : 4 }, t);
+        el('path', { d: 'M0-10V10M-5-5 0-11 5-5M-5 5 0 11 5 5', transform: 'scale(' + r / 20 + ')', fill: 'none', stroke: R.ink, 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, t);
+        if (o.kilit && o.kilit.indexOf(n) >= 0) t.style.display = 'none';
+        return A.tut(svg, t, { ad: AD[n], nokta: nokta, esik: ince ? 5 : 8, al: function (x, y) { hazir(); fark = x || y ? D.yuk[n] - (G.y - y) / G.s : 0; }, cek: function (x, y) { yukle(n, tam((G.y - y) / G.s + fark)); }, tus: function (d) { yukle(n, tam(D.yuk[n] + d * .15)); } });
       });
+      g.once = A.binici(svg, G, { gri: true }); g.onceYazi = A.yazi(svg, 0, 0, 'önceki', { b: ince ? 14 : 26, renk: '#5B6884' }); g.kap = el('g', {}, svg); kisiKur(); hazir();
     };
-    B.son = function () { M.forEach(bit); }; return B;
+    /* dik tutulan telefonda alan yan çizilir; çocuk telefonu çevirince düz görür. Ekranı kendiliğinden dönen telefonda olağan yan düzen gelir */
+    function yanCevir() { A.yan = innerHeight > innerWidth && innerWidth < 700; ver(kap, { style: A.yan ? 'width:' + innerHeight + 'px;height:' + innerWidth + 'px;left:' + innerWidth + 'px;top:0;transform-origin:0 0;transform:rotate(90deg)' : 'width:' + innerWidth + 'px;height:' + innerHeight + 'px;left:0;top:0' }); }
+    /* kaykaycı tutulduğu yer ile yoldaki yeri arasındaki farkı korur, elin altında sıçramaz. Giderken yakalanırsa fark kendi boyunu geçmez */
+    function kisiKur() {
+      var fx = 0, fy = 0; g.kap.textContent = ''; g.kisi = A.binici(g.kap, G, { halka: true, canta: !!D.a[CANTA] });
+      A.tut(svg, g.kisi.g, { ad: 'Kaykaycı', nokta: nokta, esik: G.w < 200 ? 5 : 8, al: function (x, y) { var r = 125 * G.f; fx = A.sinir(X(P.x) - x, -r, r); fy = A.sinir(Y(P.y(P.x)) - y, -r, r); hazir(); }, cek: function (x, y) { koy(yakin(x + fx, y + fy)); }, tus: function (d) { koy(P.x + d * G.W / 60); } });
+    }
+    function yakin(x, y) { return A.yakin(G.W * .01, G.W * .99, function (m) { var dx = X(m) - x, dy = Y(P.y(m)) - y; return dx * dx * 8 + dy * dy; }); }
+    /* koşan değer bağlantıya yazılan değerin aynısıdır (yükseklik 1 santim, başlangıç yeri 1,5 milim): Kıl payı kurulan pist arkadaşının ekranında da aynı sonucu verir */
+    function tam(h) { return Math.round(A.sinir(h, 0, 3) * 100) / 100; }
+    function koy(m) { if (gidiyor) hazir(); D.x0 = Math.round(A.sinir(m / G.W, .01, .99) * 1e4) / 1e4; son = null; P.koy(D.x0 * G.W); once(); ciz(); }
+    function yukle(n, h) { if (gidiyor) hazir(); D.yuk[n] = h; son = null; P = pist(D.a); P.koy(D.x0 * G.W); kirli = true; }                       // çizim bir sonraki karede bir kez yapılır: yavaş bilgisayarda da pist parmağı izler
+    function yolCiz() {
+      var n = [[-30, Y(P.y(0))]], i; for (i = 0; i <= 240; i++) n.push([X(G.W * i / 240), Y(P.y(G.W * i / 240))]); n.push([G.son, Y(P.y(G.W))]);
+      g.yol.ciz(n, G.bant, Math.min(G.h, G.y + G.dip), D.a[AY] ? '#D4D4DA' : R.zemin); ver(g.doku, { d: D.a[SURT] ? 'M' + n.map(function (q) { return q[0].toFixed(1) + ' ' + (q[1] - G.bant * .45).toFixed(1); }).join('L') : '' });
+      g.tut.forEach(function (t, k) { var x = X(G.W * k / 4); ver(t, { transform: 'translate(' + x + ' ' + (Y(D.yuk[k]) + G.hr + (G.w < 200 ? 5 : 8)) + ')', 'aria-valuenow': Math.round(D.yuk[k] / 3 * 100), 'aria-valuetext': ['en alçak', 'alçak', 'orta', 'yüksek', 'en yüksek'][Math.round(D.yuk[k] / .75)] }); });
+      var b = G.w * .0042, x = G.son - 14 * b, y = Y(P.y(G.W)) - G.bant; ver(g.varis, { transform: 'translate(' + x + ' ' + y + ') scale(' + b + ')' });                                    // karşısı: damalı bayrak, bir kez çizilir
+      if (!g.varis.firstChild) { el('path', { d: 'M0 0V-62', stroke: R.ink, 'stroke-width': 4, 'stroke-linecap': 'round' }, g.varis); el('path', { d: 'M0-62H-40V-36H0Z', fill: '#fff', stroke: R.ink, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g.varis); el('path', { d: 'M0-62H-13V-49H0ZM-13-49H-27V-36H-13ZM-27-62H-40V-49H-27Z', fill: R.ink }, g.varis); }
+      if (!D.a[AY]) g.gok.textContent = ''; else if (!g.gok.firstChild) { var r = A.sinir(G.w * .11, 14, 28); el('circle', { cx: X(G.W * .76), cy: r + 4, r: r, fill: '#8FB8EC', stroke: R.ink, 'stroke-width': 3 }, g.gok); el('path', { d: 'M-14-6Q-6-16 4-12 8-4 0 0-10 4-14-6ZM4 8Q12 2 14 8 10 16 4 8Z', transform: 'translate(' + X(G.W * .76) + ' ' + (r + 4) + ') scale(' + r / 21 + ')', fill: '#8CCB9B' }, g.gok); }
+    }
+    /* başa dönüp bekler: Bırakmadan önce tahmin edilsin */
+    function hazir() { dokundu = true; if (kip !== null) { D.yuk[2] = kip; kip = null; g.tut[2].classList.remove('tutuldu'); } hazirla(); if (!G.w) return; P = pist(D.a); P.koy(D.x0 * G.W); Q = null; kirli = false; ver(g.kap, { opacity: 1 }); ver(g.duz, { d: '' }); once(); yolCiz(); ciz(); }
+    function hazirla() { A.birak(bekle); bekle = null; gidiyor = false; kap.classList.remove('gidiyor'); if (birak) birak.textContent = 'Bırak'; }
+    /* önceki deneme: yol ve başlangıç aynı, ayar başkaysa soluk kaykaycı arka kenarda birlikte gider */
+    function once() { var v = !gidiyor && !!son && son.join() !== D.a.join(); g.once.g.style.display = v ? '' : 'none'; ver(g.onceYazi, { opacity: v ? 1 : 0 }); if (v) { g.once.ciz(P, G.bant); ver(g.onceYazi, { x: X(P.x), y: Math.max(G.w < 200 ? 12 : 22, Y(P.y(P.x)) - G.bant - 128 * G.f) }); } }
+    function yolla(T, a) { if (a[ITME]) T.it(ITIS / (a[CANTA] ? 2 : 1), 1); T.birak(); T.yon = 0; }
+    function birakla() {
+      hazir(); if (son && son.join() !== D.a.join()) { Q = pist(son); Q.koy(D.x0 * G.W); yolla(Q, son); g.once.g.style.display = ''; } ver(g.onceYazi, { opacity: 0 });
+      yolla(P, D.a); P.ilk = P.y(P.x); son = D.a.slice(); gidiyor = true; an = Date.now(); kap.classList.add('gidiyor'); if (birak) birak.textContent = 'Başa al';
+    }
+    function yuru(T, dt) {                                                      // ilk döndüğü yeri bildirir (T.don), pistten çıkanı durdurur (T.cikti)
+      if (!T || !T.serbest) return; var v = T.v; T.adim(dt); if (!T.yon && Math.abs(T.v) > .05) T.yon = T.v < 0 ? -1 : 1; if (!T.don && T.yon && T.v * T.yon < 0 && v * T.yon >= 0) T.don = T.x;
+      if (T.x < -.5 || T.x > G.W + .4) { T.serbest = false; T.cikti = true; }
+    }
+    function soyle(m) { var d = $('#duyur'); if (d) d.textContent = m; }
+    B.kare = function (dt) {
+      if (!G.w) return; if (kirli) { kirli = false; once(); yolCiz(); ciz(); } if (Math.abs(gen - agirlik(D.a)) > .002) { gen += (agirlik(D.a) - gen) * Math.min(1, dt * 9); ciz(); } if (!gidiyor) return;
+      yuru(P, dt); yuru(Q, dt); if (Q) { g.once.ciz(Q, G.bant); if (Q.don) { Q.serbest = false; } if (Q.cikti) g.once.g.style.display = 'none'; }                                  // soluk kaykaycı ilk döndüğü yerde bekler: iki deneme yan yana görülsün
+      if (P.don && !P.im) { P.im = true; var y = Y(P.y(P.don)); ver(g.duz, { d: 'M' + X(D.x0 * G.W) + ' ' + Y(P.ilk) + 'H' + (X(P.don) + (P.yon > 0 ? 26 : -26) * (G.w < 200 ? .6 : 1)) + (Math.abs(Y(P.ilk) - y) > 4 ? 'M' + (X(P.don) - 26) + ' ' + y + 'h52' : '') }); soyle('Karşıya geçemedi, geri döndü.'); }
+      ciz();
+      if (P.cikti && !bekle) { ver(g.kap, { opacity: 0 }); soyle(P.x > 0 ? 'Karşıya geçti.' : 'Pistin sol ucundan çıktı.'); bekle = A.sonra(1.1, hazir); } else if (!P.serbest && !bekle && !P.durdu) { P.durdu = true; soyle('Durdu.'); }
+      if (!P.yon && P.serbest && Math.abs(P.v) < .02) { P.bos = (P.bos || 0) + dt; if (P.bos > .8) hazir(); }                          // düz yere konan kaykaycı kıpırdamaz
+    };
+    function ciz() {
+      g.kisi.ciz(P); var bw = G.bk * gen, k = Math.min(1 / P.g, (G.y - 6) / G.s / P.E0 || 1), y = G.y, st = bw < 9 ? 1.5 : G.w < 200 ? 3 : 4;                                       // sütun: yüksekliği yükseklik, genişliği ağırlık, alanı enerji
+      [P.pot(), P.kin(), P.isi].forEach(function (e, n) { var h = Math.max(0, e * k * G.s); y -= h; ver(g.renk[n], { x: G.sx - bw / 2, width: bw, y: y, height: h }); });
+      ver(g.kutu, { d: 'M' + (G.sx - bw / 2 - st / 2) + ' ' + (G.y + st / 2) + 'V' + (y - st / 2) + 'H' + (G.sx + bw / 2 + st / 2) + 'V' + (G.y + st / 2) + 'Z', 'stroke-width': st });
+    }
+
+    /* ---- ayarlar ve sorular ---- */
+    var yan = $('.ayar', kap); AYAR.forEach(function (ad, n) {
+      var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i></i><span>' + ad + '</span>'; yan.appendChild(b); dugme.push(b);
+      b.onclick = function () { D.a[n] = D.a[n] ? 0 : 1; ayarYaz(); if (!G.w) return; hazir(); if (n === CANTA) { kisiKur(); ciz(); } };
+    });
+    function ayarYaz() { dugme.forEach(function (b, n) { b.setAttribute('aria-pressed', !!D.a[n]); }); var i = $('.ne .isi', kap); if (i) i.hidden = !D.a[SURT]; }
+    if (birak) birak.onclick = function () { if (!gidiyor) birakla(); else if (Date.now() - an > 600) hazir(); };             // çift dokunuş koşuyu iptal etmesin
+    B.soru = function (n) { soru = n; var s = $('.sorusu', kap), p = $('.paylas', kap); s.textContent = o.sorular[n]; if (p) p.hidden = !(o.adres && n === o.sorular.length - 1); if (G.w) B.boy(); };
+    if ($('.baska', kap)) $('.baska', kap).onclick = function () { B.soru((soru + 1) % o.sorular.length); };
+    if ($('.paylas', kap)) $('.paylas', kap).onclick = function () { A.kopyala(o.adres(B.yazi()), this); };
+
+    /* ---- pistin yazısı: bağlantıya konur, açan aynı pisti görür. Beş yükseklik (üçer hane, santim), başlangıç yeri (dört hane, on binde bir), dört ayar. Eski kısa yazı da okunur (17 hane: yükseklik ikişer, yer üç hane) ---- */
+    B.yazi = function () { return D.yuk.map(function (h, n) { return ('00' + Math.round((n === 2 && kip !== null ? kip : h) * 100)).slice(-3); }).join('') + ('000' + Math.round(D.x0 * 1e4)).slice(-4) + D.a.join(''); };
+    B.oku = function (m) {
+      if (!/^(\d{17}|\d{23})$/.test(m || '')) return false; var u = m.length > 17 ? 3 : 2, v = 5 * u; D.yuk = [0, 1, 2, 3, 4].map(function (n) { return Math.min(3, +m.substr(n * u, u) / (u > 2 ? 100 : 10)); }); D.x0 = A.sinir(+m.substr(v, u + 1) / (u > 2 ? 1e4 : 1000), .01, .99);
+      D.a = AYAR.map(function (_, n) { return +m.charAt(v + u + 1 + n) ? 1 : 0; }); ayarYaz(); son = null; if (G.w) { hazir(); kisiKur(); ciz(); } return true;
+    };
+    /* açılışta orta tepe bir kez kıpırdar: yolun değişebildiği görülsün. Dokunan olursa kesilir */
+    B.kipirda = function () { if (A.az) return; dokundu = false; var h = D.yuk[2]; A.sonra(1.3, function () { if (dokundu || gidiyor) return; kip = h; g.tut[2].classList.add('tutuldu'); A.yuru(1, function (k) { if (kip !== null) yukle(2, h + .5 * Math.sin(Math.PI * k)); }, function () { if (kip === null) return; kip = null; yukle(2, h); g.tut[2].classList.remove('tutuldu'); }); }); };
+    B.birak = birakla; B.hazir = hazir; B.D = D; B.G = function () { return G; }; B.P = function () { return P; }; A.sonAlan = B; ayarYaz(); B.soru(0); return B;
   };
 })();
 
@@ -763,184 +989,105 @@ if (typeof module !== 'undefined') module.exports = Pist;
   function cizgi(ust, d, w, renk) { return el('path', { d: d, fill: 'none', stroke: renk || R.ink, 'stroke-width': w || 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ust); }
   function sekil(ust, d, dolgu, w) { return el('path', { d: d, fill: dolgu, stroke: R.ink, 'stroke-width': w || 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, ust); }
   function kutu(ust, x, y, w, h, r, dolgu, k) { return el('rect', { x: x, y: y, width: w, height: h, rx: r, fill: dolgu, stroke: R.ink, 'stroke-width': k || 5 }, ust); }
-  function sutunOk(ust, x, y, u) { var g = el('g', { transform: 'translate(' + x + ' ' + y + ')' }, ust); cizgi(g, 'M0 0H' + (u - 14), 15); sekil(g, 'M' + (u - 18) + '-20 ' + (u + 10) + ' 0 ' + (u - 18) + ' 20Z', R.sari, 4); cizgi(g, 'M0 0H' + (u - 12), 8, R.sari); return g; }
+  /* ---- 1. Kapak ve 11. Kapanış: kaykaycı gidip gelir ---- */
+  function manzara(kok, olcu) {
+    var B = A.pist(resim(kok), { genis: true, h0: 2.6, hiz: .85, olcu: olcu });
+    return { boy: B.boy, git: function () { B.basa(); if (A.az) B.goster(B.x0, .22); else A.sonra(.7, B.birak); }, kare: B.kare };
+  }
+  A.sahne('kapak', function (kok) { return manzara(kok, function (dik) { return dik ? { w: 480, h: 400, x: 24, y: 236, s: 38, f: .62, W: 11.5 } : { w: 1366, h: 470, x: 560, y: 356, s: 68, f: 1.1, W: 12 }; }); });
+  A.sahne('kapanis', function (kok) { return manzara(kok, function (dik) { return dik ? { w: 480, h: 330, x: 20, y: 236, s: 40, f: .66, W: 11 } : { w: 1366, h: 420, x: 130, y: 350, s: 66, f: 1.05, W: 16.7 }; }); });
 
-  /* ---- 1. Kapak: kaykaycı arkada gidip gelir ---- */
-  A.sahne('kapak', function (kok) {
-    var svg = resim(kok), B = A.pist(svg, { genis: true, x0: .04, hiz: .75, olcu: function (dik) { return dik ? { w: 480, h: 400, x: 40, y: 236, s: 40, f: .62 } : { w: 1366, h: 470, x: 610, y: 356, s: 72, f: 1.1 }; } });
-    return { boy: function () { B.boy(); }, git: function () { B.basa(); if (A.az) B.goster(.04, .22); else A.sonra(.7, B.birak); }, kare: B.kare };
-  });
-
-  /* ---- 2. Hedef ---- */
-  A.sahne('hedef', function (kok) {
-    var svg = resim(kok); ver(svg, { viewBox: '0 0 760 470' });
-    el('path', { d: 'M0 130H40C230 130 250 420 520 420H760V450H0Z', fill: R.zemin }, svg); cizgi(svg, 'M0 130H40C230 130 250 420 520 420H760', 7);
-    el('g', { transform: 'translate(560 417) scale(2.7)' }, svg).innerHTML = A.kayakci({ c: .5 }); return {};
-  });
-
-  /* ---- 3 ve 11. Tahmin sorusu ve cevabı: karşı yamaçta üç işaret. Harfler toprağın içinde durur, kaykaycı üstlerine binmez ---- */
-  function isaretler(dogru) {
-    return function (g, B) {
-      var P = B.P, G = B.G(), H = P.y(X0 * P.W);
-      [.42, 1, 1.62].forEach(function (k, n) {
-        var a = P.W / 2, b = P.W, y = Math.min(H * k, P.H * .97); for (var i = 0; i < 40; i++) { var o = (a + b) / 2; if (P.y(o) < y) a = o; else b = o; }
-        var x = B.X(a), Y = B.Y(y), f = G.dik ? .82 : 1, d = el('g', { transform: 'translate(' + x + ' ' + Y + ') scale(' + f * 1.16 + ')' }, g);
-        var c = G.dik ? 36 : 46; cizgi(d, 'M-13 0H' + (G.dik ? 14 : 22), 8); el('circle', { cx: c, cy: 0, r: G.dik ? 20 : 23, fill: dogru && n === 1 ? '#8FD3B2' : '#fff', stroke: R.ink, 'stroke-width': 4 }, d); A.yazi(d, c, G.dik ? 9 : 10, 'ABC'[n], { b: G.dik ? 26 : 31, k: 700 });
+  /* ---- 2. Tahmin, hemen ardından denemesi: karşı yamaca dokunan kendi tahminini numarayla işaretler, işaretine yeniden dokunan kaldırır.
+     Dokunulacak yamaç, ilk işarete kadar turuncu yanıp söner. İşaretler toprağın içinde durur, kaykaycı üstlerine binmez ---- */
+  A.sahne('isinma', function (kok) {
+    var svg = resim(kok), g, isaret = [], bitti = false, B = A.pist(svg, { h0: 1.95, arka: function (k) { g = k; }, olcu: function (dik) { return dik ? null : { w: 1240, h: 400, x: 72, y: 372, s: 84, f: 1.05, W: 13, sag: 1236 }; } });
+    function ciz() {
+      var P = B.P, G = B.G(), H = P.y(B.x0 * P.W), r = G.dik ? 17 : 23, d = '', i; g.textContent = '';
+      if (!isaret.length && !A.k) { for (i = 0; i <= 60; i++) { var m = P.W * (.56 + .38 * i / 60); d += (i ? 'L' : 'M') + B.X(m).toFixed(1) + ' ' + B.Y(P.y(m)).toFixed(1); } cizgi(g, d, G.dik ? 13 : 20, R.tut).setAttribute('class', 'halka'); }
+      isaret.forEach(function (q) {
+        var x = q.k * P.W, a = Math.atan(P.egim(x)), u = Math.sin(a), v = Math.cos(a), t = el('g', { transform: 'translate(' + B.X(x) + ' ' + B.Y(P.y(x)) + ')' }, g);
+        cizgi(t, 'M' + -u * 14 + ' ' + -v * 14 + 'L' + u * r + ' ' + v * r, G.dik ? 5 : 7); el('circle', { cx: u * r * 1.9, cy: v * r * 1.9, r: r, fill: '#fff', stroke: R.ink, 'stroke-width': 4 }, t); A.yazi(t, u * r * 1.9, v * r * 1.9 + r * .42, String(q.no), { b: r * 1.25, k: 700 });
       });
-    };
-  }
-  var X0 = .185;
-  A.sahne('isinma', function (kok) { var B = A.pist(resim(kok), { x0: X0, arka: isaretler(), ust: '#2A9D8F' }); return { boy: B.boy, git: function () { B.basa(); } }; });
-  A.sahne('cevap', function (kok) {
-    var svg = resim(kok), g, B = A.pist(svg, { x0: X0, arka: function (k, b) { g = k; isaretler()(k, b); }, ust: '#2A9D8F' }), cz;
-    function iz() { g.textContent = ''; isaretler(true)(g, B); if (cz) cz.remove(); cz = cizgi(g, 'M' + B.X(X0 * B.P.W) + ' ' + (B.Y(B.P.y(X0 * B.P.W)) - 3) + 'H' + B.X((1 - X0) * B.P.W), 4, R.ink); ver(cz, { 'stroke-dasharray': '3 11' }); }
-    B.dondu = function () { B.P.serbest = false; B.P.v = 0; B.ciz(); iz(); A.goster(); };
-    return {
-      boy: B.boy, kare: B.kare,
-      git: function (k, canli) { g.textContent = ''; isaretler()(g, B); B.basa(); var s = A.secim && A.secim.isinma, q = $('.secenekler', kok); if (s) A.$$('button', q).forEach(function (b, n) { b.classList.toggle('secili', 'ABC'[n] === s); }); if (k) { if (canli && !A.az) { B.birak(); A.beklet(); } else { B.goster(X0, 1 - X0); iz(); } } },
-    };
+      if (bitti) ver(cizgi(g, 'M' + B.X(B.x0 * P.W) + ' ' + (B.Y(H) - 3) + 'H' + B.X((1 - B.x0) * P.W), 4), { 'stroke-dasharray': '3 11' });
+    }
+    svg.addEventListener('pointerdown', function (e) {
+      if (A.k) return; var P = B.P, p = A.nokta(svg, e), en = 1e9, k = 0, i, u; for (i = 51; i <= 99; i++) { u = Math.pow(B.X(P.W * i / 100) - p.x, 2) + Math.pow(B.Y(P.y(P.W * i / 100)) - p.y, 2); if (u < en) { en = u; k = i / 100; } }
+      if (Math.sqrt(en) > (B.G().dik ? 70 : 120)) return; var eski = isaret.filter(function (q) { return Math.abs(q.k - k) * P.W * B.G().s < (B.G().dik ? 24 : 34); })[0];
+      if (eski) isaret.splice(isaret.indexOf(eski), 1); else if (isaret.length < 9) { for (i = 1; isaret.some(function (q) { return q.no === i; });) i++; isaret.push({ k: k, no: i }); } ciz();
+    });
+    B.dondu = function () { B.P.serbest = false; B.P.v = 0; B.ciz(); bitti = true; ciz(); A.goster(); };
+    return { boy: B.boy, kare: B.kare, git: function (k, canli) { B.basa(); bitti = !!k && !canli; if (k) { if (canli) { B.birak(); A.beklet(); } else B.goster(B.x0, 1 - B.x0); } ciz(); } };
   });
 
-  /* ---- 4. Enerji nedir: üç iş ---- */
-  A.sahne('enerji', function (kok) {
-    var svg = resim(kok); ver(svg, { viewBox: '0 70 820 340' });
-    [['hareket ettirir', 130], ['kaldırır', 410], ['ısıtır', 690]].forEach(function (a) { A.yazi(svg, a[1], 396, a[0], { b: A.dik() ? 37 : 34 }); cizgi(svg, 'M' + (a[1] - 118) + ' 340H' + (a[1] + 118), 6); });
-    var t = el('g', { transform: 'translate(176 304)' }, svg); A.top(t, 33); cizgi(svg, 'M34 270H106M52 300H116M34 330H100', 5, R.cizgi);                     // yuvarlanan top
-    cizgi(svg, 'M330 340V96H470M330 150 384 96M456 96V168', 7); sekil(svg, 'M424 168H488L496 180H416Z', '#fff', 4); kutu(svg, 412, 178, 88, 74, 8, '#C7D0DE'); cizgi(svg, 'M456 326V282M442 296 456 280 470 296', 6, R.cizgi);   // yük kaldıran vinç
-    sekil(svg, 'M632 214H748V276Q748 296 728 296H652Q632 296 632 276Z', '#C7D0DE'); cizgi(svg, 'M748 232H778', 8); cizgi(svg, 'M620 214H760', 7);              // ocakta tencere
-    cizgi(svg, 'M664 188q-12-16 0-32t0-32M690 188q-12-16 0-32t0-32M716 188q-12-16 0-32t0-32', 5, R.cizgi);
-    [662, 690, 718].forEach(function (x) { el('path', { d: 'M' + x + ' 338c-15-3-15-17 0-34 15 17 15 31 0 34Z', fill: '#E0533F' }, svg); });
-    return { kare: function () { if (!A.az) { var s = (performance.now() / 1000) % 2.4; ver(t, { transform: 'translate(176 304) rotate(' + (s / 2.4 * 360) + ')' }); } } };
-  });
-
-  /* ---- 5 ve 6. İki kavram, ikişer karşılaştırma. Her seferinde yalnız bir şey değişir ---- */
-  function ikili(kok, B, bir, iki) {
-    return { git: function (k, canli) { B.kur(k < 2 ? bir : iki); if (k % 2) { if (canli && !A.az) { A.beklet(); B.birak(A.goster); } else B.son(); } } };
-  }
-  A.sahne('potansiyel', function (kok) { return ikili(kok, A.dusur(resim(kok)), [{ h: 110, ad: 'alçakta' }, { h: 232, ad: 'yüksekte' }], [{ h: 170, ad: 'hafif' }, { h: 170, agir: true, ad: 'ağır' }]); });
-  A.sahne('kinetik', function (kok) { return ikili(kok, A.it(resim(kok)), [{ v: 1, ad: 'yavaş' }, { v: 2, ad: 'hızlı' }], [{ v: 1.45, ad: 'hafif' }, { v: 1.45, agir: true, ad: 'ağır' }]); });
-
-  /* ---- 7. Yoklama: rafta duran kitap ---- */
-  A.sahne('yoklama', function (kok) {
-    var svg = resim(kok); ver(svg, { viewBox: '0 0 760 470' }); cizgi(svg, 'M20 440H740', 7);
+  /* ---- 3. Rafta duran kitap ---- */
+  A.sahne('kitap', function (kok) {
+    var svg = resim(kok); ver(svg, { viewBox: '60 22 640 330' }); cizgi(svg, 'M100 344H680', 6);
     kutu(svg, 250, 128, 440, 20, 5, '#C99A5B'); cizgi(svg, 'M640 148V206M640 206 572 148M330 148V206M330 206 398 148', 6);
     [[470, 34, 92, '#5B8DC9'], [508, 30, 80, '#D98A9A'], [542, 40, 94, '#7BB79A'], [586, 28, 76, '#B9AFA0']].forEach(function (k) { kutu(svg, k[0], 126 - k[2], k[1], k[2], 4, k[3], 4.5); });
     kutu(svg, 226, 92, 128, 34, 5, '#A896CF', 4.5); cizgi(svg, 'M238 118H350', 3.5);                                                                           // kenardan taşan kitap
-    cizgi(svg, 'M238 434V152', 5, R.cizgi).setAttribute('stroke-dasharray', '2 12'); return {};
+    cizgi(svg, 'M238 336V152', 5, R.cizgi).setAttribute('stroke-dasharray', '2 12'); return {};
   });
 
-  function GENIS(dik) { return dik ? null : { w: 1180, h: 500, x: 24, y: 462, s: 108, f: 1.2, W: 10, b: 34 }; }                                                 // tahtadaki geniş pist
+  /* ---- 4 ve 5. İki kavram: önce tahmin ve deneme, sonra çocuklar kendi elleriyle kurar, en sonda tek cümle ---- */
+  function ikili(kok, B, once, elle) {
+    var el_ = false, hal = elle;                                                  // telefon çevrilince çocuğun ayarı kalır; başka ekrana geçilirse yoldaki top yerine varmış olur
+    return { cik: B.bitir, boy: function () { if (el_ && B.dik !== A.dik()) { hal = B.hal(); el_ = false; } else B.olc(); }, git: function (k, canli) { if (k > 1) { if (!el_) { B.kur(hal, true); B.dik = A.dik(); } hal = elle; el_ = true; return; } hal = elle; el_ = false; B.kur(once); if (k) { if (canli) B.birak(); else B.son(); } } };
+  }
+  A.sahne('potansiyel', function (kok) { return ikili(kok, A.dusur(resim(kok)), [{ h: 190, ad: 'hafif' }, { h: 190, agir: true, ad: 'iki kat ağır' }], [{ h: 70 }, { h: 70, agir: true }]); });
+  A.sahne('kinetik', function (kok) { return ikili(kok, A.it(resim(kok)), [{ v: 2, ad: 'iki kat hızlı' }, { v: 1, agir: true, ad: 'iki kat ağır' }], [{ v: 1.2 }, { v: 1.2, agir: true }]); });
 
-  /* ---- 8. Deney, tahtada: önce yalnız hareket, sonra enerji sütunu ---- */
+  /* ---- 6. Enerji sütunu ---- */
+  function GENIS(dik) { return dik ? { w: 1, h: 330, x: 10, y: 290, s: 40, f: .72, W: 9.6, b: 27 } : { w: 1, h: 480, x: 24, y: 448, s: 92, f: 1.16, W: 11.6, b: 34 }; }
   A.sahne('deney', function (kok) {
-    var B = A.pist(resim(kok), { x0: .05, sutun: 'gizli', cizgi: true, tut: true, hiz: .8, olcu: GENIS });
-    return { boy: B.boy, kare: B.kare, git: function (k, canli) { B.sutunGoster(k === 2); if (k === 0) { B.x0 = .05; B.basa(); } else if (k === 1 || !canli) { if (!B.P.serbest) { B.basa(); B.birak(); } } else if (!B.P.serbest) B.birak(); } };
+    var B = A.pist(resim(kok), { h0: 2.6, sutun: true, cizgi: true, tut: true, hiz: .7, olcu: GENIS });
+    return { boy: B.boy, kare: B.kare, git: function (k, canli) { kok.classList.toggle('gidiyor', k > 0); if (k === 0) B.basa(); else if (!B.P.serbest) { B.basa(); B.birak(); } } };
   });
 
-  /* ---- 9. Deney, telefonda: üç görev. Tahtada kare durur; "Burada dene" karenin yerine aynı pisti koyar.
-     Sayfa çift tıkla açıldıysa ve yayın adresi yoksa kare olamaz; öğrenci bağlantıyı (?dene) bilgisayarda açtıysa kare gereksizdir: ikisinde de doğrudan pist durur ---- */
+  /* ---- 7. Aynı pist Dünya'da ve Ay'da: ikisi birlikte bırakılır, karşıda durup beklerler ---- */
+  A.sahne('ay', function (kok) {
+    var svg = resim(kok), L, kalan = 0, ad, yan;
+    L = [0, 1].map(function (n) {
+      var B = A.pist(svg, { kap: el('g', {}, svg), h0: 2.1, cizgi: true, g: n ? 1.62 : 9.8, zemin: n ? '#CFCFD6' : R.zemin, olcu: function (dik) { return dik ? { w: 1, x: 40, y: [170, 372][n], s: 44, f: .6, W: 9.4, sol: 4, sag: 476 } : { w: 1, x: [22, 652][n], y: 352, s: 68, f: 1, W: 8.6, sol: [4, 634][n], sag: [606, 1236][n] }; }, hiz: 1 });
+      B.dondu = function () { B.P.serbest = false; B.P.v = 0; B.sutunGoster(true); if (!--kalan) A.goster(); }; return B;
+    });
+    ad = el('g', {}, svg);
+    function adlar() {
+      var dik = A.dik(); if (yan === dik) return; yan = dik; ver(svg, { viewBox: dik ? '0 0 480 410' : '0 0 1240 384' }); ad.textContent = '';
+      [['#8FB8EC', 'Dünya'], ['#E3E3E8', 'Ay']].forEach(function (d, n) { var g = el('g', { transform: dik ? 'translate(72 ' + [168, 370][n] + ') scale(.95)' : 'translate(' + [294, 924][n] + ' 70)' }, ad); el('circle', { r: 19, cx: -44, fill: d[0], stroke: R.ink, 'stroke-width': 3.5 }, g); if (n) { el('circle', { cx: -50, cy: -4, r: 4.5, fill: '#B9B9C2' }, g); el('circle', { cx: -39, cy: 6, r: 3.5, fill: '#B9B9C2' }, g); } else el('path', { d: 'M-55-4Q-48-13-40-9-37-3-43 0-51 3-55-4ZM-41 4Q-35 0-32 5-36 11-41 4Z', fill: '#8CCB9B' }, g); A.yazi(g, -14, 12, d[1], { b: 36, k: 700, yer: 'start' }); });
+    }
+    return { boy: function () { adlar(); L.forEach(function (B) { B.boy(); }); }, kare: function (dt) { L.forEach(function (B) { B.kare(dt); }); }, git: function (k, canli) { if (k === 2 && (canli || L[0].P.x > 6 && !L[1].P.serbest)) return; canli = canli && k === 1; kalan = 2; L.forEach(function (B) { B.sutunGoster(!!k && !canli); B.basa(); if (k) { if (canli) B.birak(); else B.goster(B.x0, 1 - B.x0); } }); if (canli) A.beklet(); } };
+  });
+
+  var TEPE = 'Tepeyi alçaltmadan karşıya nasıl geçer?';
+
+  /* ---- 8. Kendi pistini kur: tahtada önce karekod, sonra aynı alan büyük. Karekodla gelende (?dene) yalnız alan vardır ---- */
   A.sahne('telefon', function (kok) {
-    var kare = $('.qr', kok), adres = window.QR && !/[?&]dene/.test(location.search) ? QR.adres('enerji.html', '?dene#telefon') : '', soz = $('.sonuc', kok), dugme = $('#tahtada', kok), pano = $('.tahtada svg', kok), B, T, gorev = 0, yer = [];
-    if (adres) { kare.innerHTML = QR.svg(adres) + '<p></p>'; QR.yaz($('p', kare), 'enerji-dene.html'); }
-    function panoAc(v) {
-      kare.hidden = v; if (v) pano.removeAttribute('hidden'); else pano.setAttribute('hidden', ''); dugme.textContent = v ? 'Karekodu göster' : 'Burada dene'; dugme.hidden = !adres;
-      if (v) { if (!T) { T = A.pist(pano, { x0: .08, sutun: true, cizgi: true, tut: true, tepeTut: true, hiz: .8, olcu: { dik: false, w: 1, x: 16, y: 424, s: 88, f: 1.12, W: 7.5, b: 34, h: 500 } }); T.tepeKondu = function () { T.basa(); A.sonra(.35, T.birak); }; } T.boy(); T.tepe(0); T.x0 = .08; T.basa(); }
-    }
-    dugme.onclick = function () { panoAc(!kare.hidden); };
-    function de(m) { soz.textContent = m; soz.hidden = !m; }
-    function kur() {
-      B = A.pist($('.telefonda svg', kok), { x0: .08, sutun: true, cizgi: true, tut: true, tepeTut: true, hiz: .8, olcu: function (dik) { return dik ? null : { dik: true, w: 1, h: 384, x: 14, y: 320, s: 60, f: .86 }; } }); B.boy();
-      B.tutuldu = function () { de(''); };
-      B.birakildi = function () { if (B.P.y(B.P.x) < .06) de('Burada kıpırdamaz. Daha yüksekten bırak.'); };
-      B.dondu = function (x) {
-        if (gorev === 0) { var h = Math.round(B.x0 * 20); if (yer.indexOf(h) < 0) yer.push(h); de(yer.length < 2 ? 'Bıraktığın yüksekliğe çıktı. Başka bir yerden de dene.' : 'Buldun: Hep bıraktığın yüksekliğe çıkıyor.'); }
-        else if ((x < .5) === (B.x0 < .5)) de(gorev === 1 ? 'Buldun: Bıraktığın yerden yüksek tepeyi aşamıyor.' : 'Aşamadı. Tepeyi biraz alçalt.');
-        else if (gorev === 1) de(B.P.tepe < .2 ? 'Önce ortadaki tepeyi yükselt.' : 'Bu tepeyi aştı. Biraz daha yükselt.');
-      };
-      B.gecti = function () { if (gorev !== 2) return; var ust = Math.abs(B.P.v) / Math.sqrt(2 * B.P.E0); de(ust < .3 ? 'Oldu: Tepede enerjisinin neredeyse hepsi potansiyel.' : 'Aştı ama hızlı geçti. Tepeyi biraz yükselt.'); };
-      B.tepeKondu = function () { de(''); B.basa(); A.sonra(.35, B.birak); };
-    }
-    panoAc(!adres);
+    var kare = $('.qr', kok), davet = $('.davet', kok), kap = $('.alan', kok), var_ = window.QR && QR.adres('enerji.html', ''), acildi = false, m = /[?&]dene=(\d{23}|\d{17})(?!\d)/.exec(location.search), tepe = m && /&tepe/.test(location.search);             // &tepe: 10. ekranın sorusu telefonda açılır, tepenin tutamağı yoktur
+    if (var_ && !A.dene) { kare.innerHTML = QR.svg(QR.adres('enerji.html', '?dene#telefon')) + '<p></p>'; QR.yaz($('p', kare), 'enerji-dene.html'); }
+    var B = A.alan(kap, { kilit: tepe ? [2] : null, sorular: tepe ? [TEPE] : ['Kendi pistini kur. Kurcala, bak ne oluyor.', 'Karşıya geçemesin. Kaç yol bulursun?', 'Geri dönsün. Döndüğü yeri ne değiştirir?', 'Dünya’da geçemesin, Ay’da geçsin. Olur mu?', 'Arkadaşına pist kur: Geçer mi?'], adres: var_ && !tepe ? function (y) { return QR.adres('enerji.html', '?dene=' + y + '#telefon'); } : null });
+    if (m && B.oku(m[1])) B.soru(tepe ? 0 : 4); if (tepe) $('.baska', kap).hidden = true;
     return {
-      boy: function () { if (A.dar()) { if (B) B.boy(); else kur(); } else if (T) T.boy(); }, kare: function (dt) { var c = A.dar() ? B : kare.hidden && T; if (c) c.kare(dt); },
-      cik: function () { panoAc(!adres); },
-      git: function (k) { if (!A.dar()) return; gorev = k; yer = []; de(''); B.tepeGoster(k > 0); B.tepe(k === 2 ? 1 : 0); B.x0 = .08; B.basa(); },
+      boy: function () { var v = A.dene || (A.k > 0 && !A.dar()); kap.hidden = !v; davet.hidden = v; if (v) B.boy(); }, kare: function (dt) { if (!kap.hidden) B.kare(dt); }, cik: function () { B.hazir(); },
+      git: function (k) { if (!A.dene && k) B.soru(k - 1); if (!kap.hidden && !acildi) { acildi = true; if (!m) B.kipirda(); } },
     };
   });
 
-  /* ---- 10. Ne gördük: tepede, yamaçta, en altta. Sütunun mavisi kaykaycının ayağına kadar çıkar ---- */
-  A.sahne('gorduk', function (kok) {
-    var svg = resim(kok), yan, parca = [];
-    function kur() {
-      var dik = A.dik(); if (yan === dik) return; yan = dik; svg.textContent = ''; parca = [];
-      var W = dik ? 480 : 1240, H = dik ? 420 : 424, y0 = H - (dik ? 34 : 48), h = dik ? 230 : 238, f = dik ? .62 : 1.04, x1 = dik ? 96 : 250, x2 = dik ? 330 : 830, sw = dik ? 34 : 62;
-      ver(svg, { viewBox: '0 0 ' + W + ' ' + H }); var yk = function (x) { var k = A.sinir((x - x1) / (x2 - x1), 0, 1); return h * (1 + Math.cos(Math.PI * k)) / 2; };
-      var d = 'M-60 ' + (y0 - h); for (var x = x1; x <= x2; x += 6) d += 'L' + x + ' ' + (y0 - yk(x)).toFixed(1); d += 'H' + (W + 60);
-      el('path', { d: d + 'V' + (y0 + (dik ? 30 : 48)) + 'H-60Z', fill: R.zemin }, svg); cizgi(svg, d, 6);
-      var ust = cizgi(svg, 'M' + (dik ? 4 : 24) + ' ' + (y0 - h) + 'H' + (W - 6), 3); ver(ust, { 'stroke-dasharray': '3 10' });
-      [['Tepede', dik ? 34 : 80], ['Yarı yükseklikte', (x1 + x2) / 2], ['En altta', dik ? 356 : 960]].forEach(function (a, n) {
-        var x = a[1], y = yk(x), e = (yk(x + 1) - yk(x - 1)) / 2, ac = -Math.atan(e) * 180 / Math.PI, sx = x + (dik ? [42, 68, 34][n] : [96, 92, 92][n]);
-        el('g', { transform: 'translate(' + (x + Math.sin(ac * Math.PI / 180) * -3) + ' ' + (y0 - y - 3) + ') rotate(' + ac + ') scale(' + f + ')' }, svg).innerHTML = A.kayakci({ c: [0, .5, .9][n] });
-        var g = el('g', {}, svg); el('rect', { x: sx, y: y0 - y, width: sw, height: y, fill: R.mavi }, g); el('rect', { x: sx, y: y0 - h, width: sw, height: h - y, fill: R.sari }, g); kutu(g, sx, y0 - h, sw, h, 4, 'none', 4);
-        if (!dik) [['Potansiyel', [.5, .29][n]], ['Kinetik', [0, .75, .5][n]]].forEach(function (z) { if (z[1]) A.yazi(g, sx + sw + 14, y0 - h * z[1] + 11, z[0], { yer: 'start', b: 32 }); }); parca.push(g);
-        A.yazi(svg, dik ? [52, x + 42, 412][n] : (x - 40 + sx + sw) / 2, y0 + (dik ? 25 : 36), a[0], { b: dik ? 21 : 33, k: 700 });
-      });
-    }
-    return { boy: kur, git: function (k) { parca.forEach(function (g, n) { ver(g, { opacity: n < k ? 1 : 0 }); }); } };
+  /* ---- 9. Sürtünme: üstteki kırmızı pay büyür, kaykaycı her seferinde daha az yükselir, sonunda durur ---- */
+  A.sahne('durma', function (kok) {
+    var B = A.pist(resim(kok), { h0: 2.6, sutun: 'gizli', cizgi: true, mu: .06, hiz: 1.1, olcu: GENIS });
+    return { boy: B.boy, kare: B.kare, git: function (k, canli) { B.sutunGoster(k > 0); if (k < 2 || !canli) { B.basa(); B.birak(); } } };
   });
 
-  /* ---- 12. Sürtünme: üstteki kırmızı pay büyür, çıkabildiği yükseklik iner ---- */
-  A.sahne('surtunme', function (kok) {
-    var B = A.pist(resim(kok), { x0: .05, sutun: 'gizli', cizgi: true, tut: true, mu: .035, hiz: 1, olcu: GENIS });
-    return { boy: B.boy, kare: B.kare, git: function (k, canli) { B.sutunGoster(k > 0); if (!canli || k === 0) { B.x0 = .05; B.basa(); B.birak(); } else if (k === 1 && B.P.isi / B.P.E0 > .75) { B.basa(); B.birak(); } } };
+  /* ---- 10. Tepe başladığı yerden yüksek: Nasıl geçeceğini çocuklar düşünür, her fikir aynı alanda kurulup denenir. Tepenin tutamağı yoktur.
+     Geçiren yollar: yüksekten başlamak (kaykaycıyı, sol ucu ya da birinci çukuru yukarı almak), itmek. Çukuru derinleştirmek, çanta ve Ay tek başına geçirmez ---- */
+  A.sahne('tepe', function (kok) {
+    var davet = $('.davet', kok), kap = $('.alan', kok), B = A.alan(kap, { sorular: [TEPE], yuk: [2.6, .4, 2.1, .4, 1.2], h0: 1.85, kilit: [2] }); $('a', davet).href = '?dene=' + B.yazi() + '&tepe#telefon';
+    return { boy: function () { var v = !A.dar(); kap.hidden = !v; davet.hidden = v; if (v) B.boy(); }, kare: function (dt) { if (!kap.hidden) B.kare(dt); }, cik: function () { B.hazir(); } };
   });
 
-  /* ---- 13. Bisikletli ile kamyon ---- */
-  A.sahne('soru1', function (kok) {
-    var svg = resim(kok); ver(svg, { viewBox: '0 -28 780 500' });
-    cizgi(svg, 'M0 178H780M0 446H780', 6); sutunOk(svg, 600, 92, 150); sutunOk(svg, 600, 336, 150);
-    var b = el('g', { transform: 'translate(422 178)' }, svg);                                                                                                // bisikletli
-    [-62, 62].forEach(function (x) { el('circle', { cx: x, cy: -39, r: 36, fill: '#fff', stroke: R.ink, 'stroke-width': 6 }, b); el('circle', { cx: x, cy: -39, r: 5, fill: R.ink }, b); });
-    cizgi(b, 'M-62-39-24-92H40L4-40H-62M4-40-28-100M62-39 38-104H56M-40-102H-16', 6, '#C2415B'); cizgi(b, 'M-40-102H-16M38-104H58', 8);
-    cizgi(b, 'M-24-104 14-74 4-40', 18); cizgi(b, 'M-24-104 14-74 4-40', 11, '#3A4A7A'); cizgi(b, 'M-22-110 4-152', 34); cizgi(b, 'M-22-110 4-152', 26, '#2A9D8F'); cizgi(b, 'M4-146 26-116 50-108', 14); cizgi(b, 'M4-146 26-116 50-108', 8, '#E9B48C');
-    el('circle', { cx: 20, cy: -178, r: 20, fill: '#E9B48C', stroke: R.ink, 'stroke-width': 5 }, b); sekil(b, 'M-2-180A22 22 0 0 1 42-182Q20-190-2-180Z', '#7259B8', 5); el('circle', { cx: 28, cy: -174, r: 2.6, fill: R.ink }, b);
-    var k = el('g', { transform: 'translate(40 446)' }, svg);                                                                                                 // kamyon
-    kutu(k, 0, -196, 330, 164, 8, '#C7D0DE'); cizgi(k, 'M66-192V-38M132-192V-38M198-192V-38M264-192V-38', 4, '#8C9BB5'); sekil(k, 'M340-32V-150H424Q440-150 448-136L480-84V-32Z', '#E3E8F0'); sekil(k, 'M392-132H422L446-90H392Z', '#fff', 4); cizgi(k, 'M0-30H480', 9);
-    [70, 142, 420].forEach(function (x) { el('circle', { cx: x, cy: -30, r: 28, fill: '#5C6784', stroke: R.ink, 'stroke-width': 6 }, k); el('circle', { cx: x, cy: -30, r: 9, fill: '#fff', stroke: R.ink, 'stroke-width': 4 }, k); });
-    return {};
-  });
+  var phet = $('#phet'); if (phet) phet.onclick = function () { A.ac({ baslik: 'PhET: Enerji Kaykay Parkı', phet: 'https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_tr.html?screens=3' }); };
 
-  /* ---- 14. Hafif ve ağır kaykaycı, iki ayrı pist ---- */
-  A.sahne('soru2', function (kok) {
-    var svg = resim(kok), L; ver(svg, { viewBox: '0 0 780 500' });
-    L = [0, 1].map(function (n) { return A.pist(svg, { kap: el('g', {}, svg), x0: .1, cizgi: true, olcu: { x: 90, y: [222, 476][n], s: 60, f: .74 }, canta: n === 1, ust: ['#2A9D8F', '#5B8DC9'][n], kask: ['#7259B8', '#C2415B'][n], hiz: .8 }); });
-    L.forEach(function (B, n) { B.dondu = function () { B.P.serbest = false; B.P.v = 0; B.sutunGoster(true); if (n) A.goster(); }; });          // kesik çizgi cevabı ele verir, ancak sonuçla görünür
-    return { boy: function () { L.forEach(function (B) { B.boy(); }); }, kare: function (dt) { L.forEach(function (B) { B.kare(dt); }); }, git: function (k, canli) { canli = canli && !A.az; L.forEach(function (B) { B.sutunGoster(!!k && !canli); B.basa(); if (k) { if (canli) B.birak(); else B.goster(.1, .9); } }); if (k && canli) A.beklet(); } };
-  });
-
-  /* ---- 15. Özet: her cümlenin yanında derste görülen resim ---- */
-  A.sahne('ozet', function (kok) {
-    var s = A.$$('li svg', kok), t;
-    cizgi(s[0], 'M20 106H240'); t = el('g', { transform: 'translate(98 26)' }, s[0]); A.top(t, 20); cizgi(s[0], 'M150 98V10M136 24 150 9 164 24', 7, R.mavi);
-    cizgi(s[1], 'M20 106H240'); t = el('g', { transform: 'translate(78 83)' }, s[1]); A.top(t, 20); sutunOk(s[1], 116, 83, 92);
-    [[54, 0], [118, 48], [182, 96]].forEach(function (k) { el('rect', { x: k[0], y: 8, width: 32, height: k[1], fill: R.sari }, s[2]); el('rect', { x: k[0], y: 8 + k[1], width: 32, height: 96 - k[1], fill: R.mavi }, s[2]); kutu(s[2], k[0], 8, 32, 96, 4, 'none', 4); });
-    return {};
-  });
-
-  /* ---- 16. Hız treni ---- */
-  A.sahne('tartisma', function (kok) {
-    var svg = resim(kok); ver(svg, { viewBox: '0 0 780 480' });
-    var y = function (x) { return 440 - (x < 90 ? 270 : x < 330 ? 40 + 230 * (1 + Math.cos(Math.PI * (x - 90) / 240)) / 2 : x < 560 ? 40 + 310 * (1 - Math.cos(Math.PI * (x - 330) / 230)) / 2 : 90 + 260 * (1 + Math.cos(Math.PI * (x - 560) / 230)) / 2); }, d = 'M-20 ' + y(0);
-    for (var x = 0; x <= 800; x += 8) d += 'L' + x + ' ' + y(x).toFixed(1);
-    for (x = 20; x < 780; x += 58) cizgi(svg, 'M' + x + ' 440V' + (y(x) + 4), 4, R.cizgi); cizgi(svg, 'M-20 440H800', 7); cizgi(svg, d, 11); cizgi(svg, d, 4, '#fff');
-    var v = el('g', { transform: 'translate(52 ' + (y(52) - 6) + ')' }, svg);
-    [[-16, '#4A2C22', '#E9B48C'], [18, '#1B2544', '#C98F68']].forEach(function (k) { el('circle', { cx: k[0], cy: -54, r: 14, fill: k[2], stroke: R.ink, 'stroke-width': 4 }, v); sekil(v, 'M' + (k[0] - 14) + '-56A14 14 0 0 1 ' + (k[0] + 14) + '-56Q' + k[0] + '-64 ' + (k[0] - 14) + '-56Z', k[1], 4); });
-    sekil(v, 'M-44-44H40Q52-44 50-32L46-10H-40Q-46-10-46-18Z', '#C2415B'); [-24, 26].forEach(function (x) { el('circle', { cx: x, cy: -6, r: 9, fill: '#fff', stroke: R.ink, 'stroke-width': 4.5 }, v); });
-    A.yazi(svg, 560, 66, '?', { b: 62, k: 700 });
-    $('#phet', kok).onclick = function () { A.ac({ baslik: 'PhET: Enerji Kaykay Parkı', phet: 'https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_tr.html?screens=3' }); }; return {};
-  });
-
-  A.basla({ dosya: 'enerji.html', yol: ['Giriş', 'Kavramlar', 'Deney', 'Sonuç', 'Tekrar'] });
+  A.basla({ dosya: 'enerji.html', yol: ['Giriş', 'Kavramlar', 'Deney', 'Tartışma'] });
 })();
 
 </script>

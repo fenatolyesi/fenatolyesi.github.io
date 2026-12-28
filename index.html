@@ -41,6 +41,7 @@ footer{display:none}
 /* Yan tutulan telefon, küçük tablet */
 @media (max-width:1000px) and (min-aspect-ratio:21/20){li,.d3,.d2{flex-basis:33.333%}.u2{flex-basis:50%}.u1{flex-basis:100%}li{height:232px}h3{font-size:17px}li svg{height:calc(100% - 86px)}#ray a{padding:.2em .3em .4em}}
 @media (max-width:1000px) and (min-aspect-ratio:21/20) and (max-height:460px){#qrt{display:none}#ray{padding:8px 0}#ray b{font-size:1.95em}#ray .burada b{font-size:52px}#ray .burada span{margin-top:.1em}#ray .alt{font-size:13px;padding:.35em .3em}}
+@media (max-width:1000px) and (min-aspect-ratio:21/20) and (max-height:360px){#ray{padding:4px 0}#ray b{font-size:1.7em}#ray a{padding:.1em .3em .25em}#ray .burada b{font-size:38px}#ray .alt{padding:.22em .3em}}
 /* Telefon ve dik tablet: şerit üste geçer, iki sütun */
 @media (max-aspect-ratio:21/20){
   body{padding:0}
@@ -58,7 +59,7 @@ footer{display:none}
 </head>
 <body>
 <h1 class="gizli">Hangi soruyu merak ediyorsun?</h1>
-<nav id="ray" aria-label="Sınıflar"><a href="#s5" aria-label="5. sınıf soruları"><b>5</b><span>sınıf</span></a><a href="#s6" aria-label="6. sınıf soruları"><b>6</b><span>sınıf</span></a><a href="#s7" aria-label="7. sınıf soruları"><b>7</b><span>sınıf</span></a><a href="#s8" aria-label="8. sınıf soruları"><b>8</b><span>sınıf</span></a><a href="#sm" aria-label="Meraklısına sorular"><b>?</b><span>merak</span></a><i class="bos"></i><button class="alt" id="qrt" type="button" hidden>Telefonda aç</button><a class="alt" href="ileri.html">İleri paket</a><a class="alt" href="kilavuz.html">Öğretmen için</a></nav>
+<nav id="ray" aria-label="Sınıflar"><a href="#s5" aria-label="5. sınıf soruları"><b>5</b><span>sınıf</span></a><a href="#s6" aria-label="6. sınıf soruları"><b>6</b><span>sınıf</span></a><a href="#s7" aria-label="7. sınıf soruları"><b>7</b><span>sınıf</span></a><a href="#s8" aria-label="8. sınıf soruları"><b>8</b><span>sınıf</span></a><a href="#sm" aria-label="Meraklısına sorular"><b>?</b><span>merak</span></a><i class="bos"></i><button class="alt" id="qrt" type="button" hidden>Telefonda aç</button><a class="alt" href="sunum/index.html">Ders kataloğu</a><a class="alt" href="ileri.html">İleri paket</a><a class="alt" href="kilavuz.html">Öğretmen için</a></nav>
 <main>
 <section id="s5" aria-labelledby="b5"><h2 class="gizli" id="b5">5. sınıf soruları</h2><ul><li id="evre" class="d4 u3"><a href="evre.html" style="--kagit:#2B2152;--yazi:#F4F1FF" data-oyna="evre"><h3>Ay neden şekil değiştiriyor?</h3><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <g fill="#8A7FC4"><circle cx="22" cy="46" r="1.8"/><circle cx="276" cy="28" r="2.2"/><circle cx="262" cy="176" r="1.6"/><circle cx="34" cy="166" r="2"/><circle cx="-52" cy="96" r="2"/><circle cx="350" cy="92" r="1.8"/></g>
@@ -495,7 +496,7 @@ footer{display:none}
   <g id="sarkac5"><path d="M150 26V164" stroke="#2A2350" stroke-width="5"/><circle cx="150" cy="166" r="26" fill="#fff" stroke="#2A2350" stroke-width="5"/><circle cx="150" cy="166" r="37" fill="none" stroke="#FF7033" stroke-width="7"/></g>
 </svg></a></li></ul></section>
 </main>
-<footer><a href="ileri.html">İleri paket: zaman, kara delik, kuantum</a><a href="kilavuz.html">Öğretmen için</a></footer>
+<footer><a href="sunum/index.html">Ders kataloğu: tahtadan işlenen dersler</a><a href="ileri.html">İleri paket: zaman, kara delik, kuantum</a><a href="kilavuz.html">Öğretmen için</a></footer>
 <script>
 /* QR: dersi telefonda açtıran kare. Derslerin ve düz sayfaların ortak parçası.
    Kare tarayıcıda, sayfanın kendi adresinden üretilir. Hiçbir servise bağlı değildir, süresi dolmaz. */

@@ -39,6 +39,7 @@ footer{display:none}
 /* Yan tutulan telefon, küçük tablet */
 @media (max-width:1000px) and (min-aspect-ratio:21/20){li,.d3,.d2{flex-basis:33.333%}.u2{flex-basis:50%}.u1{flex-basis:100%}li{height:232px}h3{font-size:17px}li svg{height:calc(100% - 86px)}#ray a{padding:.2em .3em .4em}}
 @media (max-width:1000px) and (min-aspect-ratio:21/20) and (max-height:460px){#qrt{display:none}#ray{padding:8px 0}#ray b{font-size:1.95em}#ray .burada b{font-size:52px}#ray .burada span{margin-top:.1em}#ray .alt{font-size:13px;padding:.35em .3em}}
+@media (max-width:1000px) and (min-aspect-ratio:21/20) and (max-height:360px){#ray{padding:4px 0}#ray b{font-size:1.7em}#ray a{padding:.1em .3em .25em}#ray .burada b{font-size:38px}#ray .alt{padding:.22em .3em}}
 /* Telefon ve dik tablet: şerit üste geçer, iki sütun */
 @media (max-aspect-ratio:21/20){
   body{padding:0}
@@ -56,11 +57,11 @@ footer{display:none}
 </head>
 <body>
 <h1 class="gizli">Hangi soruyu merak ediyorsun?</h1>
-<nav id="ray" aria-label="Sınıflar">{{GIRISRAY}}<i class="bos"></i><button class="alt" id="qrt" type="button" hidden>Telefonda aç</button><a class="alt" href="ileri.html">İleri paket</a><a class="alt" href="kilavuz.html">Öğretmen için</a></nav>
+<nav id="ray" aria-label="Sınıflar">{{GIRISRAY}}<i class="bos"></i><button class="alt" id="qrt" type="button" hidden>Telefonda aç</button><a class="alt" href="sunum/index.html">Ders kataloğu</a><a class="alt" href="ileri.html">İleri paket</a><a class="alt" href="kilavuz.html">Öğretmen için</a></nav>
 <main>
 {{GIRIS}}
 </main>
-<footer><a href="ileri.html">İleri paket: zaman, kara delik, kuantum</a><a href="kilavuz.html">Öğretmen için</a></footer>
+<footer><a href="sunum/index.html">Ders kataloğu: tahtadan işlenen dersler</a><a href="ileri.html">İleri paket: zaman, kara delik, kuantum</a><a href="kilavuz.html">Öğretmen için</a></footer>
 <script>
 {{QRJS}}
 </script>

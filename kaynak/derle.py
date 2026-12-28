@@ -127,9 +127,9 @@ for yol in sorted(K.glob('sayfa-*.html')):
     html = re.sub(r'\{\{(\w+)\}\}', lambda m: VERI[m.group(1)], html)
     yaz(yol.name.replace('sayfa-', ''), html)
 
-# internetsiz kullanım: aynı içerik aynı zip'i verir, boşuna değişmiş görünmez
+# internetsiz kullanım: aynı içerik aynı zip'i verir, boşuna değişmiş görünmez. Ders kataloğu (sunum/) zip'e girmez, oraya giden bağlantı siteyi açar
 adlar = [a for a, _ in SAYFALAR] + [d[0] for g in GRUP for d in g[2]]
 with zipfile.ZipFile(HEDEF / 'fen-atolyesi.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    for ad, veri in [(f'{a}.html', (HEDEF / f'{a}.html').read_bytes()) for a in adlar] + [('OKU.txt', b'\xef\xbb\xbf' + re.sub(r'\{\{(\w+)\}\}', lambda m: VERI[m.group(1)], oku('oku.txt')).replace('\n', '\r\n').encode())]:
+    for ad, veri in [(f'{a}.html', (HEDEF / f'{a}.html').read_bytes().replace(b'href="sunum/index.html"', f'href="{SITE}sunum/"'.encode())) for a in adlar] + [('OKU.txt', b'\xef\xbb\xbf' + re.sub(r'\{\{(\w+)\}\}', lambda m: VERI[m.group(1)], oku('oku.txt')).replace('\n', '\r\n').encode())]:
         b = zipfile.ZipInfo('fen-atolyesi/' + ad, (2026, 1, 1, 0, 0, 0)); b.compress_type = zipfile.ZIP_DEFLATED; b.external_attr = 0o644 << 16; z.writestr(b, veri)
 print('fen-atolyesi.zip', round((HEDEF / 'fen-atolyesi.zip').stat().st_size / 1024), 'KB,', len(adlar) + 1, 'dosya')
