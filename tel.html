@@ -571,21 +571,24 @@ canvas#c{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
     return D;
   };
 
-  /* ---- ses: tarayıcının kendi ses motoru, dosya yok. Yalnız S.ses.dugme() çağıran derslerde açılır; ses yoksa ya da kapalıysa ders sessiz sürer ---- */
+  /* ---- ses: tarayıcının kendi ses motoru, dosya yok. Yalnız S.ses.dugme() çağıran derslerde açılır; ses yoksa ya da kapalıysa ders sessiz sürer.
+     Telefonda ses motoru ancak dokunuşun içinde uyanır, telefon kilitlenip açılınca yine uyandırılır. iPhone'un yan tuşu sessizdeyken sayfa sesleri kısılır; 'playback' denince video gibi sayılır, duyulur ---- */
   S.ses = (function () {
     var C = null, ana = null, dalga = null, acik = true, kur = false, calan = [], el = null, BOS = { f: function () {}, guc: function () {}, dur: function () {} };
     try { acik = localStorage.getItem('fen-ses') !== 'kapali'; } catch (e) {}
+    function oturum() { try { if (acik && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} }
+    function uyan(hep) { if (C && (hep || C.state !== 'running') && !document.hidden) try { var p = C.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
     function ac() {
-      if (C === null) { try { C = new (window.AudioContext || window.webkitAudioContext)(); ana = C.createGain(); ana.gain.value = acik ? .8 : 0; var K = C.createDynamicsCompressor(); ana.connect(K); K.connect(C.destination); } catch (e) { C = false; } }
-      if (C && C.state === 'suspended' && !document.hidden) C.resume(); return C;
+      if (C === null) { oturum(); try { C = new (window.AudioContext || window.webkitAudioContext)(); ana = C.createGain(); ana.gain.value = acik ? .8 : 0; var K = C.createDynamicsCompressor(); ana.connect(K); K.connect(C.destination); } catch (e) { C = false; } }
+      uyan(); return C;
     }
-    ['mousedown', 'pointerup', 'touchend', 'keydown'].forEach(function (o) { document.addEventListener(o, function () { if (kur) ac(); }, true); });   // tarayıcı sesi ancak dokunuştan sonra açar
-    document.addEventListener('visibilitychange', function () { if (C) C[document.hidden ? 'suspend' : 'resume'](); });
+    ['mousedown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (o) { document.addEventListener(o, function () { if (kur) ac(); }, true); });   // tarayıcı sesi ancak dokunuştan sonra açar
+    document.addEventListener('visibilitychange', function () { if (C && document.hidden) try { var p = C.suspend(); if (p && p.catch) p.catch(function () {}); } catch (e) {} else uyan(true); });
     function kanal(o, t) {                                         // ses seviyesi ve sağ sol yeri (o.pan: -1..1)
-      var G = C.createGain(); G.gain.setValueAtTime(0, t); if (o.pan && C.createStereoPanner) { var P = C.createStereoPanner(); P.pan.value = o.pan; G.connect(P); P.connect(ana); } else G.connect(ana); return G;
+      var G = C.createGain(), V = G.vana = C.createGain(); G.gain.setValueAtTime(0, t); G.connect(V); if (o.pan && C.createStereoPanner) { var P = C.createStereoPanner(); P.pan.value = o.pan; V.connect(P); P.connect(ana); } else V.connect(ana); return G;
     }
     function sar(N, G, t, son) {                                   // çalan sesi listeye al, denetimini ver
-      N.start(t); if (son) N.stop(son); var X = { f: function (v) { if (N.frequency) N.frequency.setTargetAtTime(v, C.currentTime, .015); }, guc: function (v) { G.gain.cancelScheduledValues(C.currentTime); G.gain.setTargetAtTime(Math.max(0, v), C.currentTime, .04); }, dur: function () { X.guc(0); try { N.stop(C.currentTime + .3); } catch (e) {} } };
+      N.start(t); if (son) N.stop(son); var X = { f: function (v) { if (N.frequency) N.frequency.setTargetAtTime(v, C.currentTime, .015); }, guc: function (v) { G.gain.cancelScheduledValues(C.currentTime); G.gain.setTargetAtTime(Math.max(0, v), C.currentTime, .04); }, dur: function () { try { G.vana.gain.setTargetAtTime(0, C.currentTime, .03); N.stop(C.currentTime + .3); } catch (e) {} } };   // susturmak ayrı vanadan: sönen sesin kendi ayarına dokunulursa ses bir an geri patlar
       calan.push(X); N.onended = function () { var i = calan.indexOf(X); if (i >= 0) calan.splice(i, 1); }; return X;
     }
     function gur(sure) { var n = Math.ceil(C.sampleRate * sure), b = C.createBuffer(1, n, C.sampleRate), d = b.getChannelData(0), r = S.rasgele(97), i; for (i = 0; i < n; i++) d[i] = r() * 2 - 1; return b; }
@@ -607,8 +610,11 @@ canvas#c{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
       },
       /* kısa cık (yarasa, su damlası). o: f0, f1, sure, guc, pan, gecik */
       cik: function (o) { o = o || {}; if (!ac()) return BOS; var t = C.currentTime + (o.gecik || 0), s = o.sure || .07, N = C.createOscillator(), G = kanal(o, t); N.frequency.setValueAtTime(o.f0 || 3400, t); N.frequency.exponentialRampToValueAtTime(o.f1 || 1700, t + s); N.connect(G); G.gain.linearRampToValueAtTime(o.guc || .3, t + s * .12); G.gain.exponentialRampToValueAtTime(.0006, t + s); return sar(N, G, t, t + s + .02); },
-      /* davul vuruşu */
-      davul: function (o) { o = o || {}; if (!ac()) return BOS; var t = C.currentTime + (o.gecik || 0), N = C.createOscillator(), G = kanal(o, t); N.frequency.setValueAtTime(190, t); N.frequency.exponentialRampToValueAtTime(72, t + .16); N.connect(G); G.gain.linearRampToValueAtTime(o.guc || .7, t + .004); G.gain.exponentialRampToValueAtTime(.0006, t + .42); return sar(N, G, t, t + .45); },
+      /* davul vuruşu: kalın gövde ile derinin ilk çarpması. Telefonun küçük hoparlörü gövdeyi veremez, orada davulu çarpma duyurur */
+      davul: function (o) {
+        o = o || {}; if (!ac()) return BOS; var t = C.currentTime + (o.gecik || 0), g = o.guc || .7, son = BOS;
+        [['triangle', 760, 420, .06, .2, .62], ['sine', 190, 72, .16, .42, 1]].forEach(function (q) { var N = C.createOscillator(), G = kanal(o, t); N.type = q[0]; N.frequency.setValueAtTime(q[1], t); N.frequency.exponentialRampToValueAtTime(q[2], t + q[3]); N.connect(G); G.gain.linearRampToValueAtTime(g * q[5], t + .004); G.gain.exponentialRampToValueAtTime(.0006, t + q[4]); son = sar(N, G, t, t + q[4] + .03); }); return son;
+      },
       /* hışırtı: su, rüzgâr. Tek bir perdenin çevresinde; o: f, q, guc. Dönen: f(v), guc(v), dur() */
       hisirti: function (o) { o = o || {}; if (!ac()) return BOS; var t = C.currentTime, N = C.createBufferSource(), F = C.createBiquadFilter(), G = kanal(o, t); N.buffer = gur(1.7); N.loop = true; F.type = 'bandpass'; F.frequency.value = o.f || 600; F.Q.value = o.q || 9; N.connect(F); F.connect(G); G.gain.setTargetAtTime(o.guc === undefined ? .5 : o.guc, t, .04); var X = sar(N, G, t); X.f = function (v) { F.frequency.setTargetAtTime(v, C.currentTime, .03); }; return X; },
       sus: function () { calan.slice().forEach(function (x) { x.dur(); }); },
@@ -616,7 +622,7 @@ canvas#c{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
       dugme: function () {
         if (el) return; kur = true; el = document.createElement('button'); el.type = 'button'; el.id = 'hop'; document.body.appendChild(el); document.body.classList.add('sesli');
         function yaz() { el.setAttribute('aria-label', acik ? 'Sesi kapat' : 'Sesi aç'); el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/>' + (acik ? '<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/>' : '<path d="m16 9.500 5 5m0-5-5 5"/>') + '</svg>'; }
-        el.onclick = function () { acik = !acik; try { localStorage.setItem('fen-ses', acik ? 'acik' : 'kapali'); } catch (e) {} if (ac()) ana.gain.setTargetAtTime(acik ? .8 : 0, C.currentTime, .02); yaz(); }; yaz();
+        el.onclick = function () { acik = !acik; try { localStorage.setItem('fen-ses', acik ? 'acik' : 'kapali'); } catch (e) {} oturum(); if (ac()) ana.gain.setTargetAtTime(acik ? .8 : 0, C.currentTime, .02); yaz(); }; yaz();
       },
       acikMi: function () { return acik; }, ic: function () { return { C: C, ana: ana, n: calan.length }; }
     };

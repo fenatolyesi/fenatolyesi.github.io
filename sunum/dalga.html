@@ -701,7 +701,7 @@ body:not(.dene) .baska{display:none}
 
 /* Ses ve dalgalar: slaytların sahneleri. Yerleri ve sözleri ders/dalga.html içinde.
    Üç gerçek hesap: ip (dalga denklemi, Ip), çekilip bırakılan tel (kendi titreşimlerinin toplamı, Tel), hava (yan yana yaylar, Hava).
-   Renkler: sarı işaretli parça (boncuk, tanecik), mavi sıklık, kırmızı büyüklük. Ses yalnız dokununca, kısık çıkar; ses açılamazsa ders sessiz sürer. */
+   Renkler: sarı işaretli parça (boncuk, tanecik), mavi sıklık, kırmızı büyüklük. Ses yalnız dokununca çıkar; ses açılamazsa ders sessiz sürer. */
 (function () {
   'use strict';
   var A = window.Sunum, R = A.renk, el = A.el, ver = A.ver, $ = A.$, PI = Math.PI, IP = '#E9CFA0', KIZ = { ust: '#2A9D8F', sac: '#7A4A21', uzun: true }, OGLAN = { ust: '#7259B8', sac: '#4A2C22' };
@@ -711,25 +711,42 @@ body:not(.dene) .baska{display:none}
   function zemin(ust, x0, x1, y, h, renk) { el('rect', { x: x0, y: y, width: x1 - x0, height: h, fill: renk || R.zemin }, ust); return A.cizgi(ust, 'M' + x0 + ' ' + y + 'H' + x1, 5); }
   function kesik(ust, x, y, r, w) { return el('circle', { cx: x, cy: y, r: r, fill: 'none', stroke: R.ink, 'stroke-width': w, 'stroke-dasharray': w * 1.6 + ' ' + w * 2.4, 'stroke-linecap': 'round' }, ust); }
 
-  /* ---- ses: tarayıcının kendi ses motoru ---- */
+  /* ---- ses: tarayıcının kendi ses motoru. Telefonun iki kuralı vardır. Ses motoru ancak dokunuşun içinde uyanır, sahnenin hareketi onu uyandıramaz: Bu yüzden her dokunuş uyandırır (telefon kilitlenip açılınca da).
+     iPhone'un yan tuşu sessizdeyken sayfa sesleri kısılır; 'playback' denince video gibi sayılır, duyulur ---- */
   var ses = (function () {
-    var C = null, ana, calan = {};
+    var C = null, ana, calan = {}, dokundu = false;
+    function uyan(hep) { if (C && (hep || C.state !== 'running') && !document.hidden) { var p = C.resume(); if (p && p.catch) p.catch(function () {}); } }
     function ac() {
-      var u = navigator.userActivation; if (u && !u.hasBeenActive) return null;                         // sayfaya hiç dokunulmadıysa tarayıcı ses açtırmaz
-      try { if (!C) { C = new (window.AudioContext || window.webkitAudioContext)(); ana = C.createGain(); ana.gain.value = .32; ana.connect(C.destination); } if (C.state === 'suspended') { var p = C.resume(); if (p && p.catch) p.catch(function () {}); } return C; } catch (e) { return null; }
+      if (!dokundu) return null;                                                                         // sayfaya hiç dokunulmadıysa tarayıcı ses açtırmaz
+      try {
+        if (!C) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} C = new (window.AudioContext || window.webkitAudioContext)(); ana = C.createGain(); ana.gain.value = .8; var K = C.createDynamicsCompressor(); ana.connect(K); K.connect(C.destination); }
+        uyan(); return C;
+      } catch (e) { return null; }
     }
+    ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach(function (o) { window.addEventListener(o, function (e) { if (e.isTrusted) { dokundu = true; ac(); } }, true); });
+    document.addEventListener('visibilitychange', function () { if (C) try { if (document.hidden) { var p = C.suspend(); if (p && p.catch) p.catch(function () {}); } else uyan(true); } catch (e) {} });
     function dene(f) { var c = ac(); if (c) try { f(c, c.currentTime + .01); } catch (e) {} }
-    function sus(k) { var o = calan[k]; if (!o) return; delete calan[k]; try { o.g.gain.cancelScheduledValues(C.currentTime); o.g.gain.setTargetAtTime(0, C.currentTime, .025); o.n.stop(C.currentTime + .25); } catch (e) {} }
+    function kaynak(c, hz) { var N = c.createOscillator(); N.setPeriodicWave(c.createPeriodicWave(new Float32Array(6), new Float32Array([0, .62, .3, .16, .08, .04]))); N.frequency.value = hz; return N; }
+    function vana(c, g) { var v = c.createGain(); g.connect(v); v.connect(ana); return v; }                  // susturmak ayrı vanadan: sönen sesin kendi ayarına dokunulursa ses bir an geri patlar
+    function sus(k) { var o = calan[k]; if (!o) return; delete calan[k]; clearTimeout(o.bek); try { o.v.gain.setTargetAtTime(0, C.currentTime, .025); o.n.stop(C.currentTime + .25); } catch (e) {} }
     return {
       sus: function (k) { if (k !== undefined) sus(k); else Object.keys(calan).forEach(sus); },
       /* çekilen tel: k telin adı, hz inceliği, guc 0..1, p nereden çekildiği (tınıyı o belirler) */
       tel: function (k, hz, guc, p) { sus(k); dene(function (c, t) {
-        var n = 22, a = new Float32Array(n), b = new Float32Array(n), i, N = c.createOscillator(), F = c.createBiquadFilter(), g = c.createGain(), v = Math.max(.02, .75 * Math.pow(guc, 1.5)); for (i = 1; i < n; i++) b[i] = Math.sin(i * PI * p) / i;
-        N.setPeriodicWave(c.createPeriodicWave(a, b)); N.frequency.value = hz; F.type = 'lowpass'; F.frequency.setValueAtTime(Math.min(9000, hz * 10), t); F.frequency.exponentialRampToValueAtTime(hz * 2.2, t + 1.8); N.connect(F); F.connect(g); g.connect(ana);
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + 2.6); N.start(t); N.stop(t + 2.7); calan[k] = { n: N, g: g }; }); },
+        var n = 22, a = new Float32Array(n), b = new Float32Array(n), i, N = c.createOscillator(), F = c.createBiquadFilter(), g = c.createGain(), v = Math.max(.03, .85 * Math.pow(guc, 1.4)); for (i = 1; i < n; i++) b[i] = Math.sin(i * PI * p) / i;
+        N.setPeriodicWave(c.createPeriodicWave(a, b)); N.frequency.value = hz; F.type = 'lowpass'; F.frequency.setValueAtTime(Math.min(9000, hz * 10), t); F.frequency.exponentialRampToValueAtTime(hz * 2.2, t + 1.8); N.connect(F); F.connect(g);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + 2.6); N.start(t); N.stop(t + 2.7); calan[k] = { n: N, v: vana(c, g) }; }); },
       incelt: function (k, hz) { if (calan[k]) try { calan[k].n.frequency.setTargetAtTime(hz, C.currentTime, .02); } catch (e) {} },
-      vur: function (guc) { dene(function (c, t) { var N = c.createOscillator(), g = c.createGain(); N.frequency.setValueAtTime(190, t); N.frequency.exponentialRampToValueAtTime(78, t + .16); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc, t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + .42); N.start(t); N.stop(t + .45); }); },
-      cik: function (guc) { dene(function (c, t) { var N = c.createOscillator(), g = c.createGain(); N.frequency.setValueAtTime(3300, t); N.frequency.exponentialRampToValueAtTime(1800, t + .08); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc, t + .01); g.gain.exponentialRampToValueAtTime(.0006, t + .09); N.start(t); N.stop(t + .11); }); }
+      /* davul: kalın gövde ile derinin ilk çarpması. Telefonun küçük hoparlörü gövdeyi veremez, orada davulu çarpma duyurur */
+      vur: function (guc) { dene(function (c, t) { [['sine', 190, 78, .16, .42, 1], ['triangle', 760, 420, .06, .2, .65]].forEach(function (q) { var N = c.createOscillator(), g = c.createGain(); N.type = q[0]; N.frequency.setValueAtTime(q[1], t); N.frequency.exponentialRampToValueAtTime(q[2], t + q[3]); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc * q[5], t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + q[4]); N.start(t); N.stop(t + q[4] + .03); }); }); },
+      cik: function (guc) { dene(function (c, t) { var N = c.createOscillator(), g = c.createGain(); N.frequency.setValueAtTime(3300, t); N.frequency.exponentialRampToValueAtTime(1800, t + .08); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc * 1.6, t + .01); g.gain.exponentialRampToValueAtTime(.0006, t + .09); N.start(t); N.stop(t + .11); }); },
+      /* sallanan ip: elin sallayışı hızlandırılınca duyulacak ses. nota: tek sallayış; surekli: el durana dek. Sahne surekli'yi her karede yeniden çağırır, inceliği ve gürlüğü böyle değişir; çağırmaz olursa (alan gizlenince) ses kendiliğinden susar */
+      nota: function (hz, guc) { dene(function (c, t) { var N = kaynak(c, hz), g = c.createGain(); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc, t + .015); g.gain.exponentialRampToValueAtTime(.0006, t + .7); N.start(t); N.stop(t + .75); }); },
+      surekli: function (k, hz, guc) {
+        if (!calan[k]) dene(function (c, t) { var N = kaynak(c, hz), g = c.createGain(); N.connect(g); g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(guc * .3, t, .08); N.start(t); calan[k] = { n: N, g: g, v: vana(c, g), hz: hz, guc: guc }; });
+        var o = calan[k]; if (!o) return; clearTimeout(o.bek); o.bek = setTimeout(function () { if (calan[k] === o) sus(k); }, 600);
+        if (o.hz !== hz) o.n.frequency.setTargetAtTime(o.hz = hz, C.currentTime, .03); if (o.guc !== guc) o.g.gain.setTargetAtTime((o.guc = guc) * .3, C.currentTime, .05);
+      }
     };
   })();
 
@@ -979,21 +996,29 @@ body:not(.dene) .baska{display:none}
   A.deneme({
     ad: 'Ucundan sallanan uzun ip', bas: 'Salla', dur: 'Durdur',
     sorular: ['Kendi dalganı yap. Kurcala, bak ne oluyor.', 'Dalga öbür uca daha çabuk varsın. Ne yaparsın?', 'İpte tam üç tepe olsun. Kaç yol bulursun?', 'İp sallanırken boncuk hiç oynamasın. Olur mu?', 'Arkadaşına ip kur: Dalga nasıl döner?'],
-    kur: { sik: 4, buy: 7, ger: 5, kal: [1, 1, 1, 1], uc: 0, sur: 0, boncuk: .5, don: 0 },
+    kur: { sik: 4, buy: 7, ger: 5, kal: [1, 1, 1, 1], uc: 0, sur: 0, boncuk: .5, don: 0, ses: 1 },
     kod: [['sik', 0, 10, .2], ['buy', 0, 10, .2], ['ger', 0, 10, .2], ['kal', 0, 2, 1, 4], ['uc', 0, 2, 1], ['sur', 0, 1, 1], ['boncuk', .05, 1, .01]],
-    ayar: [{ ad: 'Dalga', k: 'sur', sec: ['tek', 'sürekli'] }, { ad: 'Öbür uç', k: 'uc', sec: UC }, { ad: 'Dondur', k: 'don' }],
+    ayar: [{ ad: 'Dalga', k: 'sur', sec: ['tek', 'sürekli'] }, { ad: 'Öbür uç', k: 'uc', sec: UC }, { ad: 'Dondur', k: 'don' }, { ad: 'Ses', k: 'ses' }],
     kipirda: function (T) { return function (k) { T.sahne.durt(k * k * .26); }; },
     sahne: function (T) {
-      var D = T.D, S = T.sahne = {}, G, svg, kat = {}, ip = S.ip = Ip({}), es = null, esO = 0, esT = 0, vurus = [], esV = [], faz = 0, gen = 0, el1 = { y: 0, v: 0, hedef: 0, tutulu: false }, durt = 0, art = 0, once = 0, surdur = false, bekle = 0, uyan = true, kaydirak = [], gev = 1, guc = 0, kap = T.svg.closest('.alan'), birak = $('.birak', kap), asil = birak.onclick, basis = -999;
+      var D = T.D, S = T.sahne = {}, G, svg, kat = {}, ip = S.ip = Ip({}), es = null, esO = 0, esT = 0, vurus = [], esV = [], faz = 0, gen = 0, el1 = { y: 0, v: 0, hedef: 0, tutulu: false }, don = { yon: 0, y: 0, t: 0, dur: 0 }, durt = 0, art = 0, once = 0, surdur = false, bekle = 0, uyan = true, kaydirak = [], gev = 1, guc = 0, kap = T.svg.closest('.alan'), birak = $('.birak', kap), asil = birak.onclick, basis = -999;
       function kur(I, d) { I.ger = gergin(d); I.uc = d.uc; I.parca(d.kal.map(function (k) { return AGIR[k]; })); }
       function ayri(a, b) { return ['sik', 'buy', 'ger', 'uc'].some(function (k) { return a[k] !== b[k]; }) || a.kal.join() !== b.kal.join(); }
       /* sürekli sallayan elin büyüklüğü: ip ekrandan taşacaksa el kendiliğinden küçülür, ama büyüklük sürgüsü yine her yerde işe yarar */
       function hazirla() { kur(ip, D); var a = buyu(D), en = a * ip.kazanc(sikligi(D)); guc = a / Math.pow(1 + Math.pow(en / (.38 + .045 * D.buy), 4), .25); uyan = true; kap.classList.toggle('tekli', !D.sur); }
       function sil() { ip.sil(); vurus = []; gen = 0; es = null; esO = 0; uyan = true; }
-      S.degis = function (k) { if (!k) sil(); surdur = !!k && T.gidiyor && D.sur === 1 && k !== 'sur'; if (k !== 'don') D.don = 0; hazirla(); if (kat.direk) uclar(); };
+      S.degis = function (k) { if (!k) sil(); surdur = !!k && T.gidiyor && D.sur === 1 && k !== 'sur'; if (k !== 'don' && k !== 'ses') D.don = 0; hazirla(); if (kat.direk) uclar(); };
       /* tek dalgada her basış bir dalga yollar: el işini bitirmeden basılırsa sıradaki dalga bekler, istemeden çift dokunuş sayılmaz */
       birak.onclick = function (e) { var s = e.timeStamp; if (D.sur) return asil(); if (s - basis < 220 || sirada() > 2.5) return; basis = s; T.hazir(); T.basla(); };
       function sirada() { return vurus.reduce(function (t, q) { return Math.max(t, q.s - q.t); }, 0); }                 // elin yola çıkmamış işi, saniye
+      /* ses: elin sallayışının hızlandırılmış hâli. Sık sallayış ince, büyük sallayış gür duyulur. Gerginlik ile kalınlık dalgayı değiştirir, eli değiştirmez: ses aynı kalır */
+      function gurluk(b) { return .06 * Math.pow(9, b / 10); }
+      function sesle() { if (D.ses && D.sur && S.acik && !D.don) ses.surekli('ip', 330 * sikligi(D), gurluk(D.buy)); else ses.sus('ip'); }
+      /* ipin ucu elle sallanınca: el her yön değiştirdiğinde bir nota. Ne kadar sık döndüyse o kadar ince, ne kadar yol aldıysa o kadar gür */
+      function elSesi() {
+        var yon = el1.v > .12 ? 1 : el1.v < -.12 ? -1 : 0; don.t += ADIM; if (!yon) { don.dur += ADIM; if (don.dur > .5) don.yon = 0; return; } don.dur = 0; if (yon === don.yon) return;
+        var yol = Math.abs(el1.y - don.y); if (don.yon && el1.tutulu && D.ses && yol > .05) ses.nota(330 * A.sinir(.5 / don.t, .5, 2.5), .7 * gurluk(A.sinir((yol / 2 - .08) / .045, 0, 10))); don.yon = yon; don.y = el1.y; don.t = 0;
+      }
       S.durt = function (v) { durt = v; uyan = true; };
       function oyna() { D.don = 0; T.ayarYaz(); hazirla(); S.ciz(); }                     // sürgü ve parçalar: sallanan ip durmadan değişir
 
@@ -1028,21 +1053,21 @@ body:not(.dene) .baska{display:none}
       };
 
       /* ---- zaman ---- */
-      S.hazir = function () { gen = gen || 0; S.acik = false; uyan = true; if (surdur) { var d = D.don; surdur = false; T.basla(); D.don = d; T.ayarYaz(); } };          // sallanan ipte ayar değişti ya da Dondur'a basıldı: el kaldığı yerden sürer
+      S.hazir = function () { gen = gen || 0; S.acik = false; uyan = true; if (surdur) { var d = D.don; surdur = false; T.basla(); D.don = d; T.ayarYaz(); } sesle(); };          // sallanan ipte ayar değişti ya da Dondur'a basıldı: el kaldığı yerden sürer
       S.basla = function () {
         D.don = 0; T.ayarYaz(); uyan = true; if (D.sur) { S.acik = true; if (gen < .004) faz = 0; esT = Math.min(esT, .01); return; }
         /* önceki ayarla yenisi birlikte yola çıkar. Tepeleri elden aynı anda ayrılır: Eş ipte sık ve seyrek dalga yan yana gider, öne geçen gerçekten çabuk gidendir */
         var o = T.son, eski = o && !o.sur && ayri(o, D), s = .6 / sikligi(D), so = eski ? .6 / sikligi(o) : s, m = Math.max(s, so), w = sirada();
-        if (eski) { es = Ip({}); kur(es, o); es.u.set(ip.u); es.v.set(ip.v); esV = vurus.map(function (q) { return ekle(q); }).concat([{ t: -w - (m - so) / 2, s: so, A: buyu(o) }]); esO = 1; esT = 7; } else esT = Math.min(esT, .01);
-        vurus.push({ t: -w - (m - s) / 2, s: s, A: buyu(D) }); bekle = Math.max(.8, m); birak.textContent = 'Salla';
+        if (eski) { es = Ip({}); kur(es, o); es.u.set(ip.u); es.v.set(ip.v); esV = vurus.map(function (q) { return ekle(q, { ses: null }); }).concat([{ t: -w - (m - so) / 2, s: so, A: buyu(o) }]); esO = 1; esT = 7; } else esT = Math.min(esT, .01);
+        vurus.push({ t: -w - (m - s) / 2, s: s, A: buyu(D), ses: [330 * sikligi(D), gurluk(D.buy)] }); bekle = Math.max(.8, m); birak.textContent = 'Salla';
       };
-      function sok(L) { var y = 0; for (var i = L.length; i--;) { y += tepecik(L[i]); L[i].t += ADIM; if (L[i].t > L[i].s) L.splice(i, 1); } return y; }
+      function sok(L) { var y = 0; for (var i = L.length; i--;) { y += tepecik(L[i]); if (L[i].ses && L[i].t >= 0) { if (D.ses) ses.nota(L[i].ses[0], L[i].ses[1]); L[i].ses = null; } L[i].t += ADIM; if (L[i].t > L[i].s) L.splice(i, 1); } return y; }
       function adim() {
         var h = ADIM, hedef = S.acik ? guc : 0, w = 24, tek = D.sur ? 0 : 1; gev += ((el1.tutulu ? 0 : 1) - gev) * h * 12; gen += (hedef - gen) * h * 6; if (gen > 1e-4) faz += 2 * PI * sikligi(D) * h; else faz = 0;
-        el1.v += (w * w * (el1.hedef + durt - el1.y) - 2 * w * el1.v) * h; el1.y += el1.v * h; var y = gen * Math.sin(faz) + el1.y; ip.al = D.sur && !T.gidiyor ? .8 : tek || el1.tutulu ? .1 : .03; ip.el = tek ? 1.3 : 2; ip.adim(y + sok(vurus), gev); if (es) { es.al = .1; es.el = 1.3; es.adim(el1.y + sok(esV), gev); }
+        el1.v += (w * w * (el1.hedef + durt - el1.y) - 2 * w * el1.v) * h; el1.y += el1.v * h; elSesi(); var y = gen * Math.sin(faz) + el1.y; ip.al = D.sur && !T.gidiyor ? .8 : tek || el1.tutulu ? .1 : .03; ip.el = tek ? 1.3 : 2; ip.adim(y + sok(vurus), gev); if (es) { es.al = .1; es.el = 1.3; es.adim(el1.y + sok(esV), gev); }
       }
       S.kare = function (dt) {
-        var simdi = Date.now(); if (once && simdi - once > 1500) { sil(); D.don = 0; T.ayarYaz(); } once = simdi; if (D.don) return;
+        var simdi = Date.now(); if (once && simdi - once > 1500) { sil(); D.don = 0; T.ayarYaz(); } once = simdi; sesle(); if (D.don) return;
         if (T.gidiyor && !D.sur) { bekle -= dt; if (bekle <= 0) T.hazir(); }
         if (!uyan) return; art += dt; while (art > ADIM) { art -= ADIM; adim(); }
         if (es) { esT -= dt; if (esT <= 0) { esO -= dt * 1.4; if (esO <= 0) { es = null; esO = 0; } } }
@@ -1050,7 +1075,7 @@ body:not(.dene) .baska{display:none}
       };
       hazirla(); return S;
     }
-  }, { gorev: { soru: 'Hızlı sallamadan ipe dört tepe nasıl sığar?', kur: { sik: 4, buy: 7, ger: 5, uc: 2, sur: 1, boncuk: .5 }, kilit: ['sik'] } });
+  }, { gorev: { soru: 'Hızlı sallamadan ipe dört tepe nasıl sığar?', kur: { sik: 4, buy: 7, ger: 5, uc: 2, sur: 1, boncuk: .5, ses: 0 }, kilit: ['sik'] } });
 
   /* ---- 9. Yarasa: ses duvara çarpar, geri döner. Yarasa yaklaştıkça dönüş çabuklaşır. Duvarın önünde biraz asılı kalır, yüzünü dönüp geri uçar, baştan yaklaşır; geri uçarken ses yollamaz ---- */
   A.sahne('yarasa', function (kok) {

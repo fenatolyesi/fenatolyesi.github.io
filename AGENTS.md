@@ -222,6 +222,7 @@ Bir ders yaklaşık 300 satırdan kısa kalmalı. Uzuyorsa çoğunlukla içinde 
 
 - `dene.js AD --hizli` çalışırken; `dene.js AD` bitince; `dene.js hepsi` ortak kod değişince (yarım saatten biraz uzun); `dene.js sayfalar` giriş ve not sayfaları için; `dene.js belge` yalnız yazılar için.
 - Yayından önce `dene.js hepsi --firefox --webkit --internet`: Firefox, iPhone'un tarayıcı motoru (yalnız Linux'ta) ve dış bağlantılar da denenir.
+- Ses değiştiyse `node kaynak/sinama/telefonsesi.js`: `dene.js` sesi hep serbest açar, telefondaki sessizliği göremez; bu, iPhone'un ses kurallarını taklit eder ve ne kadar duyulduğunu ölçer.
 - Chrome, Edge, Chromium ya da Brave yeter. Bulamazsa `TARAYICI` ortam değişkenine yolunu yaz.
 - Bilgisayar yavaşsa ya da başka işler çalışıyorsa `--sekme=2` ekle.
 - Hiç tarayıcı yoksa `dene.js belge` yine çalışır. Görünüş için sahibinden ekran görüntüsü iste ve denemediğini açıkça söyle.

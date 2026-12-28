@@ -344,6 +344,8 @@ kolu.h = fark;  egim = kolu.adim(dt);
 
 Çalan ses bir nesne döndürür: `f(v)` perdeyi, `guc(v)` şiddeti değiştirir, `dur()` susturur. Tarayıcı sesi ancak ilk dokunuştan sonra açar; dokunmadan önce çağrılan işlevler sessizce boş nesne döndürür, ders bozulmaz.
 
+Telefonda üç şey sesi yutar, üçü de `S.ses` içinde çözülüdür, bozma: Ses motoru ancak dokunuşun içinde uyanır (sahnenin hareketinden uyandırılamaz), telefon kilitlenip açılınca yeniden uyandırılması gerekir, iPhone'un yan tuşu sessizdeyken yalnız `navigator.audioSession.type = 'playback'` diyen sayfa duyulur. Küçük hoparlör 300 hertzin altını veremez: Kalın bir sesin yanına ince bir parça ekle (`davul` böyledir). `node kaynak/sinama/telefonsesi.js` hepsini dener.
+
 ```js
 var X = S.ses.ton(220, { guc: .2 });  X.f(330);  X.dur();
 ```

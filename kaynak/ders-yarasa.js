@@ -186,7 +186,7 @@
         G.bak = function (dt) {
           var m = Math.max(1, Math.ceil(dt / .012)), h = dt / m, EN = D.w * (S.dik ? .85 : .42), k; if (!bitti) for (k = 0; k < m; k++) { var dx = Y.hx - Y.x, dy = Y.hy - Y.y, u = Math.hypot(dx, dy), v = Math.min(EN, u * 9), a = Math.min(1, h * 14); Y.vx += ((u ? dx / u * v : 0) - Y.vx) * a; Y.vy += ((u ? dy / u * v : 0) - Y.vy) * a; Y.x += Y.vx * h; Y.y += Y.vy * h; it(); if (yakin()) break; }
           var hz = Math.hypot(Y.vx, Y.vy); yol += hz * dt; Y.hiz = Math.min(1, hz / EN); Y.eg += (S.sinir(Y.vx / EN, -1, 1) * .34 - Y.eg) * Math.min(1, dt * 8); Y.bak += ((Math.abs(Y.vx) > 20 ? (Y.vx > 0 ? 1 : -1) : 0) - Y.bak) * Math.min(1, dt * 8); kol.duzelt(); var s = IZ[IZ.length - 1]; if (!bitti && (!s || Math.hypot(s[0] - Y.x, s[1] - Y.y) > 9)) IZ.push([Y.x, Y.y]);
-          ara -= dt; if (ara < 0 && !bitti) { ara = 1.3; Y.agiz = .22; yolla(Y.x, Y.y + D.ag, D.c, { az: true, soluk: 1.05 }); if (basladi && yol > 6) S.ses.cik({ guc: .1, sure: .06 }); yol = 0; }
+          ara -= dt; if (ara < 0 && !bitti) { ara = 1.3; Y.agiz = .22; yolla(Y.x, Y.y + D.ag, D.c, { az: true, soluk: 1.05 }); if (basladi && yol > 6) S.ses.cik({ guc: .18, sure: .06 }); yol = 0; }
           if (!bitti && yakin()) bul(); if (G.buldu) G.donus = Math.min(1, G.donus + dt * 1.4);
         };
         function yakin() { return Math.hypot(Y.x - D.k[0], Y.y - D.k[1]) < (S.dik ? 60 : 70); }

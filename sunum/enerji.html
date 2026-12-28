@@ -839,17 +839,17 @@ if (typeof module !== 'undefined') module.exports = Pist;
       M.forEach(function (q) { A.birak(q.is); }); dik = A.dik(); W = dik ? 580 : 1240; H = dik ? 460 : 416; XB = dik ? 250 : 450; ver(svg, { viewBox: '0 0 ' + W + ' ' + H });
       svg.textContent = ''; M = [];
       L.forEach(function (m, n) {
-        var y = dik ? [168, 394][n] : [146, 350][n], q = { y: y, x0: 44, v: m.v, agir: m.agir };
+        var y = dik ? [168, 394][n] : [158, 362][n], q = { y: y, x0: 44, v: m.v, agir: m.agir };
         el('path', { d: 'M0 ' + (y + 3) + 'H' + W, stroke: R.ink, 'stroke-width': 6 }, svg); for (var x = XB + 12; x < W; x += 20) el('path', { d: 'M' + x + ' ' + (y + 12) + 'l-9 13', stroke: R.cizgi, 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
         q.iz = el('path', { stroke: R.ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', d: '' }, svg);
         q.eski = el('rect', { x: XB, y: y - 62, width: 58, height: 62, rx: 8, fill: 'none', stroke: R.cizgi, 'stroke-width': 3, 'stroke-dasharray': '3 9', 'stroke-linecap': 'round', opacity: 0 }, svg);
         q.blok = el('g', {}, svg); el('rect', { x: 0, y: y - 62, width: 58, height: 62, rx: 8, fill: '#F6C6D0', stroke: R.ink, 'stroke-width': 4 }, q.blok);
-        q.ad = dik ? A.yazi(svg, 30, y - r - 94, elle ? '' : m.ad, { yer: 'start', b: 32 }) : A.yazi(svg, 210, y - r - 46, elle ? '' : m.ad, { yer: 'start', b: 36 }); q.kap = el('g', {}, svg); q.ok = el('g', {}, svg); q.izYazi = A.yazi(svg, 0, y + 52, m.iz || '', { b: 26 }); ver(q.izYazi, { opacity: 0 }); M.push(q); topKoy(q);
+        q.ad = dik ? A.yazi(svg, 30, y - r - 94, elle ? '' : m.ad, { yer: 'start', b: 32 }) : A.yazi(svg, 34, y - r - 92, elle ? '' : m.ad, { yer: 'start', b: 36 }); q.kap = el('g', {}, svg); q.ok = el('g', {}, svg); q.izYazi = A.yazi(svg, 0, y + 52, m.iz || '', { b: 26 }); ver(q.izYazi, { opacity: 0 }); M.push(q); topKoy(q);
         if (elle) {
           q.uc = el('g', {}, svg); q.dok = el('rect', { fill: 'transparent' }, q.uc); el('circle', { r: 40, fill: 'transparent' }, q.uc); el('circle', { r: 21, fill: R.tut, stroke: R.ink, 'stroke-width': 4 }, q.uc); el('path', { d: 'M-10 0H10M-5-6-11 0-5 6M5-6 11 0 5 6', fill: 'none', stroke: R.ink, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q.uc);
           A.tut(svg, q.uc, { ad: (n ? 'Alttaki' : 'Üstteki') + ' topun sürati', al: function (x, y) { A.birak(q.is); q.is = null; q.fark = x || y ? ucu(q) - x : 0; }, cek: function (x) { hizla(q, (x + q.fark - q.x0 + 10 - 46 - 26) / 60); }, tus: function (d) { hizla(q, q.v + d * .1); }, koy: function () { git(q); } });
-          q.dugme = degis(svg, dik ? 76 : 300, dik ? y + 38 : y - 34, (n ? 'Alttaki' : 'Üstteki') + ' top', q.agir ? 'ağır' : 'hafif', function () { A.birak(q.is); q.is = null; q.agir = !q.agir; topKoy(q); hizla(q, q.v); q.dugme.yaz(q.agir ? 'ağır' : 'hafif'); });
-          q.dugme.setAttribute('data-n', n); svg.appendChild(q.kap); q.kap.style.pointerEvents = 'none';                    // top düğmenin önünden geçer, düğmeye yine basılır
+          q.dugme = degis(svg, dik ? 76 : 345, dik ? y + 38 : y - 92, (n ? 'Alttaki' : 'Üstteki') + ' top', q.agir ? 'ağır' : 'hafif', function () { A.birak(q.is); q.is = null; q.agir = !q.agir; topKoy(q); hizla(q, q.v); q.dugme.yaz(q.agir ? 'ağır' : 'hafif'); });
+          q.dugme.setAttribute('data-n', n); svg.appendChild(q.kap); q.kap.style.pointerEvents = 'none';                    // top dokunuşu yutmasın, yakınındaki düğmeye yine basılır
         }
         okCiz(q); yer(q, q.x0); if (m.bitti) bit(q);
       });
