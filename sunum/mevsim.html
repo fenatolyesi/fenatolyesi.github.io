@@ -141,6 +141,8 @@ body:not(.dene) .baska{display:none}
 .dene .alan h2{font-size:max(18px,calc(3.2*var(--a)))}
 .dene .alan .baslik{align-items:center;min-height:44px}.dene .baslik .baska,.dene .baslik .paylas{margin:0}
 .dene .baska,.dene .paylas{font-size:max(15px,calc(2.2*var(--a)));min-height:44px}
+/* sesi açıp kapatan hoparlör: sorunun satırında, sağ uçta */
+.dene .hop{margin-left:auto;flex:none;width:44px;height:44px;border:0;background:none;color:var(--sonuk);display:grid;place-items:center}.dene .hop svg{width:26px;height:26px}
 
 
 .halka{animation:davet 1.8s ease-in-out infinite}
@@ -162,7 +164,7 @@ body:not(.dene) .baska{display:none}
   :root{--b:2.2vw}
   body{font-size:18px}
   #alt{flex-wrap:wrap;height:auto;padding:0 16px max(12px,env(safe-area-inset-bottom));gap:8px;font-size:17px;justify-content:space-between}
-  #alt>button{height:52px;border-radius:12px}#devam{flex:1!important;justify-content:center}.kucuk{display:none!important}
+  #alt>button{height:52px;border-radius:12px}#devam{flex:1!important;justify-content:center}#alt .kucuk:not(.hop){display:none!important}#alt .hop{flex:none;width:48px;margin:0}#alt .hop svg{width:28px;height:28px}
   #yol{order:-1;flex:1 0 100%;justify-content:center}#yol button{height:32px;font-size:15px}#ogr,#phet{display:none}#yol{gap:18px}#yol span{display:none}#yol .simdi span{display:inline}#yol i{width:11px;height:11px;border-width:2px}
   .slayt,.slayt.ust{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding:18px 16px 6px;row-gap:12px;overflow-y:auto}
   .slayt>*{grid-column:1!important}
@@ -208,7 +210,7 @@ body[data-slayt=kapak],body[data-slayt=kapanis]{background:#D3EBFA}
   <p class="ustsoz" data-yalniz="0">Dünya’nın yoluna tepeden bakıyoruz. Yola dokun, tahminini işaretle.</p>
   <p class="ustsoz" data-yalniz="1">Yol neredeyse tam çember. Güneş ortadan azıcık kaymış.</p>
   <div class="resim"><svg role="group" aria-label="Tepeden bakınca Dünya’nın yolu, ortaya yakın Güneş; yola dokununca tahmin işareti konur"></svg></div>
-  <p class="altsoz" data-k="1"><b>Yaz ortasında Güneş’e en uzaktayız. Öyleyse yazı yapan ne?</b></p>
+  <p class="altsoz" data-k="1"><b>Temmuz başında Güneş’e en uzaktayız. Öyleyse yazı yapan ne?</b></p>
 </section>
 
 <section class="slayt soru genis tartisma" id="avustralya" data-bolum="1" data-adim="1" data-devam0="Dünya nasıl duruyor?" data-resim="0 900" data-resimjs="Sunum.git(Sunum.adla('avustralya'),1)">
@@ -431,7 +433,7 @@ body[data-slayt=kapak],body[data-slayt=kapanis]{background:#D3EBFA}
   A.git = function (i, k, canli) {
     if (A.dene) { i = A.adla('telefon'); k = 'son'; } i = A.sinir(i, 0, L.length - 1); var s = L[i], son = parca(s), yeni = i !== A.i;
     k = k === 'son' ? son : A.sinir(k || 0, 0, son); if (yeni || !s.hasAttribute('data-surer')) isler = [];     // data-surer: çocuğun başlattığı hareket Devam'a basılınca yarım kalmasın
-    if (yeni && A.i >= 0) { var e = L[A.i], es = kurulu[e.id]; if (es && es.cik) es.cik(); e.classList.remove('acik'); e.setAttribute('aria-hidden', 'true'); e.inert = true; }
+    if (yeni && A.i >= 0) { var e = L[A.i], es = kurulu[e.id]; if (es && es.cik) es.cik(); if (A.ses) A.ses.sus(); e.classList.remove('acik'); e.setAttribute('aria-hidden', 'true'); e.inert = true; }
     A.i = i; A.k = k; document.body.setAttribute('data-slayt', s.id); document.body.classList.toggle('koyu', s.classList.contains('koyu'));
     s.classList.add('acik'); s.removeAttribute('aria-hidden'); s.inert = false;
     $$('[data-k]', s).forEach(function (o) { o.classList.toggle('gizli', +o.getAttribute('data-k') > k); });
@@ -602,6 +604,7 @@ body[data-slayt=kapak],body[data-slayt=kapanis]{background:#D3EBFA}
      kur: { it: 5, zemin: [0, 1, 2] },          // başlangıç durumu: yalnız sayılar ve sayı dizileri
      kod: [['it', 0, 10, 1], ['zemin', 0, 2, 1, 3]],   // bağlantıya yazılanlar: ad, en az, en çok, adım, (dizi ise) adet. T.koy değerleri bu adımlara oturtur
      ayar: [{ ad: 'Ay', k: 'ay' }, { ad: 'Zemin', k: 'z', sec: ['buz', 'halı'] }],     // aç kapa düğmesi ya da basınca sıradakine geçen düğme
+     ses: true,                                 // alanda ses çıkaran bir şey varsa: telefonda sorunun yanına hoparlör işareti konur
      bas: 'Bırak', dur: 'Başa al',              // başlatma düğmesi; bas: null ise düğme yoktur, alan hep canlıdır
      sahne: function (T) { return { boy: f(G, svg), hazir: f(), basla: f(), kare: f(dt), ciz: f(), degis: f(ad), denetle: f(D) }; }
    }, { gorev1: { soru: '...', kur: {...}, kilit: ['zemin'] } });     // aynı alanı başka bir soruyla açan slaytlar
@@ -618,6 +621,7 @@ body[data-slayt=kapak],body[data-slayt=kapanis]{background:#D3EBFA}
   A.tezgah = function (kap, o) {
     var S, T = { gidiyor: false, son: null }, D = T.D = kopya(o.kur), G = T.G = {}, dugme = [], soru = 0, an = 0, kip = null, dokundu = false;
     kap.innerHTML = '<div class="baslik"><h2 class="sorusu" aria-live="polite"></h2>' + (o.sorular.length > 1 ? '<button type="button" class="baska">Başka soru</button><button type="button" class="paylas" hidden>Bağlantıyı kopyala</button>' : '') + '</div><div class="cizim"><svg role="group"></svg></div><div class="dugmeler">' + (o.bas ? '<button type="button" class="birak"></button>' : '') + '<div class="ayar"></div></div>';
+    if (o.ses && o.kur.ses !== 0 && A.ses && A.dene) $('.baslik', kap).appendChild(A.ses.isaret('hop'));                      // sesli alanda, karekodla gelen telefonda
     var svg = T.svg = $('.cizim svg', kap), birak = $('.birak', kap); ver(svg, { 'aria-label': o.ad }); if (birak) birak.textContent = o.bas;
     T.kilitli = function (k) { return !!o.kilit && o.kilit.indexOf(k) >= 0; };
     /* parmağın resimdeki yeri: alan yan çevrilmişse (dik telefon) eksenler yer değiştirir */

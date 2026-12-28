@@ -79,7 +79,7 @@ function belge({ KOK, K, dersler, ekle, hepsi }) {
 
   /* ---- internetsiz kullanım için dağıtılan zip, sayfaların şimdiki hâlini mi taşıyor ---- */
   const zip = path.join(KOK, 'fen-atolyesi.zip');
-  const site = (fs.existsSync(path.join(KOK, 'kaynak/site.txt')) ? oku(path.join(KOK, 'kaynak/site.txt')) : '').trim(), zipHali = f => Buffer.from(fs.readFileSync(path.join(KOK, f), 'latin1').replaceAll('href="sunum/index.html"', `href="${site}sunum/"`), 'latin1');          // ders kataloğu zip'te yok, bağlantısı siteyi açar
+  const site = (fs.existsSync(path.join(KOK, 'kaynak/site.txt')) ? oku(path.join(KOK, 'kaynak/site.txt')) : '').trim(), zipHali = f => Buffer.from(fs.readFileSync(path.join(KOK, f), 'latin1').replaceAll('href="sunum/index.html"', `href="${site}sunum/"`).replaceAll('href="fen-atolyesi.zip"', `href="${site}fen-atolyesi.zip"`), 'latin1');          // ders kataloğu zip'te yok, bağlantısı siteyi açar
   if (hepsi && zlib.crc32 && fs.existsSync(zip)) {
     const Z = new Map(zipte(zip).map(([ad, crc]) => [ad.split('/').pop(), crc])), eski = dosyalar.filter(f => Z.has(f) ? zlib.crc32(zipHali(f)) !== Z.get(f) : dersler.includes(f.slice(0, -5)));
     if (eski.length) ekle('fen-atolyesi.zip', 'derleme', '', `eski: ${eski.slice(0, 5).join(', ')}${eski.length > 5 ? ` ve ${eski.length - 5} sayfa daha` : ''} (python3 -B kaynak/derle.py çalıştır, ders adı vermeden)`);

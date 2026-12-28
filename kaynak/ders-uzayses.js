@@ -49,7 +49,7 @@
     if (F.cal > 0) {
       F.cal -= dt; F.say -= dt; while (F.say <= 0) { F.say += .17; if (F.hava > .004) F.halka.push({ r: D.cr * .5, g: F.hava }); } if (F.z) { var v = guc(); if (Math.abs(v - F.zg) > .004) { F.zg = v; F.z.guc(v); } }
       if (F.cal <= 0) { if (F.z) F.z.dur(); F.z = null; F.ara = .8; }
-    } else if (F.ara > 0) F.ara -= dt; else if (F.hep || F.kac > 0) { F.kac = Math.max(0, F.kac - 1); F.cal = 1.2; F.say = 0; if (F.sesli && F.hava > .004) { F.zg = guc(); F.z = S.ses.zil({ guc: F.zg }); } }
+    } else if (F.ara > 0) F.ara -= dt; else if (F.hep || F.kac > 0) { F.kac = Math.max(0, F.kac - 1); F.cal = 1.2; F.say = 0; if (F.sesli && F.hava > .002) { F.zg = guc(); F.z = S.ses.zil({ guc: F.zg }); } }
     var R = Math.hypot(D.jx - D.hx, 30); F.halka.forEach(function (h) { var e = h.r; h.r += dt * 430; if (e < R && h.r >= R) F.duy = Math.max(F.duy, h.g); }); F.halka = F.halka.filter(function (h) { return h.r < R + 90; }); F.duy *= Math.exp(-dt * 2.6);
   }
   function saatCiz(g, x, y, r, cal) {
@@ -97,7 +97,7 @@
   function havaKur() {                                            // taneciklerin durduğu yerler; ortadaki sarı
     var X = D.hs - D.d1, n = Math.round(X / D.ar), m = Math.round((D.h1 - D.h0) / D.ar), r = S.rasgele(5), a, b; Z = zincir(90, X, X / D.gec); Q = [];
     for (a = 0; a < n; a++) for (b = 0; b < m; b++) Q.push({ x: (a + .5 + (r() - .5) * .62) * X / n, y: D.h0 + (b + .5 + (r() - .5) * .62) * (D.h1 - D.h0) / m, f: r() * 6 });
-    var mx = X * .5, my = (D.h0 + D.h1) / 2; Q = Q.filter(function (q) { return Math.hypot(q.x - mx, q.y - my) > D.ar * 1.02; }); Q.push({ x: mx, y: my, f: 0, sari: true }); tok = { a: D.a0, v: 0, hal: 'dur', t: 99, A: 0, gen: 0, duy: 0 };
+    var mx = X * .5, my = (D.h0 + D.h1) / 2; Q = Q.filter(function (q) { return Math.hypot(q.x - mx, q.y - my) > D.ar * 1.02; }); Q.push({ x: mx, y: my, f: 0, sari: true }); tok = { a: D.a0, v: 0, hal: 'dur', t: 99, A: 0, gen: 0, duy: 0, yolda: [] };
   }
   var FR = 1.7, SON = .75;                                         // derinin ağır çekim titreşimi ve sönmesi
   function deri(t) { return t < 0 || t > 9 ? 0 : tok.A * D.gen * Math.exp(-t / SON) * Math.sin(TAU * FR * t); }
@@ -105,10 +105,10 @@
   function vur(guc) { if (tok.hal === 'vur') return; tok.guc = guc; tok.hal = 'vur'; tok.v = 0; }
   function davulAdim(dt) {
     var h = Math.min(dt, .05);
-    if (tok.hal === 'vur') { tok.v += 70 * h; tok.a -= tok.v * h; if (tok.a <= 0) { tok.a = 0; tok.hal = 'sek'; tok.v = 5.5; tok.t = 0; tok.A = .62 + .38 * tok.guc; tok.vardi = false; if (G.vurdu) G.vurdu(); } }
+    if (tok.hal === 'vur') { tok.v += 70 * h; tok.a -= tok.v * h; if (tok.a <= 0) { tok.a = 0; tok.hal = 'sek'; tok.v = 5.5; tok.t = 0; tok.A = .62 + .38 * tok.guc; tok.yolda.push({ t: 0, A: tok.A }); if (G.vurdu) G.vurdu(); } }
     else if (tok.hal === 'sek') { tok.v += (26 * (D.a0 - tok.a) - 6 * tok.v) * h; tok.a = Math.max(0, tok.a + tok.v * h); }
     var t0 = tok.t; tok.t += dt; Z.adim(dt, function (s) { return deri(t0 + s); });
-    var g = Math.abs(Z.v[Z.v.length - 1]) / (D.gen * TAU * FR); tok.duy = Math.max(tok.duy * Math.exp(-dt * 3), Math.min(1, g * 1.6)); if (!tok.vardi && tok.t > D.gec * .8 && g > .16) { tok.vardi = true; S.ses.davul({ guc: .3 + .35 * tok.A }); }
+    var g = Math.abs(Z.v[Z.v.length - 1]) / (D.gen * TAU * FR); tok.duy = Math.max(tok.duy * Math.exp(-dt * 3), Math.min(1, g * 1.6)); tok.yolda = tok.yolda.filter(function (q) { q.t += dt; if (q.t < D.gec * .92) return true; S.ses.davul({ guc: .3 + .35 * q.A }); return false; });         // her vuruş kulağa ayrı varır: Arka arkaya vurulunca da hepsi duyulur
   }
   var RENK = []; for (i = 0; i < 9; i++) RENK.push(S.karis('#6E97AA', '#FFFFFF', i / 8));
   function davulCiz(g, dt) {

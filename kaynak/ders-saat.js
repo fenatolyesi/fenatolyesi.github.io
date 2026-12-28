@@ -1,5 +1,6 @@
 // başlık: Hızlı giden saat neden yavaş işler?
 // paket: ileri
+// araç
 (function () {
   'use strict';
   var KAGIT = '#0E4350', INK = '#062028', TUT = '#FF7033', AK = '#F1FAFB', ISIK = '#FFE07A', IZ = '#C9A93F', GOVDE = '#E9F1F3', KANAT = '#E4577A', CAM = '#0A2F39', YER = '#0A3440', SOLUK = '#5E98A3', TEN = '#F0C39A', DENIZ = '#3E8FD0', KARA = '#8CCB9B';
@@ -31,7 +32,7 @@
     if (tahmin) S.bayrak(g, G.sx - r * 3.1, G.sy + (tahmin === 'roket' ? r * 1.7 : tahmin === 'yer' ? r * 6.7 : r * 4.2), r * 4.6, -1, INK);
   }
   function saatSahne(g, dt) {
-    if (park) tp += dt; if (kos) { t += dt; if (tik(0) >= sinirTik) { t = 2 * G.L * sinirTik / G.C + .0001; kos = false; var f = bitince; bitince = null; if (f) S.sonra(500, f); } }
+    if (park) tp += dt; if (kos) { var y0 = tik(0), r0t = tik(v); t += dt; if (tik(0) > y0) S.ses.tik({ ince: 1 }); if (tik(v) > r0t) S.ses.tik(); if (tik(0) >= sinirTik) { t = 2 * G.L * sinirTik / G.C + .0001; kos = false; var f = bitince; bitince = null; if (f) S.sonra(500, f); } }
     // yer
     g.fillStyle = YER; g.fillRect(0, G.yy, S.w, S.h); g.fillStyle = SOLUK; g.fillRect(0, G.yy, S.w, 3);
     // roketteki ışığın izi
@@ -64,7 +65,7 @@
   function icerisi(g, dt) {                                        // son soru: roketin içi
     var x = S.w * (S.dik ? .5 : .7), y = S.dik ? S.ara(S.ust, S.h - S.altta, .5) : S.h * .5, L = G.L * 1.15, w = S.dik ? S.w * .92 : S.w * .52, h = S.dik ? (S.h - S.altta - S.ust) * .92 : S.h * .8; g.fillStyle = GOVDE; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke();
     var cw = w * .4, ch = h * .3, cx = x - w * .22, cy = y - h * .24; g.fillStyle = CAM; g.beginPath(); g.rect(cx - cw / 2, cy - ch / 2, cw, ch); g.fill(); g.stroke(); g.save(); g.beginPath(); g.rect(cx - cw / 2 + 3, cy - ch / 2 + 3, cw - 6, ch - 6); g.clip(); yildiz.slice(0, 26).forEach(function (z) { var X = cx + cw / 2 - ((z[0] * cw + (S.az ? 0 : S.t * 260)) % cw), Y = cy - ch / 2 + z[1] * ch; g.strokeStyle = '#BFD9E0'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + 26, Y); g.stroke(); }); g.restore();
-    g.fillStyle = '#A9C3CA'; g.fillRect(x - w / 2 + 3, y + h * .36, w - 6, h * .14 - 3); var L0 = G.L; G.L = L; t += dt; g.fillStyle = '#1C5E6C'; g.beginPath(); g.rect(x + w * .24 - L * .5, y + h * .36 - L * 1.34, L, L * 1.34); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); saat(g, x + w * .24, y + h * .36 - L * .67, evre(0)); G.L = L0;
+    g.fillStyle = '#A9C3CA'; g.fillRect(x - w / 2 + 3, y + h * .36, w - 6, h * .14 - 3); var L0 = G.L; G.L = L; tp += dt; g.fillStyle = '#1C5E6C'; g.beginPath(); g.rect(x + w * .24 - L * .5, y + h * .36 - L * 1.34, L, L * 1.34); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); saat(g, x + w * .24, y + h * .36 - L * .67, evre(0)); G.L = L0;
     var u = h / 470, X = x - w * .2, Y = y + h * .37; g.save(); g.translate(X, Y); g.scale(u, u); g.strokeStyle = INK; g.lineWidth = 5; g.lineJoin = g.lineCap = 'round'; g.fillStyle = KANAT; g.beginPath(); g.moveTo(-34, -112); g.lineTo(34, -112); g.lineTo(40, -44); g.lineTo(-40, -44); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#2F4A7A'; g.beginPath(); g.rect(-32, -46, 26, 46); g.rect(6, -46, 26, 46); g.fill(); g.stroke(); g.beginPath(); g.moveTo(30, -100); g.lineTo(66, -128); g.lineWidth = 17; g.stroke(); g.strokeStyle = KANAT; g.lineWidth = 9; g.stroke(); g.restore(); yuz(g, X, Y - 146 * u, 40 * u, 15);
   }
 
@@ -96,10 +97,10 @@
       } },
     /* 2. Neden? Zamanı elinle ilerlet */
     { gir: function () {
-        sifirla('saat'); elle = true; park = false; sayilar = true; sinirTik = 5; yerles(); var self = this, bitti = false, TB = 10 * G.L / G.C;
+        sifirla('saat'); elle = true; park = false; sayilar = true; sinirTik = 5; yerles(); var self = this, bitti = false, TB = 10 * G.L / G.C, enY = 0, enR = 0;
         S.de('Roketi tut, yavaş yavaş ilerlet. Işığın yoluna bak.', 'Roket gittikçe yerdeki saat de işliyor.');
         kol = S.tut({ ad: 'Roket', cap: 120, cek: function (x) { koy((x - x0) / (v * G.C)); }, tus: function (dx, dy) { koy(t + (dx - dy) * TB / 30); } }); kol.duzelt = function () { kol.yer(rx(t), G.ry); }; kol.duzelt();
-        function koy(T) { t = S.sinir(T, 0, 10 * G.L / G.C); kol.duzelt(); if (t > .985 * 10 * G.L / G.C) { t = 10 * G.L / G.C; tam(); } }
+        function koy(T) { var son = 10 * G.L / G.C, y, r; t = S.sinir(T, 0, son); if (t > .985 * son) t = son; y = tik(0); r = tik(v); if (y > enY) S.ses.tik({ ince: 1 }); if (r > enR) S.ses.tik(); enY = y; enR = r; kol.duzelt(); if (t === son) tam(); }
         function tam() { if (bitti) return; bitti = true; self.ileri = null; S.de('Roket giderken ışık eğik gidiyor: Yolu uzuyor, tık gecikiyor.', 'Giden roketten atılan top hızlanır, ama ışık hızlanmaz. Sürati herkes için aynıdır.'); S.devam(); }
         this.ileri = function () { if (!bitti) S.yuru(t, 10 * G.L / G.C, 3800, koy); return true; };
       } },
@@ -129,6 +130,7 @@
     /* 5. Son soru */
     { son: true, gir: function () { sifirla('ic'); S.sutun(true); S.de('Roketteki biri saatinin yavaşladığını fark eder mi?', 'Yanındakiyle konuş. İpucu: Kalbi ve düşünceleri de aynı rokette.'); S.bitir({}); }, cik: function () { S.sutun(false); } }
   ];
+  S.ses.dugme();                                                   // saatler tıklar: yerdeki ince, roketteki kalın
   S.kur({ kagit: KAGIT, yazi: AK, altyazi: AK, odak: ISIK, yerles: yerles, ciz: ciz, adimlar: adimlar });
   window.__D = { G: G, tik: tik, v: function () { return v; }, p: function () { return p; } };
 })();

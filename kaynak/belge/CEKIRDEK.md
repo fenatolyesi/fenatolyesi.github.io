@@ -332,13 +332,14 @@ kolu.h = fark;  egim = kolu.adim(dt);
 
 ## 10. Ses
 
-`S.ses` yalnız konusu ses olan derslerde kullanılır. Dosya yoktur, sesi tarayıcı üretir. Ders ses olmadan da anlaşılmalı: Okul tahtasının hoparlörü kapalı olabilir. Adım değişince bütün sesler susar.
+`S.ses` yalnız ekranda ses çıkaran bir şey varsa kullanılır: konusu ses olan dersler ile çalan zil, tıklayan saat, patlayan balon. Dosya yoktur, sesi tarayıcı üretir. Ders ses olmadan da anlaşılmalı: Okul tahtasının hoparlörü kapalı olabilir. Adım değişince bütün sesler susar.
 
 - `S.ses.dugme()` Ses kullanan her dersin başında bir kez çağrılır. İlk dokunuşta sesi açar ve geri okunun yanına küçük hoparlörü koyar. Öğrencinin seçimi yalnız kendi cihazında saklanır (`fen-ses`), sonraki derste de geçerlidir.
 - `tel(f, { guc, sure, pan, gecik })` Çekilip bırakılan tel, `f` hertz.
 - `ton(f, { guc, pan })` Sürekli yumuşak ses.
 - `zil({ guc })` Çalar saat, durdurulana kadar çalar.
 - `cik({ f0, f1, sure, guc, pan, gecik })` Kısa cik sesi: Yarasa, su damlası.
+- `cinla({ guc })` Zilin tek vuruşu. `tik({ ince, guc })` Saat tıkı; yan yana iki saat `ince` ile ayrılır. `pat({ guc })` Patlayan balon. Üçü de sahnenin hareketinden çağrılabilir: Sayfaya daha dokunulmadıysa çalmaz, birikip sonradan da çalmaz.
 - `davul({ guc, gecik })` Tek vuruş. `hisirti({ f, q, guc })` Su, rüzgâr.
 - `sus()` Hepsini susturur. `acikMi()` Öğrenci sesi açık mı bıraktı. `ic()` yalnız denemeler için.
 
@@ -382,7 +383,7 @@ Python 3 yeter, paket kurulmaz. `-B` yalnız `__pycache__` klasörü oluşmasın
 Ne yapar:
 
 1. Her `ders-AD.js` için `sayfa.html` şablonunu alır; yerine yazı tipini, `cekirdek.css`, `cekirdek.js`, gerekiyorsa `arac.js`, `qr.js` ve dersin kendisini koyar; `AD.html` yazar.
-2. Her `sayfa-AD.html` için `__FONT__` yerine yazı tipini, `__IMG_ad__` yerine `gorsel/ad.webp` resmini, `{{AD}}` yerine `dersler.py`, `notlar.py` ve karolardan ürettiği listeyi koyar; kök klasöre `AD.html` yazar.
+2. Her `sayfa-AD.html` için `__FONT__` yerine yazı tipini, `__IMG_ad__` yerine `gorsel/ad.webp` resmini (şu an kullanan sayfa yok; kullanacaksan önce `kaynak/gorsel/` klasörünü aç), `{{AD}}` yerine `dersler.py`, `notlar.py` ve karolardan ürettiği listeyi koyar; kök klasöre `AD.html` yazar.
 
 Sayfalardaki yer tutucular `derle.py` içindeki `VERI` sözlüğünde tanımlıdır: `GIRIS`, `GIRISOYUN`, `GIRISRAY` (giriş sayfasının karoları, hareketleri, sınıf rakamları), `ANANOT`, `ILERINOT`, `ILERILISTE` (öğretmen notları), `QRJS`, `SITE`, `QRKART`, `ADLAR` (QR katmanı, yayın adresi, kartlar ve bulunamadı sayfasının ders listesi). `{{BAS}}` sekme simgesini ve bağlantı sohbete yapıştırılınca görünen başlığı koyar. Yeni bir yer tutucu yazarsan oraya da ekle, yoksa derleme hata verir.
 
@@ -431,7 +432,7 @@ Her program dersinin `kaynak/karo/` içinde iki dosyası vardır.
 
 **`dersler.py`** Derslerin listesi. Üç bölümü vardır:
 
-- `DERSLER`: Konu konu bütün program ve meraklısı soruları. Her satır `(soru, sınıf, program kodu, öğrencinin yaptığı, tek fikir, dalga, dosya, 0 ya da 1)`. Sınıf `"5"`, `"6"`, `"7"`, `"8"`, `"8e"` (2018 programındaki Basınç ünitesi) ya da `"M"` (meraklısına). Dosya boşsa o soru yalnız bir fikirdir. `dalga` ile son sayı yalnız eski plan sayfasında kullanılır; yeni derste `5` ve `1` yaz.
+- `DERSLER`: Konu konu bütün program ve meraklısı soruları. Her satır `(soru, sınıf, program kodu, öğrencinin yaptığı, tek fikir, dalga, dosya, 0 ya da 1)`. Sınıf `"5"`, `"6"`, `"7"`, `"8"`, `"8e"` (2018 programındaki Basınç ünitesi) ya da `"M"` (meraklısına). Dosya boşsa o soru yalnız bir fikirdir. `dalga` ile son sayı artık kullanılmayan bir plan sayfasından kaldı; yeni derste `5` ve `1` yaz. `ESKI` listesi de oradandır, dokunma.
 - `GIRIS`: Giriş sayfasındaki sınıflar ve derslerin sırası. Adlar tek metin içinde boşlukla ayrılır. Sıra önemlidir: Dersler programdaki sıraya ve birbirine dayanmalarına göre dizilidir.
 - `ILERI_DERS`: İleri paketin soruları, `(soru, alan, yaptığı, tek fikir, dosya)`.
 

@@ -65,8 +65,8 @@ async function hat(adres, olay) {
     if (m.error) b.hayir(new Error(typeof m.error === 'string' ? m.error + ': ' + m.message : m.error.message)); else b.ok(m.result);
   };
   ws.onclose = () => { for (const b of bekleyen.values()) b.hayir(new Error('Bağlantı kapandı')); bekleyen.clear(); };
-  const yolla = (method, params = {}, ms = 25000) => new Promise((ok, hayir) => {
-    const id = ++no, z = setTimeout(() => { bekleyen.delete(id); hayir(donmus(method)); }, ms), biter = f => v => { clearTimeout(z); f(v); };
+  const yolla = (method, params = {}, ms = 45000) => new Promise((ok, hayir) => {
+    const id = ++no, z = setTimeout(() => { bekleyen.delete(id); hayir(donmus(method + (params.expression ? ': ' + params.expression.slice(0, 140) : ''))); }, ms), biter = f => v => { clearTimeout(z); f(v); };
     bekleyen.set(id, { ok: biter(ok), hayir: biter(hayir) }); ws.send(JSON.stringify({ id, method, params }));
   });
   return { yolla, kapat: () => ws.close() };

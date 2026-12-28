@@ -2,7 +2,7 @@
 
 Bir dersin sahnesine, cümlesine ya da hesabına dokunmadan önce o dersin başlığını oku. Her başlıkta aynı sıra vardır: dersin tek fikri, sahnede gerçekten hesaplanan şey, bilerek sadeleştirilen yer, dokununca bozulan incelik, programın sınırı, doğrulanmış kaynak. Öğretmene söylenen hâli `kaynak/notlar.py` içindedir; ikisi birbirini tutmalıdır.
 
-Sahnede bir şeyi değiştirince üç yere birden bak: bu belge, öğretmen notundaki "Sadeleştirdik" satırı ve dersin cümleleri.
+Sahnede bir şeyi değiştirince üç yere birden bak: bu belge, öğretmen notundaki "Sadeleştirdik" satırı ve dersin cümleleri. "Sesli" yazan derste değişiklikten sonra `node kaynak/sinama/telefonsesi.js` da çalıştırılır.
 
 **Birbirine dayanan dersler.** Soldaki, sağdakinden önce gelir: `yay` ve `canta`, `surtunme` ve `itme`, `evre` ve `tutulma`, `golge` ve `tutulma`, `kutuk` ve `yuzenbuz`, `buz` ve `balon`, `elma` ve `prizma`, `ampul` ve `tel`, `ay` ve `karadelik`, `buz` ve `film`, `enerji` ve `zipla`, `cubuk`, `buyutec` ve `gozluk`, `tahterevalli` ve `makara`, `kar` ve `baraj`, `uzayses` ve `yarasa`, `ampul` ve `ampuller`. Sırayı değiştirince bunları ayırma.
 
@@ -131,7 +131,7 @@ Sahnede bir şeyi değiştirince üç yere birden bak: bu belge, öğretmen notu
 - Dikkat: Üç zeminde de itiş aynıdır, cümleler bunu söyler. `surtunme` dersinden sonra gelir.
 
 ### bisiklet: Aynı süratle giden iki bisikletli neden ayrı yerlere varır?
-6. sınıf, 6.2.3. Kâğıt `#BCE3D0`.
+6. sınıf, 6.2.3. Kâğıt `#BCE3D0`. Sesli: Yarış bitince zil bir kez çalar.
 
 - Fikir: Sürat ne kadar çabuk gittiğini söyler, hız buna yönü de ekler.
 - Hesap: Yer = yön x sürat x zaman, zil 2 saniye sonra çalar. Okun boyu süratle orantılıdır.
@@ -244,7 +244,7 @@ Sahnede bir şeyi değiştirince üç yere birden bak: bu belge, öğretmen notu
 - Kaynak: Balıkçıllar kırılmayı gerçekten hesaba katar: Katzir ve Intrator, J. Comp. Physiol. A 160 (1987) 517-523; Katzir, Lotem ve Intrator, J. Comp. Physiol. A 165 (1989) 573-576.
 
 ### buyutec: Büyüteç ışığı nereye toplar?
-7. sınıf, 7.4.2. Kâğıt `#27466B`, yazı `#F5F8FF`.
+7. sınıf, 7.4.2. Kâğıt `#27466B`, yazı `#F5F8FF`. Sesli: Siyah balon patlar.
 
 - Fikir: Kenarı ince mercek uzaktan gelen ışığı tek noktada toplar, kenarı kalın mercek dağıtır.
 - Hesap: Işınlar `yol` ile izlenir: Paralel gelen her ışın merceğin iki yüzünde yarı yarıya bükülüp odağa gider, kenarı kalın mercekte odaktan geliyormuş gibi açılır. Lekenin yarıçapı `R * |1 - h / f|` (1. adımda R 11,5 ve f 23 santimetre), parlaklığı alanıyla ters orantılıdır. Merceğin bombesi, kırılma indisi 1,5 olan camın o odak uzaklığı için gerektirdiği kadardır. Siyah balonun ısınması da lekenin alanından gelir, odak üstündeyken yaklaşık bir saniyede patlar.
@@ -313,7 +313,7 @@ Sahnede bir şeyi değiştirince üç yere birden bak: bu belge, öğretmen notu
 - Dikkat: İp `halat`, kedi `yay`, insan çizimi `tahterevalli` dersinden kopyadır. Kare süresi en yüksek adım üçüncüsüdür, oraya yeni ayrıntı eklerken ölç.
 
 ### kar: Kar ayakkabısı neden kara gömülmez?
-8. sınıf, 2018 programı, Basınç ünitesi. Kâğıt `#A8C8EA`.
+8. sınıf, 2018 programı, Basınç ünitesi. Kâğıt `#A8C8EA`. Sesli: Üçüncü adımda balon patlar.
 
 - Fikir: Aynı ağırlık daha geniş yere yayılınca bir kareye düşen kuvvet azalır, bu yüzden daha az batar.
 - Hesap: Batma, ağırlık bölü alandır. İlk adımda botun alanı 1, kar ayakkabısınınki 5 sayılır; iki çocuk kara aynı süratle değer, 1,52 ve 0,304 birim batar. İkinci adımda ağırlık 12 ok parçasıdır, taban 3, 4, 6 ya da 12 kare olur, kare başına 12 bölü kare sayısı kadar parça düşer. Balonda kitabın ağırlığı 12 birimdir, bir çiviye 0,6 birimden çoğu düşünce patlar: 1, 4 ve 9 çivi patlatır, 25 ve 100 çivi tutar. Raptiyede parmağın 6 parçalık itişi başta 6 kareye, uçta tek kareye biner.
@@ -394,7 +394,7 @@ Programda yok, meraklısına. Kâğıt `#F6E19A`.
 ## İleri paket
 
 ### saat: Hızlı giden saat neden yavaş işler?
-İleri paket, görelilik. Kâğıt `#0E4350`.
+İleri paket, görelilik. Kâğıt `#0E4350`. Sesli: Yerdeki saat ince, roketteki kalın tıklar.
 
 - Fikir: Işık herkes için aynı süratle gider, bu yüzden hızlı giden saati yavaş görürüz.
 - Hesap: Işık saati: Işığın eğik yolu gerçekten çizilir. Işığın yüzde 80'inde 10 tıka 6, yaklaşık yüzde 87'sinde 10'a 5. İkizler: 4 ışık yılı, evde 10 yıl, rokette 6 yıl.

@@ -141,6 +141,8 @@ body:not(.dene) .baska{display:none}
 .dene .alan h2{font-size:max(18px,calc(3.2*var(--a)))}
 .dene .alan .baslik{align-items:center;min-height:44px}.dene .baslik .baska,.dene .baslik .paylas{margin:0}
 .dene .baska,.dene .paylas{font-size:max(15px,calc(2.2*var(--a)));min-height:44px}
+/* sesi açıp kapatan hoparlör: sorunun satırında, sağ uçta */
+.dene .hop{margin-left:auto;flex:none;width:44px;height:44px;border:0;background:none;color:var(--sonuk);display:grid;place-items:center}.dene .hop svg{width:26px;height:26px}
 
 
 .halka{animation:davet 1.8s ease-in-out infinite}
@@ -162,7 +164,7 @@ body:not(.dene) .baska{display:none}
   :root{--b:2.2vw}
   body{font-size:18px}
   #alt{flex-wrap:wrap;height:auto;padding:0 16px max(12px,env(safe-area-inset-bottom));gap:8px;font-size:17px;justify-content:space-between}
-  #alt>button{height:52px;border-radius:12px}#devam{flex:1!important;justify-content:center}.kucuk{display:none!important}
+  #alt>button{height:52px;border-radius:12px}#devam{flex:1!important;justify-content:center}#alt .kucuk:not(.hop){display:none!important}#alt .hop{flex:none;width:48px;margin:0}#alt .hop svg{width:28px;height:28px}
   #yol{order:-1;flex:1 0 100%;justify-content:center}#yol button{height:32px;font-size:15px}#ogr,#phet{display:none}#yol{gap:18px}#yol span{display:none}#yol .simdi span{display:inline}#yol i{width:11px;height:11px;border-width:2px}
   .slayt,.slayt.ust{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding:18px 16px 6px;row-gap:12px;overflow-y:auto}
   .slayt>*{grid-column:1!important}
@@ -423,7 +425,7 @@ body:not(.dene) .baska{display:none}
   A.git = function (i, k, canli) {
     if (A.dene) { i = A.adla('telefon'); k = 'son'; } i = A.sinir(i, 0, L.length - 1); var s = L[i], son = parca(s), yeni = i !== A.i;
     k = k === 'son' ? son : A.sinir(k || 0, 0, son); if (yeni || !s.hasAttribute('data-surer')) isler = [];     // data-surer: çocuğun başlattığı hareket Devam'a basılınca yarım kalmasın
-    if (yeni && A.i >= 0) { var e = L[A.i], es = kurulu[e.id]; if (es && es.cik) es.cik(); e.classList.remove('acik'); e.setAttribute('aria-hidden', 'true'); e.inert = true; }
+    if (yeni && A.i >= 0) { var e = L[A.i], es = kurulu[e.id]; if (es && es.cik) es.cik(); if (A.ses) A.ses.sus(); e.classList.remove('acik'); e.setAttribute('aria-hidden', 'true'); e.inert = true; }
     A.i = i; A.k = k; document.body.setAttribute('data-slayt', s.id); document.body.classList.toggle('koyu', s.classList.contains('koyu'));
     s.classList.add('acik'); s.removeAttribute('aria-hidden'); s.inert = false;
     $$('[data-k]', s).forEach(function (o) { o.classList.toggle('gizli', +o.getAttribute('data-k') > k); });
@@ -585,6 +587,89 @@ body:not(.dene) .baska{display:none}
   };
 })();
 
+/* Ortak ses parçası: A.ses. Dosya yoktur, sesi tarayıcı üretir. Yalnız dersin js'inde "A.ses" geçiyorsa derle.py onu sayfaya koyar.
+   Ses yalnız ekranda ses çıkaran bir şey varsa kullanılır (zil, tel, davul, saat); süs sesi yoktur. Ses açılamazsa ders sessiz sürer.
+   Telefonun iki kuralı vardır. Ses motoru ancak dokunuşun içinde uyanır, sahnenin hareketi onu uyandıramaz: Bu yüzden her dokunuş uyandırır (telefon kilitlenip açılınca da).
+   iPhone'un yan tuşu sessizdeyken sayfa sesleri kısılır; 'playback' denince video gibi sayılır, duyulur. Küçük hoparlör 300 hertzin altını veremez: Kalın sesin yanına ince bir parça konur.
+   Değiştirince: node ../../kaynak/sinama/telefonsesi.js (iPhone kurallarını taklit eder; dene.js bunu göremez) */
+(function () {
+  'use strict';
+  var A = window.Sunum, $ = A.$, PI = Math.PI;
+  A.ses = (function () {
+    var C = null, ana, kisa, calan = {}, gur = null, dokundu = false, sonDok = 0, acik = true, isaretler = [];
+    try { acik = localStorage.getItem('fen-ses') !== 'kapali'; } catch (e) {}                             // seçim yalnız bu cihazda durur, kısa derslerle ortaktır
+    function oturum() { try { if (acik && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} }
+    function uyan(hep) { if (C && (hep || C.state !== 'running') && !document.hidden) { var p = C.resume(); if (p && p.catch) p.catch(function () {}); } }
+    function ac() {
+      if (!dokundu) return null;                                                                         // sayfaya hiç dokunulmadıysa tarayıcı ses açtırmaz
+      try {
+        if (!C) { oturum(); C = new (window.AudioContext || window.webkitAudioContext)(); ana = C.createGain(); ana.gain.value = acik ? .8 : 0; var K = C.createDynamicsCompressor(); ana.connect(K); K.connect(C.destination); yeniKisa(); }
+        uyan(); return C;
+      } catch (e) { return null; }
+    }
+    ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'keydown', 'click'].forEach(function (o) { window.addEventListener(o, function (e) { if (e.isTrusted && (o !== 'pointerdown' || e.pointerType === 'mouse')) { dokundu = true; sonDok = Date.now(); ac(); } }, true); });
+    document.addEventListener('visibilitychange', function () { if (C) try { if (document.hidden) { var p = C.suspend(); if (p && p.catch) p.catch(function () {}); } else uyan(true); } catch (e) {} });
+    /* motor uyurken saati durur: o sırada istenen vuruşlar birikip ilk dokunuşta hep birden patlardı. Uyuyorsa ses atlanır; dokunuşun hemen ardı ayrıdır, motor o anda uyanmaktadır. Karekod penceresi açıkken de susar */
+    function dene(f) { if (window.QR && QR.acikMi()) return; var c = ac(); if (c && (c.state === 'running' || Date.now() - sonDok < 1000)) try { f(c, c.currentTime + .01); } catch (e) {} }
+    function yeniKisa() { kisa = C.createGain(); kisa.connect(ana); }                                       // tek vuruşlar buradan geçer: ekran değişince hepsi birden susar
+    /* hışırtı: vuruşların ve gürlemenin ham maddesi. Hep aynı sayılardan yapılır */
+    function hisir(c) { if (gur && gur.c === c) return gur.b; var n = c.sampleRate * 2 | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), s = 97; for (var i = 0; i < n; i++) { s = s * 16807 % 2147483647; d[i] = s / 1073741823.5 - 1; } gur = { c: c, b: b }; return b; }
+    /* süzülmüş hışırtı: tur, hz, q süzgeç; zarf [[saniye, güç], ...] */
+    function hava(c, t, tur, hz, q, zarf) { var N = c.createBufferSource(), F = c.createBiquadFilter(), g = c.createGain(), son = zarf[zarf.length - 1][0]; N.buffer = hisir(c); F.type = tur; F.frequency.value = hz; F.Q.value = q; N.connect(F); F.connect(g); g.connect(kisa); g.gain.setValueAtTime(0, t); zarf.forEach(function (z) { g.gain.linearRampToValueAtTime(z[1], t + z[0]); }); N.start(t); N.stop(t + son + .02); }
+    /* çınlama: [[hz, güç, saniye], ...] hepsi birden vurulur, ayrı ayrı söner */
+    function cinla(c, t, L) { L.forEach(function (q) { var N = c.createOscillator(), g = c.createGain(); N.frequency.value = q[0]; N.connect(g); g.connect(kisa); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(q[1], t + .003); g.gain.exponentialRampToValueAtTime(.0004, t + q[2]); N.start(t); N.stop(t + q[2] + .03); }); }
+    /* kırılan bardak: bir kez hesaplanır, geri sarılan film için tersi de */
+    function camSes(c) { var h = c.sampleRate, n = h * .75 | 0, L = [c.createBuffer(1, n, h), c.createBuffer(1, n, h)], a = L[0].getChannelData(0), b = L[1].getChannelData(0), r = hisir(c).getChannelData(0), i, k; for (i = 0; i < n; i++) a[i] = r[i] * .5 * Math.exp(-i / h * 38); for (k = 0; k < 14; k++) { var f = 2100 + (r[k * 7 + 3] + 1) * 2600, t0 = k ? Math.abs(r[k * 5 + 1]) * .24 : 0, g = .16 * (1 - k * .045), s = 16 + 14 * Math.abs(r[k * 3]); i = t0 * h | 0; var son = Math.min(n, i + 8 * h / s), w = Math.exp(-s / h), c1 = 2 * w * Math.cos(2 * PI * f / h), y1 = 0, y2 = -g * w * Math.sin(2 * PI * f / h) / (w * w), y; for (; i < son; i++) { a[i] += y1; y = c1 * y1 - w * w * y2; y2 = y1; y1 = y; } } for (i = 0; i < n; i++) b[i] = a[n - 1 - i]; return L; }
+    var cam = null;
+    function kaynak(c, hz) { var N = c.createOscillator(); N.setPeriodicWave(c.createPeriodicWave(new Float32Array(6), new Float32Array([0, .62, .3, .16, .08, .04]))); N.frequency.value = hz; return N; }
+    function vana(c, g) { var v = c.createGain(); g.connect(v); v.connect(ana); return v; }                  // susturmak ayrı vanadan: sönen sesin kendi ayarına dokunulursa ses bir an geri patlar
+    function sus(k) { var o = calan[k]; if (!o) return; delete calan[k]; clearTimeout(o.bek); try { o.v.gain.setTargetAtTime(0, C.currentTime, .025); o.n.stop(C.currentTime + .25); } catch (e) {} }
+    /* hoparlör işareti: alt satırda, karekodla gelen telefonda sorunun yanında. Basınca bütün sesleri açar, kapatır */
+    var HOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>';
+    function yaz() { isaretler.forEach(function (b) { var m = acik ? 'Sesi kapat' : 'Sesi aç'; b.setAttribute('aria-label', m); b.title = m; b.innerHTML = HOP + (acik ? '<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/>' : '<path d="m16 9.500 5 5m0-5-5 5"/>') + '</svg>'; }); }
+    function isaret(sinif) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = sinif; isaretler.push(b); yaz();
+      b.onclick = function () { acik = !acik; try { localStorage.setItem('fen-ses', acik ? 'acik' : 'kapali'); } catch (e) {} oturum(); if (ac()) { var t = C.currentTime, v = ana.gain; v.cancelScheduledValues(t); v.setTargetAtTime(acik ? .8 : 0, t, .02); v.setValueAtTime(acik ? .8 : 0, t + .15); } yaz(); }; return b;
+    }
+    var qrd = $('#qrd'); if (qrd) qrd.parentNode.insertBefore(isaret('kucuk hop'), qrd);
+    return {
+      isaret: isaret,
+      sus: function (k) { if (k !== undefined) return sus(k); Object.keys(calan).forEach(sus); if (C) { kisa.gain.setTargetAtTime(0, C.currentTime, .03); yeniKisa(); } },      // adsız: çalan her şey susar. Ekran değişince sunum.js çağırır
+      /* çekilen tel: k telin adı, hz inceliği, guc 0..1, p nereden çekildiği (tınıyı o belirler) */
+      tel: function (k, hz, guc, p) { sus(k); dene(function (c, t) {
+        var n = 22, a = new Float32Array(n), b = new Float32Array(n), i, N = c.createOscillator(), F = c.createBiquadFilter(), g = c.createGain(), v = Math.max(.03, .85 * Math.pow(guc, 1.4)); for (i = 1; i < n; i++) b[i] = Math.sin(i * PI * p) / i;
+        N.setPeriodicWave(c.createPeriodicWave(a, b)); N.frequency.value = hz; F.type = 'lowpass'; F.frequency.setValueAtTime(Math.min(9000, hz * 10), t); F.frequency.exponentialRampToValueAtTime(hz * 2.2, t + 1.8); N.connect(F); F.connect(g);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + 2.6); N.start(t); N.stop(t + 2.7); calan[k] = { n: N, v: vana(c, g) }; }); },
+      incelt: function (k, hz) { if (calan[k]) try { calan[k].n.frequency.setTargetAtTime(hz, C.currentTime, .02); } catch (e) {} },
+      /* davul: kalın gövde ile derinin ilk çarpması. Telefonun küçük hoparlörü gövdeyi veremez, orada davulu çarpma duyurur */
+      vur: function (guc) { dene(function (c, t) { [['sine', 190, 78, .16, .42, 1], ['triangle', 760, 420, .06, .2, .65]].forEach(function (q) { var N = c.createOscillator(), g = c.createGain(); N.type = q[0]; N.frequency.setValueAtTime(q[1], t); N.frequency.exponentialRampToValueAtTime(q[2], t + q[3]); N.connect(g); g.connect(kisa); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc * q[5], t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + q[4]); N.start(t); N.stop(t + q[4] + .03); }); }); },
+      cik: function (guc) { dene(function (c, t) { var N = c.createOscillator(), g = c.createGain(); N.frequency.setValueAtTime(3300, t); N.frequency.exponentialRampToValueAtTime(1800, t + .08); N.connect(g); g.connect(kisa); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc * 1.6, t + .01); g.gain.exponentialRampToValueAtTime(.0006, t + .09); N.start(t); N.stop(t + .11); }); },
+      /* sallanan ip: elin sallayışı hızlandırılınca duyulacak ses. nota: tek sallayış; surekli: el durana dek. Sahne surekli'yi her karede yeniden çağırır, inceliği ve gürlüğü böyle değişir; çağırmaz olursa (alan gizlenince) ses kendiliğinden susar */
+      nota: function (hz, guc) { dene(function (c, t) { var N = kaynak(c, hz), g = c.createGain(); N.connect(g); g.connect(kisa); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc, t + .015); g.gain.exponentialRampToValueAtTime(.0006, t + .7); N.start(t); N.stop(t + .75); }); },
+      surekli: function (k, hz, guc) {
+        if (window.QR && QR.acikMi()) return;                                                               // birazdan kendiliğinden susar
+        if (!calan[k]) dene(function (c, t) { var N = kaynak(c, hz), g = c.createGain(); N.connect(g); g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(guc * .3, t, .08); N.start(t); calan[k] = { n: N, g: g, v: vana(c, g), hz: hz, guc: guc }; });
+        var o = calan[k]; if (!o) return; clearTimeout(o.bek); o.bek = setTimeout(function () { if (calan[k] === o) sus(k); }, 600);
+        if (o.hz !== hz) o.n.frequency.setTargetAtTime(o.hz = hz, C.currentTime, .03); if (o.guc !== guc) o.g.gain.setTargetAtTime((o.guc = guc) * .3, C.currentTime, .05);
+      },
+      /* zil: tek vuruş, çınlayıp söner. guc 0..1; elektrik: elektrikli zilin art arda gelen kısa vuruşlarından biri */
+      zil: function (guc, elektrik) { var g = guc === undefined ? 1 : guc, h = elektrik ? 1560 : 1180, s = elektrik ? .3 : 1; dene(function (c, t) { cinla(c, t, [[h, .34 * g, 1.3 * s], [h * 2, .1 * g, .9 * s], [h * 2.76, .2 * g, .6 * s], [h * 5.4, .09 * g, .28 * s]]); }); },
+      /* saat tıkı: kısacık. ince: 1 ince, 0 kalın; yan yana iki saat böyle ayrılır */
+      tik: function (ince, guc) { dene(function (c, t) { var N = c.createOscillator(), g = c.createGain(), f = ince ? 2300 : 1350; N.type = 'triangle'; N.frequency.setValueAtTime(f * 1.5, t); N.frequency.exponentialRampToValueAtTime(f, t + .012); N.connect(g); g.connect(kisa); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc || .5, t + .002); g.gain.exponentialRampToValueAtTime(.0006, t + .055); N.start(t); N.stop(t + .07); }); },
+      /* çekicin çiviye vuruşu */
+      tak: function (guc) { dene(function (c, t) { var g = guc || .6; cinla(c, t, [[2150, .3 * g, .09], [3480, .22 * g, .07], [5200, .12 * g, .05], [620, .5 * g, .07]]); hava(c, t, 'highpass', 1800, .7, [[.002, .5 * g], [.02, 0]]); }); },
+      /* gök gürültüsü: çatlayış, sonra dalga dalga sönen gürleme. Küçük hoparlörde orta sesleri duyulur */
+      gok: function (guc) { dene(function (c, t) { var g = guc || .7; hava(c, t, 'highpass', 900, .5, [[.004, .55 * g], [.05, .16 * g], [.09, .3 * g], [.2, 0]]); hava(c, t + .06, 'lowpass', 620, .8, [[.1, 1 * g], [.35, .42 * g], [.55, .75 * g], [.9, .3 * g], [1.15, .42 * g], [1.9, 0]]); }); },
+      /* bardak kırılır; ters: film geri sarılırken aynı ses tersten */
+      cam: function (ters, guc) { dene(function (c, t) { if (!cam || cam.c !== c) cam = { c: c, L: camSes(c) }; var N = c.createBufferSource(), g = c.createGain(); N.buffer = cam.L[ters ? 1 : 0]; g.gain.value = guc || .6; N.connect(g); g.connect(kisa); N.start(t); }); },
+      camHazir: function () { setTimeout(function () { if (C && !cam) try { cam = { c: C, L: camSes(C) }; } catch (e) {} }, 250); },                 // ses kırılma anında değil, önceden hesaplansın
+      CAM: .75,                                                                                             // bardak sesinin süresi, saniye
+      /* telefondaki oyunun üç küçük notası */
+      oyun: function () { dene(function (c, t) { [660, 880, 1320].forEach(function (h, i) { cinla(c, t + i * .13, [[h, .1, .16], [h * 2, .03, .1]]); }); }); }
+    };
+  })();
+})();
+
 /* Serbest deneme alanının iskeleti: ekrana oturma, tutamaklar, ayar düğmeleri, Bırak / Başa al, sorular, bağlantıyla paylaşma, karekodla gelen telefon.
    Hiçbir şeye "doğru" demez, yalnız ne olduğunu gösterir. Fiziği ve çizimi ders verir:
 
@@ -594,6 +679,7 @@ body:not(.dene) .baska{display:none}
      kur: { it: 5, zemin: [0, 1, 2] },          // başlangıç durumu: yalnız sayılar ve sayı dizileri
      kod: [['it', 0, 10, 1], ['zemin', 0, 2, 1, 3]],   // bağlantıya yazılanlar: ad, en az, en çok, adım, (dizi ise) adet. T.koy değerleri bu adımlara oturtur
      ayar: [{ ad: 'Ay', k: 'ay' }, { ad: 'Zemin', k: 'z', sec: ['buz', 'halı'] }],     // aç kapa düğmesi ya da basınca sıradakine geçen düğme
+     ses: true,                                 // alanda ses çıkaran bir şey varsa: telefonda sorunun yanına hoparlör işareti konur
      bas: 'Bırak', dur: 'Başa al',              // başlatma düğmesi; bas: null ise düğme yoktur, alan hep canlıdır
      sahne: function (T) { return { boy: f(G, svg), hazir: f(), basla: f(), kare: f(dt), ciz: f(), degis: f(ad), denetle: f(D) }; }
    }, { gorev1: { soru: '...', kur: {...}, kilit: ['zemin'] } });     // aynı alanı başka bir soruyla açan slaytlar
@@ -610,6 +696,7 @@ body:not(.dene) .baska{display:none}
   A.tezgah = function (kap, o) {
     var S, T = { gidiyor: false, son: null }, D = T.D = kopya(o.kur), G = T.G = {}, dugme = [], soru = 0, an = 0, kip = null, dokundu = false;
     kap.innerHTML = '<div class="baslik"><h2 class="sorusu" aria-live="polite"></h2>' + (o.sorular.length > 1 ? '<button type="button" class="baska">Başka soru</button><button type="button" class="paylas" hidden>Bağlantıyı kopyala</button>' : '') + '</div><div class="cizim"><svg role="group"></svg></div><div class="dugmeler">' + (o.bas ? '<button type="button" class="birak"></button>' : '') + '<div class="ayar"></div></div>';
+    if (o.ses && o.kur.ses !== 0 && A.ses && A.dene) $('.baslik', kap).appendChild(A.ses.isaret('hop'));                      // sesli alanda, karekodla gelen telefonda
     var svg = T.svg = $('.cizim svg', kap), birak = $('.birak', kap); ver(svg, { 'aria-label': o.ad }); if (birak) birak.textContent = o.bas;
     T.kilitli = function (k) { return !!o.kilit && o.kilit.indexOf(k) >= 0; };
     /* parmağın resimdeki yeri: alan yan çevrilmişse (dik telefon) eksenler yer değiştirir */
@@ -711,44 +798,7 @@ body:not(.dene) .baska{display:none}
   function zemin(ust, x0, x1, y, h, renk) { el('rect', { x: x0, y: y, width: x1 - x0, height: h, fill: renk || R.zemin }, ust); return A.cizgi(ust, 'M' + x0 + ' ' + y + 'H' + x1, 5); }
   function kesik(ust, x, y, r, w) { return el('circle', { cx: x, cy: y, r: r, fill: 'none', stroke: R.ink, 'stroke-width': w, 'stroke-dasharray': w * 1.6 + ' ' + w * 2.4, 'stroke-linecap': 'round' }, ust); }
 
-  /* ---- ses: tarayıcının kendi ses motoru. Telefonun iki kuralı vardır. Ses motoru ancak dokunuşun içinde uyanır, sahnenin hareketi onu uyandıramaz: Bu yüzden her dokunuş uyandırır (telefon kilitlenip açılınca da).
-     iPhone'un yan tuşu sessizdeyken sayfa sesleri kısılır; 'playback' denince video gibi sayılır, duyulur ---- */
-  var ses = (function () {
-    var C = null, ana, calan = {}, dokundu = false;
-    function uyan(hep) { if (C && (hep || C.state !== 'running') && !document.hidden) { var p = C.resume(); if (p && p.catch) p.catch(function () {}); } }
-    function ac() {
-      if (!dokundu) return null;                                                                         // sayfaya hiç dokunulmadıysa tarayıcı ses açtırmaz
-      try {
-        if (!C) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} C = new (window.AudioContext || window.webkitAudioContext)(); ana = C.createGain(); ana.gain.value = .8; var K = C.createDynamicsCompressor(); ana.connect(K); K.connect(C.destination); }
-        uyan(); return C;
-      } catch (e) { return null; }
-    }
-    ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach(function (o) { window.addEventListener(o, function (e) { if (e.isTrusted) { dokundu = true; ac(); } }, true); });
-    document.addEventListener('visibilitychange', function () { if (C) try { if (document.hidden) { var p = C.suspend(); if (p && p.catch) p.catch(function () {}); } else uyan(true); } catch (e) {} });
-    function dene(f) { var c = ac(); if (c) try { f(c, c.currentTime + .01); } catch (e) {} }
-    function kaynak(c, hz) { var N = c.createOscillator(); N.setPeriodicWave(c.createPeriodicWave(new Float32Array(6), new Float32Array([0, .62, .3, .16, .08, .04]))); N.frequency.value = hz; return N; }
-    function vana(c, g) { var v = c.createGain(); g.connect(v); v.connect(ana); return v; }                  // susturmak ayrı vanadan: sönen sesin kendi ayarına dokunulursa ses bir an geri patlar
-    function sus(k) { var o = calan[k]; if (!o) return; delete calan[k]; clearTimeout(o.bek); try { o.v.gain.setTargetAtTime(0, C.currentTime, .025); o.n.stop(C.currentTime + .25); } catch (e) {} }
-    return {
-      sus: function (k) { if (k !== undefined) sus(k); else Object.keys(calan).forEach(sus); },
-      /* çekilen tel: k telin adı, hz inceliği, guc 0..1, p nereden çekildiği (tınıyı o belirler) */
-      tel: function (k, hz, guc, p) { sus(k); dene(function (c, t) {
-        var n = 22, a = new Float32Array(n), b = new Float32Array(n), i, N = c.createOscillator(), F = c.createBiquadFilter(), g = c.createGain(), v = Math.max(.03, .85 * Math.pow(guc, 1.4)); for (i = 1; i < n; i++) b[i] = Math.sin(i * PI * p) / i;
-        N.setPeriodicWave(c.createPeriodicWave(a, b)); N.frequency.value = hz; F.type = 'lowpass'; F.frequency.setValueAtTime(Math.min(9000, hz * 10), t); F.frequency.exponentialRampToValueAtTime(hz * 2.2, t + 1.8); N.connect(F); F.connect(g);
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + 2.6); N.start(t); N.stop(t + 2.7); calan[k] = { n: N, v: vana(c, g) }; }); },
-      incelt: function (k, hz) { if (calan[k]) try { calan[k].n.frequency.setTargetAtTime(hz, C.currentTime, .02); } catch (e) {} },
-      /* davul: kalın gövde ile derinin ilk çarpması. Telefonun küçük hoparlörü gövdeyi veremez, orada davulu çarpma duyurur */
-      vur: function (guc) { dene(function (c, t) { [['sine', 190, 78, .16, .42, 1], ['triangle', 760, 420, .06, .2, .65]].forEach(function (q) { var N = c.createOscillator(), g = c.createGain(); N.type = q[0]; N.frequency.setValueAtTime(q[1], t); N.frequency.exponentialRampToValueAtTime(q[2], t + q[3]); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc * q[5], t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + q[4]); N.start(t); N.stop(t + q[4] + .03); }); }); },
-      cik: function (guc) { dene(function (c, t) { var N = c.createOscillator(), g = c.createGain(); N.frequency.setValueAtTime(3300, t); N.frequency.exponentialRampToValueAtTime(1800, t + .08); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc * 1.6, t + .01); g.gain.exponentialRampToValueAtTime(.0006, t + .09); N.start(t); N.stop(t + .11); }); },
-      /* sallanan ip: elin sallayışı hızlandırılınca duyulacak ses. nota: tek sallayış; surekli: el durana dek. Sahne surekli'yi her karede yeniden çağırır, inceliği ve gürlüğü böyle değişir; çağırmaz olursa (alan gizlenince) ses kendiliğinden susar */
-      nota: function (hz, guc) { dene(function (c, t) { var N = kaynak(c, hz), g = c.createGain(); N.connect(g); g.connect(ana); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc, t + .015); g.gain.exponentialRampToValueAtTime(.0006, t + .7); N.start(t); N.stop(t + .75); }); },
-      surekli: function (k, hz, guc) {
-        if (!calan[k]) dene(function (c, t) { var N = kaynak(c, hz), g = c.createGain(); N.connect(g); g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(guc * .3, t, .08); N.start(t); calan[k] = { n: N, g: g, v: vana(c, g), hz: hz, guc: guc }; });
-        var o = calan[k]; if (!o) return; clearTimeout(o.bek); o.bek = setTimeout(function () { if (calan[k] === o) sus(k); }, 600);
-        if (o.hz !== hz) o.n.frequency.setTargetAtTime(o.hz = hz, C.currentTime, .03); if (o.guc !== guc) o.g.gain.setTargetAtTime((o.guc = guc) * .3, C.currentTime, .05);
-      }
-    };
-  })();
+  var ses = A.ses;                                                                                        // ortak ses parçası: ../ses.js
 
   /* ---- ip: gerçek dalga denklemi. Boyu 1, dalganın sürati C0 * ger / kök(ağırlık). kal: eş boylu parçaların ağırlığı. uc: 0 bağlı, 1 serbest, 2 yok (ip uzayıp gider, dalga geri gelmez).
      u: yükseklik, yaklaşık -1..1. El ipin 0 ucunu tutar. Gevşek tutan el (adim'in g'si 1) dönen dalgayla oynar ve onun çoğunu yutar: I.el elin ipe göre direncidir, geri yollanan pay (el - 1) / (el + 1). Böylece ip durulur, duran dalganın düğümleri gerçekten kıpırdamaz.
@@ -851,11 +901,11 @@ body:not(.dene) .baska{display:none}
 
   /* ---- 1. Kapak ve 11. Kapanış: çocuk davula vurur; biraz sonra uzaktaki çocuk duyup zıplar. Arada hiçbir şey görünmez ---- */
   function manzara(kok, yatay, dik) {
-    var svg = resim(kok), D, L, is = [];
-    function cal() { D.vur(); is = [A.sonra(1.45, function () { L.duyur(); }), A.sonra(4.4, cal)]; }
+    var svg = resim(kok), D, L, is = [], say = 0;
+    function cal() { D.vur(); is = [A.sonra(1.45, function () { L.duyur(); if (say++ < 2) ses.vur(.6); }), A.sonra(4.4, cal)]; }                    // ses, uzaktaki çocuk duyunca çıkar; iki vuruştan sonra konuşulur
     return {
       boy: function () { var V = A.tuval(svg, yatay.boy, dik.boy), Q = V.dik ? dik : yatay; zemin(svg, -900, V.w + 900, Q.y, V.h * 2); D = Davul(svg, Q.d, Q.y, Q.s, { f: 4, son: .3, A: 4 }); L = Dinleyen(svg, Q.k, Q.y, Q.s); },
-      git: function () { is.forEach(A.birak); D.sil(); L.sil(); if (!A.az) is = [A.sonra(.7, cal)]; }, kare: function (dt) { D.kare(dt); L.kare(dt); }
+      git: function (k, canli) { if (canli) say = 0; is.forEach(A.birak); D.sil(); L.sil(); if (!A.az) is = [A.sonra(.7, cal)]; }, kare: function (dt) { D.kare(dt); L.kare(dt); }
     };
   }
   A.sahne('kapak', function (kok) { return manzara(kok, { boy: [1366, 470], y: 330, s: 1.55, d: 730, k: 1230 }, { boy: [480, 400], y: 250, s: .95, d: 160, k: 420 }); });
@@ -993,27 +1043,28 @@ body:not(.dene) .baska{display:none}
   /* ---- 8 ve 10. Kendi dalganı yap: ipin ucunu elle ya da düğmeyle salla ---- */
   var UC = ['bağlı', 'serbest', 'yok'], KAL = ['ince', 'orta', 'kalın'];
   function sikligi(D) { return .5 + D.sik * .2; } function buyu(D) { return .08 + D.buy * .045; } function gergin(D) { return .5 + D.ger * .1; }
-  A.deneme({
+  A.deneme({ ses: true,
     ad: 'Ucundan sallanan uzun ip', bas: 'Salla', dur: 'Durdur',
     sorular: ['Kendi dalganı yap. Kurcala, bak ne oluyor.', 'Dalga öbür uca daha çabuk varsın. Ne yaparsın?', 'İpte tam üç tepe olsun. Kaç yol bulursun?', 'İp sallanırken boncuk hiç oynamasın. Olur mu?', 'Arkadaşına ip kur: Dalga nasıl döner?'],
-    kur: { sik: 4, buy: 7, ger: 5, kal: [1, 1, 1, 1], uc: 0, sur: 0, boncuk: .5, don: 0, ses: 1 },
+    kur: { sik: 4, buy: 7, ger: 5, kal: [1, 1, 1, 1], uc: 0, sur: 0, boncuk: .5, don: 0, ses: 1 },                            // ses: 0 ise bu ip hep sessizdir (görev ekranı)
     kod: [['sik', 0, 10, .2], ['buy', 0, 10, .2], ['ger', 0, 10, .2], ['kal', 0, 2, 1, 4], ['uc', 0, 2, 1], ['sur', 0, 1, 1], ['boncuk', .05, 1, .01]],
-    ayar: [{ ad: 'Dalga', k: 'sur', sec: ['tek', 'sürekli'] }, { ad: 'Öbür uç', k: 'uc', sec: UC }, { ad: 'Dondur', k: 'don' }, { ad: 'Ses', k: 'ses' }],
+    ayar: [{ ad: 'Dalga', k: 'sur', sec: ['tek', 'sürekli'] }, { ad: 'Öbür uç', k: 'uc', sec: UC }, { ad: 'Dondur', k: 'don' }],
     kipirda: function (T) { return function (k) { T.sahne.durt(k * k * .26); }; },
     sahne: function (T) {
-      var D = T.D, S = T.sahne = {}, G, svg, kat = {}, ip = S.ip = Ip({}), es = null, esO = 0, esT = 0, vurus = [], esV = [], faz = 0, gen = 0, el1 = { y: 0, v: 0, hedef: 0, tutulu: false }, don = { yon: 0, y: 0, t: 0, dur: 0 }, durt = 0, art = 0, once = 0, surdur = false, bekle = 0, uyan = true, kaydirak = [], gev = 1, guc = 0, kap = T.svg.closest('.alan'), birak = $('.birak', kap), asil = birak.onclick, basis = -999;
+      var D = T.D, S = T.sahne = {}, G, svg, kat = {}, ip = S.ip = Ip({}), es = null, esO = 0, esT = 0, vurus = [], esV = [], faz = 0, gen = 0, el1 = { y: 0, v: 0, hedef: 0, tutulu: false }, don = { yon: 0, y: 0, t: 0, dur: 0 }, durt = 0, art = 0, once = 0, surdur = false, bekle = 0, uyan = true, kaydirak = [], gev = 1, guc = 0, duyNe = '', duyT = 0, kap = T.svg.closest('.alan'), birak = $('.birak', kap), asil = birak.onclick, basis = -999;
       function kur(I, d) { I.ger = gergin(d); I.uc = d.uc; I.parca(d.kal.map(function (k) { return AGIR[k]; })); }
       function ayri(a, b) { return ['sik', 'buy', 'ger', 'uc'].some(function (k) { return a[k] !== b[k]; }) || a.kal.join() !== b.kal.join(); }
       /* sürekli sallayan elin büyüklüğü: ip ekrandan taşacaksa el kendiliğinden küçülür, ama büyüklük sürgüsü yine her yerde işe yarar */
       function hazirla() { kur(ip, D); var a = buyu(D), en = a * ip.kazanc(sikligi(D)); guc = a / Math.pow(1 + Math.pow(en / (.38 + .045 * D.buy), 4), .25); uyan = true; kap.classList.toggle('tekli', !D.sur); }
       function sil() { ip.sil(); vurus = []; gen = 0; es = null; esO = 0; uyan = true; }
-      S.degis = function (k) { if (!k) sil(); surdur = !!k && T.gidiyor && D.sur === 1 && k !== 'sur'; if (k !== 'don' && k !== 'ses') D.don = 0; hazirla(); if (kat.direk) uclar(); };
+      S.degis = function (k) { if (!k) sil(); surdur = !!k && T.gidiyor && D.sur === 1 && k !== 'sur'; if (k !== 'don') D.don = 0; hazirla(); if (kat.direk) uclar(); };
       /* tek dalgada her basış bir dalga yollar: el işini bitirmeden basılırsa sıradaki dalga bekler, istemeden çift dokunuş sayılmaz */
       birak.onclick = function (e) { var s = e.timeStamp; if (D.sur) return asil(); if (s - basis < 220 || sirada() > 2.5) return; basis = s; T.hazir(); T.basla(); };
       function sirada() { return vurus.reduce(function (t, q) { return Math.max(t, q.s - q.t); }, 0); }                 // elin yola çıkmamış işi, saniye
       /* ses: elin sallayışının hızlandırılmış hâli. Sık sallayış ince, büyük sallayış gür duyulur. Gerginlik ile kalınlık dalgayı değiştirir, eli değiştirmez: ses aynı kalır */
       function gurluk(b) { return .06 * Math.pow(9, b / 10); }
-      function sesle() { if (D.ses && D.sur && S.acik && !D.don) ses.surekli('ip', 330 * sikligi(D), gurluk(D.buy)); else ses.sus('ip'); }
+      /* aynı ses uzayınca kısılır ki konuşulsun; elin sıklığı ya da büyüklüğü değişince yine gür duyulur */
+      function sesle(dt) { var ne = D.sik + ' ' + D.buy; if (ne !== duyNe) { duyNe = ne; duyT = 0; } if (D.ses && D.sur && S.acik && !D.don) { duyT += dt; ses.surekli('ip', 330 * sikligi(D), gurluk(D.buy) * (1 - .65 * A.sinir((duyT - 3) / 2, 0, 1))); } else { ses.sus('ip'); duyT = 0; } }
       /* ipin ucu elle sallanınca: el her yön değiştirdiğinde bir nota. Ne kadar sık döndüyse o kadar ince, ne kadar yol aldıysa o kadar gür */
       function elSesi() {
         var yon = el1.v > .12 ? 1 : el1.v < -.12 ? -1 : 0; don.t += ADIM; if (!yon) { don.dur += ADIM; if (don.dur > .5) don.yon = 0; return; } don.dur = 0; if (yon === don.yon) return;
@@ -1053,7 +1104,7 @@ body:not(.dene) .baska{display:none}
       };
 
       /* ---- zaman ---- */
-      S.hazir = function () { gen = gen || 0; S.acik = false; uyan = true; if (surdur) { var d = D.don; surdur = false; T.basla(); D.don = d; T.ayarYaz(); } sesle(); };          // sallanan ipte ayar değişti ya da Dondur'a basıldı: el kaldığı yerden sürer
+      S.hazir = function () { gen = gen || 0; S.acik = false; uyan = true; if (surdur) { var d = D.don; surdur = false; T.basla(); D.don = d; T.ayarYaz(); } sesle(0); };          // sallanan ipte ayar değişti ya da Dondur'a basıldı: el kaldığı yerden sürer
       S.basla = function () {
         D.don = 0; T.ayarYaz(); uyan = true; if (D.sur) { S.acik = true; if (gen < .004) faz = 0; esT = Math.min(esT, .01); return; }
         /* önceki ayarla yenisi birlikte yola çıkar. Tepeleri elden aynı anda ayrılır: Eş ipte sık ve seyrek dalga yan yana gider, öne geçen gerçekten çabuk gidendir */
@@ -1067,7 +1118,7 @@ body:not(.dene) .baska{display:none}
         el1.v += (w * w * (el1.hedef + durt - el1.y) - 2 * w * el1.v) * h; el1.y += el1.v * h; elSesi(); var y = gen * Math.sin(faz) + el1.y; ip.al = D.sur && !T.gidiyor ? .8 : tek || el1.tutulu ? .1 : .03; ip.el = tek ? 1.3 : 2; ip.adim(y + sok(vurus), gev); if (es) { es.al = .1; es.el = 1.3; es.adim(el1.y + sok(esV), gev); }
       }
       S.kare = function (dt) {
-        var simdi = Date.now(); if (once && simdi - once > 1500) { sil(); D.don = 0; T.ayarYaz(); } once = simdi; sesle(); if (D.don) return;
+        var simdi = Date.now(); if (once && simdi - once > 1500) { sil(); D.don = 0; T.ayarYaz(); } once = simdi; sesle(dt); if (D.don) return;
         if (T.gidiyor && !D.sur) { bekle -= dt; if (bekle <= 0) T.hazir(); }
         if (!uyan) return; art += dt; while (art > ADIM) { art -= ADIM; adim(); }
         if (es) { esT -= dt; if (esT <= 0) { esO -= dt * 1.4; if (esO <= 0) { es = null; esO = 0; } } }

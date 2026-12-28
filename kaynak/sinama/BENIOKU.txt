@@ -7,7 +7,7 @@ Gerekenler: Node 22 ya da yenisi, Python 3; Chrome, Edge, Chromium ya da Brave. 
 KOMUTLAR (ana klasörde; önce python3 -B kaynak/derle.py halat)
   node kaynak/sinama/dene.js halat --hizli   küçük bir değişiklikten sonra, yaklaşık yarım dakika
   node kaynak/sinama/dene.js halat           ders bitince bütün denetimler, yaklaşık bir dakika
-  node kaynak/sinama/dene.js hepsi           ortak dosya (cekirdek, arac, css) değiştiyse ve yayından önce, yarım saatten biraz uzun
+  node kaynak/sinama/dene.js hepsi           ortak dosya (cekirdek, arac, css) değiştiyse, yarım saatten biraz uzun
   node kaynak/sinama/dene.js sayfalar        giriş, öğretmen, kılavuz, QR kartları ve öteki düz sayfalar
   node kaynak/sinama/dene.js belge           yalnız metin, bağlantı ve eksik parça denetimi, bir saniye
   Ekler: --firefox, --webkit (iPhone'un motoru, yalnız Linux'ta), --internet (dış bağlantılar), --http (yayındaki gibi sunucudan), --yalniz=yerlesim,hiz (ötekiler: kumanda secenek tutamak rastgele karo yerinde)

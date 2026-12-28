@@ -119,7 +119,7 @@
     if (c.hal === 'pat') { o = TB + DY / 2 + CB; c.v -= 24 * dt; c.y += c.v * dt; if (c.y < o) { c.y = o; c.v = c.v < -2 ? -c.v * .22 : 0; c.egim = .035; } c.par = c.par.filter(function (p) { p.vy -= 11 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.w * dt; return p.y > -3; }); }
     if (c.hal === 'don') { c.egim *= 1 - Math.min(1, dt * 9); c.y += (6.75 - c.y) * Math.min(1, dt * 7); if (c.y > 6.6) { c.y = 6.75; c.egim = 0; c.hal = 'bekle'; c.sis = .12; c.s = 0; c.par = []; if (G.hazir) G.hazir(); } }
   }
-  function patla(o) { var i, a; C.hal = 'pat'; C.t = 0; C.v = 0; C.sis = 0; for (i = 0; i < 11; i++) { a = i / 11 * 6.283 + .2; C.par.push({ x: Math.cos(a) * o.rx, y: o.cy + Math.sin(a) * o.ry, vx: Math.cos(a) * (4 + rnd() * 3), vy: Math.sin(a) * (4 + rnd() * 2.5) + 1.5, a: a, w: (rnd() - .5) * 14, b: .32 + rnd() * .3 }); } if (G.patladi) G.patladi(KENAR[C.i] * KENAR[C.i]); }
+  function patla(o) { var i, a; C.hal = 'pat'; S.ses.pat(); C.t = 0; C.v = 0; C.sis = 0; for (i = 0; i < 11; i++) { a = i / 11 * 6.283 + .2; C.par.push({ x: Math.cos(a) * o.rx, y: o.cy + Math.sin(a) * o.ry, vx: Math.cos(a) * (4 + rnd() * 3), vy: Math.sin(a) * (4 + rnd() * 2.5) + 1.5, a: a, w: (rnd() - .5) * 14, b: .32 + rnd() * .3 }); } if (G.patladi) G.patladi(KENAR[C.i] * KENAR[C.i]); }
   function civi(g, p, h, e, w) { S.sekil(g, [[p[0] - e / 2, p[1]], [p[0] - e / 2, p[1] - h * .74], [p[0], p[1] - h], [p[0] + e / 2, p[1] - h * .74], [p[0] + e / 2, p[1]]], DEMIR2, INK, w); }
   function civiler(g, on) {                                       // on: balonun önündeki sıralar mı, arkadakiler mi
     var m = KENAR[C.i], i, j, u = G.u, e = (m > 5 ? .17 : .21) * u, w = Math.max(1.7, u * (m > 5 ? .035 : .045)); for (j = m - 1; j >= 0; j--) { var J = (j + .5) / m; if ((J < .5) !== on) continue; for (i = 0; i < m; i++) civi(g, P3(((i + .5) / m - .5) * 7.4, J, 0), CB * C.boy * u, e, w); }
@@ -248,6 +248,7 @@
         sifirla('fil'); S.de('Kumda hangisi daha derin iz bırakır: fil mi, sivri topuk mu?', 'Yanındakiyle konuş.'); S.bitir({});
       } }
   ];
+  S.ses.dugme();                                                   // balon patlar
   S.kur({ sutun: true, kagit: KAGIT, altyazi: INK, odak: INK, yerles: yerles, ciz: ciz, adimlar: adimlar });
   window.__D = { G: G, K: function () { return K; }, T2: function () { return T2; }, C: function () { return C; }, R4: function () { return R4; }, topuz: function () { return topuz; } };
 })();

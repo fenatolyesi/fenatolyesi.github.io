@@ -15,7 +15,7 @@ qr.html         Dersleri telefonda açan kartlar. Derslerin internetteki sayfas�
 Her ders beş adım: Tahmin et, dene, başar, adını koy, konuş.
 Turuncu olan her şey tutulabilir ya da basılabilir.
 Sunum yaparken klavyenin sağ okuna ya da kumandanın ileri tuşuna basınca sıradaki hareket kendiliğinden oynar.
-Üç derste ses var: “Uzayda patlama”, “İnce ses” ve “Yarasa”. Sol üstteki küçük hoparlör sesi kapatır, dersler sessiz de anlaşılır.
+Yedi derste ses var: “Uzayda patlama”, “İnce ses”, “Yarasa”, “İki bisikletli”, “Hızlı giden saat”, “Kar ayakkabısı” ve “Büyüteç”. Sol üstteki küçük hoparlör sesi kapatır, dersler sessiz de anlaşılır.
 
 Yazı tipi: Lexend (SIL Open Font License)
 Simülasyonlar: PhET Interactive Simulations, University of Colorado Boulder, CC BY-NC 4.0 (https://phet.colorado.edu)

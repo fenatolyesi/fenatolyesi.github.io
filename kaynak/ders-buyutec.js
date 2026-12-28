@@ -92,7 +92,7 @@
   function balonlar(g, dt) {
     var u = G.u, m = M2, ust = BL.ky - BL.kr * 1.06, var1 = BL.pat < 0, r = lekeR(m, ust), son = YER, x; m.y = BL.my; if (BL.pat >= 0) BL.pat += dt;
     // ısınma: düşen ışık aynı, leke küçüldükçe aynı yere düşen ışık artar (alanla ters orantılı)
-    if (var1) { var y = Math.pow(m.A / Math.max(r, 5), 2); BL.isi = S.sinir(BL.isi + (y / 300 - BL.isi * .5) * dt, 0, 2); if (BL.isi > 1) { BL.pat = 0; var1 = false; } }
+    if (var1) { var y = Math.pow(m.A / Math.max(r, 5), 2); BL.isi = S.sinir(BL.isi + (y / 300 - BL.isi * .5) * dt, 0, 2); if (BL.isi > 1) { BL.pat = 0; var1 = false; S.ses.pat({ guc: .45 }); } }
     katman(g, ['bal', BL.my.toFixed(2), var1 ? '' : Math.min(BL.pat, .8), !!kol].join(), function (g) {
       // yer
       zemin(g); S.kart(g, px(20), py(YER), 460 * u, 16 * u, 7 * u, KOYU, INK, 5 * u); S.oval(g, px(250), py(YER + 2), 74 * u, 5 * u, 0, INK);
@@ -211,6 +211,7 @@
     /* 5. Son soru */
     { son: true, gir: function () { sifirla('orman'); yerles(); S.de('Ormana atılan su dolu bir şişe neden yangın çıkarabilir?', 'Yanındakiyle konuş. Şişe neye benziyor?'); S.bitir({ devam: [{ ad: 'Mercek laboratuvarı', baslik: 'PhET: Geometrik Optik, Başlangıç', phet: 'https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_tr.html?screens=1' }] }); } }
   ];
+  S.ses.dugme();                                                   // balon patlar
   S.kur({ sutun: true, kagit: KAGIT, yazi: YAZI, altyazi: YAZI, odak: YAZI, yerles: yerles, ciz: ciz, adimlar: adimlar });
   window.__D = { G: G, BY: BY, BL: BL, M1: M1, M2: M2, MA: MA, MB: MB, yol: yol, lekeR: lekeR, lekeUst: lekeUst, ekran: ekran, px: px, py: py, topuz: function () { return topuz; }, kol: function () { return kol; }, KY: function () { return KY; }, perde: function () { return perde; } };
 })();

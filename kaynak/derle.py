@@ -5,10 +5,11 @@ Adsız çalışınca bütün sayfaları ve internetsiz yerler için ../fen-atoly
 
 ders-<ad>.js     -> ../<ad>.html   (ilk satırı "// başlık: ..." olmalı; "// paket: ileri" yazanlar ileri.html sayfasına döner, "// araç" yazanlara arac.js de eklenir)
 sayfa-<ad>.html  -> ../<ad>.html   (__FONT__ ve __IMG_<ad>__ yerlerine dosyanın kendisi gömülür)
-Plan sayfasındaki tablolar ve sayılar dersler.py dosyasından, öğretmen notları notlar.py dosyasından üretilir."""
+Giriş sayfası ve sayılar dersler.py dosyasından, öğretmen notları notlar.py dosyasından üretilir."""
 import base64, html as H, json, pathlib, re, sys, zipfile
 from dersler import DERSLER, ESKI, GIRIS, ILERI_DERS
 from notlar import ANA, DENE, ILERI
+sys.stdout.reconfigure(encoding='utf-8')
 K = pathlib.Path(__file__).resolve().parent
 HEDEF = K.parent
 oku = lambda ad: (K / ad).read_text(encoding='utf-8')
@@ -25,7 +26,7 @@ def bas(baslik):                                                 # sekme simgesi
     return f'<link rel="icon" href="{IKON}">\n<meta name="description" content="Tahmin et, dene, konuş. Telefonda da açılan kısa bir fen dersi.">\n<meta property="og:site_name" content="Fen Atölyesi"><meta property="og:title" content="{H.escape(baslik)}"><meta property="og:description" content="Tahmin et, dene, konuş.">'
 
 def yaz(ad, metin):
-    (HEDEF / ad).write_text(metin, encoding='utf-8')
+    (HEDEF / ad).write_bytes(metin.encode('utf-8'))          # write_text Windows'ta satır sonlarını değiştirir, sayfa her bilgisayarda aynı çıkmalı
     print(ad, round(len(metin.encode()) / 1024), 'KB')
 
 for yol in sorted(K.glob('ders-*.js')):
@@ -130,6 +131,6 @@ for yol in sorted(K.glob('sayfa-*.html')):
 # internetsiz kullanım: aynı içerik aynı zip'i verir, boşuna değişmiş görünmez. Ders kataloğu (sunum/) zip'e girmez, oraya giden bağlantı siteyi açar
 adlar = [a for a, _ in SAYFALAR] + [d[0] for g in GRUP for d in g[2]]
 with zipfile.ZipFile(HEDEF / 'fen-atolyesi.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    for ad, veri in [(f'{a}.html', (HEDEF / f'{a}.html').read_bytes().replace(b'href="sunum/index.html"', f'href="{SITE}sunum/"'.encode())) for a in adlar] + [('OKU.txt', b'\xef\xbb\xbf' + re.sub(r'\{\{(\w+)\}\}', lambda m: VERI[m.group(1)], oku('oku.txt')).replace('\n', '\r\n').encode())]:
-        b = zipfile.ZipInfo('fen-atolyesi/' + ad, (2026, 1, 1, 0, 0, 0)); b.compress_type = zipfile.ZIP_DEFLATED; b.external_attr = 0o644 << 16; z.writestr(b, veri)
+    for ad, veri in [(f'{a}.html', (HEDEF / f'{a}.html').read_bytes().replace(b'href="sunum/index.html"', f'href="{SITE}sunum/"'.encode()).replace(b'href="fen-atolyesi.zip"', f'href="{SITE}fen-atolyesi.zip"'.encode())) for a in adlar] + [('OKU.txt', b'\xef\xbb\xbf' + re.sub(r'\{\{(\w+)\}\}', lambda m: VERI[m.group(1)], oku('oku.txt')).replace('\n', '\r\n').encode())]:
+        b = zipfile.ZipInfo('fen-atolyesi/' + ad, (2026, 1, 1, 0, 0, 0)); b.create_system = 3; b.compress_type = zipfile.ZIP_DEFLATED; b.external_attr = 0o644 << 16; z.writestr(b, veri)
 print('fen-atolyesi.zip', round((HEDEF / 'fen-atolyesi.zip').stat().st_size / 1024), 'KB,', len(adlar) + 1, 'dosya')

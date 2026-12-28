@@ -13,7 +13,7 @@
   function hareket(dt) {
     zilCal += dt; if (!kos) return; var d = Math.min(dt, SURE - kos.t), once = Math.floor(kos.t / .25 + 1e-6); kos.t += d;
     B.forEach(function (c) { var u = c.s * BIR * d; c.x += Math.cos(c.a) * u; c.y += Math.sin(c.a) * u; c.don += u; if (Math.abs(Math.cos(c.a)) > .08) c.yon = Math.cos(c.a) < 0 ? -1 : 1; for (var k = once + 1; k <= Math.floor(kos.t / .25 + 1e-6); k++) c.iz.push([c.x0 + Math.cos(c.a) * c.s * BIR * k * .25, c.y0 + Math.sin(c.a) * c.s * BIR * k * .25]); });
-    if (kos.t >= SURE - 1e-6) { var f = kos.is; kos = null; zilCal = 0; if (f) S.sonra(450, f); }
+    if (kos.t >= SURE - 1e-6) { var f = kos.is; kos = null; zilCal = 0; if (zil) S.ses.cinla({ guc: .8 }); if (f) S.sonra(450, f); }
   }
   function px(x) { return G.mx + x * G.R; } function py(y) { return G.my + y * G.R; }
 
@@ -174,6 +174,7 @@
     /* 5. Son soru */
     { son: true, gir: function () { sifirla('deniz'); S.de('Kaptana yalnız “rüzgâr saatte 40 kilometre” demek neden yetmez?', 'Yanındakiyle konuş.'); S.bitir({}); } }
   ];
+  S.ses.dugme();                                                   // zil çalar
   S.kur({ sutun: true, kagit: KAGIT, altyazi: INK, yazi: INK, odak: INK, yerles: yerles, ciz: ciz, adimlar: adimlar });
   window.__D = { G: G, B: function () { return B; }, ev: function () { return ev; }, fi: function () { return fi; }, noktalar: function () { return noktalar; }, BIR: BIR };
 })();
